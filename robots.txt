@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+
+# Exclude backup snapshots, internal planning files, and legacy duplicate routes
+Disallow: /index_Old.html
+Disallow: /index_pre_favicon_backup.html
+Disallow: /index_pre_residency_backup.html
+Disallow: /index_pre_rewrite_backup.html
+Disallow: /Mo_Gantt_2026.html
+Disallow: /tours.html
+Disallow: /work/
+Disallow: /developer/
+Disallow: /getyourguide/
+Disallow: /lab/
+
+Sitemap: https://mo360immersivestudio.co.uk/sitemap.xml
