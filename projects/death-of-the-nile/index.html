@@ -3,329 +3,493 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Death of the Nile: Fulldome UK Cinema Work · Mo360 Immersive Studio</title>
-  <meta name="description" content="Description, artistic concept, research lineage, and start to finish production process for Death of the Nile, an independent research-based fulldome artwork developed in Plymouth with i-DAT and exhibited at Fulldome UK (2022)." />
+  <title>Death of the Nile · Exhibition Monograph · Mo360 Immersive Studio</title>
+  <meta name="description" content="Exhibition monograph for Death of the Nile, an independent 180 degree fulldome artwork and spatial hydrology study by Mohamed Elwakil at Mo360 Immersive Studio, first exhibited at Fulldome UK Festival 2022 in Plymouth." />
   <link rel="icon" href="../../favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../assets/css/brand-system.css" />
   <style>
-
     :root {
-      --bg: #0B0C0F;
-      --surface: #13151B;
-      --surface-2: #1B1E27;
-      --ochre: #C87D28;
-      --ochre-dark: #a8651e;
-      --white: #F5F5F0;
-      --muted: #9AA2B2;
+      --mono-bg: #0B0C0F;
+      --mono-surface: #111318;
+      --mono-ochre: #C87D28;
+      --mono-ochre-hover: #D4882A;
+      --mono-white: #F5F4F0;
+      --mono-prose: #D4D7DF;
+      --mono-muted: #9AA2B2;
+      --mono-dim: #737B8C;
+      --mono-hairline: rgba(255, 255, 255, 0.09);
+      --mono-hairline-soft: rgba(255, 255, 255, 0.05);
     }
+
     * { box-sizing: border-box; }
+
     html, body {
-      margin: 0; padding: 0;
-      background: var(--bg);
-      color: var(--white);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+      background: var(--mono-bg);
+      color: var(--mono-white);
+      font-family: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.75;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
+
     body {
       padding-top: var(--mo-nav-h);
     }
-    .proj-wrap {
-      max-width: 1180px;
+
+    .monograph {
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 48px 24px 80px;
+      padding: clamp(56px, 8vw, 108px) clamp(20px, 5vw, 64px) clamp(72px, 9vw, 120px);
     }
-    .proj-kicker {
-      display: inline-block;
+
+    /* OPENING EXHIBITION HEADER */
+    .mono-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+      gap: clamp(36px, 5vw, 80px);
+      align-items: end;
+      padding-bottom: clamp(44px, 6vw, 72px);
+      border-bottom: 1px solid var(--mono-hairline);
+    }
+
+    .mono-overline {
       font-family: 'Space Mono', monospace;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: var(--ochre);
-      color: #08090c;
-      padding: 6px 12px;
-      margin-bottom: 16px;
-    }
-    .proj-kicker-dark {
-      display: inline-block;
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: var(--surface-2);
-      color: var(--ochre);
-      padding: 6px 12px;
-      margin-bottom: 16px;
-      margin-left: 8px;
-    }
-    .proj-h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.6rem, 6vw, 4.8rem);
-      line-height: 0.96;
-      letter-spacing: 0.03em;
-      margin: 0 0 18px;
-      color: var(--white);
-    }
-    .proj-lead {
-      font-size: clamp(1rem, 1.8vw, 1.2rem);
-      color: var(--muted);
-      max-width: 780px;
-      margin: 0 0 28px;
-    }
-    .proj-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 36px;
-    }
-    .proj-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--ochre);
-      color: #08090c;
-      font-family: 'Space Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 14px 22px;
-      border: none;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .proj-btn-primary:hover { background: var(--ochre-dark); transform: translateY(-1px); }
-    .proj-btn-sec {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface-2);
-      color: var(--white);
-      font-family: 'Space Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 14px 22px;
-      border: none;
-      transition: background 0.2s ease;
-    }
-    .proj-btn-sec:hover { background: #2d3340; }
-    .proj-hero-media {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: var(--surface);
-      overflow: hidden;
-      margin-bottom: 56px;
-      position: relative;
-    }
-    .proj-hero-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .proj-hero-caption {
-      position: absolute;
-      left: 0; bottom: 0;
-      background: rgba(8, 9, 12, 0.88);
-      color: var(--ochre);
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 10px 16px;
-    }
-    .proj-section {
-      margin-bottom: 64px;
-    }
-    .proj-sec-label {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--ochre);
-      margin-bottom: 8px;
+      color: var(--mono-ochre);
+      margin: 0 0 18px;
     }
-    .proj-h2 {
+
+    .mono-title {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      line-height: 1.02;
-      letter-spacing: 0.03em;
+      font-size: clamp(3.4rem, 7.6vw, 6.4rem);
+      line-height: 0.92;
+      letter-spacing: 0.025em;
       margin: 0 0 24px;
-      color: var(--white);
+      color: var(--mono-white);
+      font-weight: 400;
     }
-    .proj-two-col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+
+    .mono-standfirst {
+      font-size: clamp(1.06rem, 1.55vw, 1.24rem);
+      line-height: 1.68;
+      color: var(--mono-prose);
+      max-width: 60ch;
+      margin: 0 0 32px;
+      font-weight: 400;
     }
-    .proj-card {
-      background: var(--surface);
-      padding: 28px;
-      border: none;
-    }
-    .proj-card-accent {
-      background: var(--surface-2);
-      padding: 28px;
-      border: none;
-      border-left: 4px solid var(--ochre);
-    }
-    .proj-card h3, .proj-card-accent h3 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.7rem;
-      letter-spacing: 0.04em;
-      margin: 0 0 12px;
-      color: var(--white);
-    }
-    .proj-card p, .proj-card-accent p {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-    .proj-card p:last-child, .proj-card-accent p:last-child { margin-bottom: 0; }
-    .proj-research-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 20px;
-    }
-    .proj-stat-card {
-      background: var(--surface);
-      padding: 22px;
-      border: none;
-    }
-    .proj-stat-num {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ochre);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .proj-stat-card h4 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.4rem;
-      letter-spacing: 0.03em;
-      margin: 0 0 8px;
-      color: var(--white);
-    }
-    .proj-stat-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-    .stage-list {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .stage-row {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      background: var(--surface);
-      overflow: hidden;
-    }
-    .stage-body {
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .stage-meta {
+
+    .mono-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 14px 24px;
     }
-    .stage-num {
+
+    .mono-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--mono-ochre);
+      color: #0B0C0F;
       font-family: 'Space Mono', monospace;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
-      background: var(--ochre);
-      color: #08090c;
-      padding: 4px 10px;
+      text-decoration: none;
+      padding: 14px 22px;
+      min-height: 44px;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
-    .stage-status {
+
+    .mono-btn-primary:hover {
+      background: var(--mono-ochre-hover);
+      transform: translateY(-1px);
+    }
+
+    .mono-link-quiet {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--mono-white);
       font-family: 'Space Mono', monospace;
       font-size: 11px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      background: var(--surface-2);
-      color: var(--white);
-      padding: 4px 10px;
+      text-decoration: none;
+      padding: 10px 0;
+      min-height: 44px;
+      border-bottom: 1px solid rgba(245, 244, 240, 0.28);
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .stage-body h3 {
+
+    .mono-link-quiet:hover {
+      color: var(--mono-ochre);
+      border-bottom-color: var(--mono-ochre);
+    }
+
+    /* COLOPHON / ARCHIVAL METADATA */
+    .mono-colophon {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--mono-hairline);
+    }
+
+    .mono-colophon-row {
+      display: grid;
+      grid-template-columns: 116px minmax(0, 1fr);
+      gap: 14px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--mono-hairline-soft);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .mono-colophon-row dt {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mono-dim);
+      padding-top: 2px;
+    }
+
+    .mono-colophon-row dd {
+      margin: 0;
+      color: var(--mono-prose);
+    }
+
+    /* EXHIBITION PLATES (UNBOXED, FULL-WIDTH) */
+    .mono-plate {
+      margin: clamp(44px, 6vw, 76px) 0 0;
+    }
+
+    .mono-plate-frame {
+      display: block;
+      width: 100%;
+      background: #07080A;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .mono-plate-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mono-plate-frame:hover img {
+      transform: scale(1.012);
+    }
+
+    .mono-plate-hero img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .mono-plate-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--mono-hairline-soft);
+      margin-top: 14px;
+    }
+
+    .mono-plate-caption p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--mono-muted);
+      max-width: 78ch;
+      line-height: 1.55;
+    }
+
+    .mono-plate-id {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mono-ochre);
+      margin-right: 10px;
+    }
+
+    .mono-plate-action {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mono-white);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(245, 244, 240, 0.28);
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mono-plate-action:hover {
+      color: var(--mono-ochre);
+      border-bottom-color: var(--mono-ochre);
+    }
+
+    /* EDITORIAL SPREADS (ASYMMETRIC 2-COLUMN) */
+    .mono-spread {
+      display: grid;
+      grid-template-columns: minmax(210px, 280px) minmax(0, 1fr);
+      gap: clamp(28px, 5vw, 88px);
+      padding: clamp(56px, 7.5vw, 96px) 0;
+      border-bottom: 1px solid var(--mono-hairline);
+    }
+
+    .mono-spread--no-border {
+      border-bottom: none;
+    }
+
+    .mono-marginalia {
+      position: sticky;
+      top: calc(var(--mo-nav-h) + 32px);
+      align-self: start;
+    }
+
+    .mono-chapter-title {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.85rem;
+      font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+      line-height: 1.02;
       letter-spacing: 0.03em;
-      margin: 0 0 10px;
-      color: var(--white);
+      color: var(--mono-white);
+      margin: 0 0 14px;
+      font-weight: 400;
     }
-    .stage-body p {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 0.97rem;
+
+    .mono-marginalia-note {
+      font-size: 0.88rem;
+      line-height: 1.62;
+      color: var(--mono-muted);
+      margin: 0 0 22px;
     }
-    .stage-outcome {
+
+    .mono-chrono {
+      list-style: none;
+      margin: 0;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--mono-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mono-chrono li {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--mono-muted);
+    }
+
+    .mono-chrono strong {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mono-ochre);
+      margin-bottom: 2px;
+      font-weight: 700;
+    }
+
+    .mono-prose {
+      max-width: 68ch;
+    }
+
+    .mono-prose--wide {
+      max-width: none;
+    }
+
+    .mono-prose p {
+      margin: 0 0 24px;
+      font-size: clamp(1.01rem, 1.2vw, 1.09rem);
+      line-height: 1.82;
+      color: var(--mono-prose);
+    }
+
+    .mono-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .mono-prose em {
+      color: var(--mono-white);
+      font-style: italic;
+    }
+
+    .mono-prose strong {
+      color: var(--mono-white);
+      font-weight: 600;
+    }
+
+    .mono-quote {
+      margin: 36px 0;
+      padding: 6px 0 6px 24px;
+      border-left: 2px solid var(--mono-ochre);
+    }
+
+    .mono-quote p {
+      margin: 0;
+      font-size: clamp(1.12rem, 1.6vw, 1.32rem);
+      line-height: 1.58;
+      color: var(--mono-white);
+      font-weight: 400;
+    }
+
+    /* HAIRLINE HYDROLOGICAL LEDGER (UNBOXED TYPOGRAPHIC DATA) */
+    .mono-ledger {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 40px;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--mono-hairline);
+    }
+
+    .mono-ledger-item {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--mono-hairline-soft);
+    }
+
+    .mono-ledger-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--mono-ochre);
+      margin: 0 0 8px;
+    }
+
+    .mono-ledger-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mono-white);
+      margin: 0 0 8px;
+    }
+
+    .mono-ledger-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: var(--mono-muted);
+    }
+
+    /* FOUR-MOVEMENT SEQUENCE LIST (HAIRLINE ROWS) */
+    .mono-movements {
+      border-top: 1px solid var(--mono-hairline);
+    }
+
+    .mono-movement {
+      display: grid;
+      grid-template-columns: 64px minmax(170px, 230px) minmax(0, 1fr);
+      gap: 16px 28px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--mono-hairline-soft);
+      align-items: baseline;
+    }
+
+    .mono-movement-num {
       font-family: 'Space Mono', monospace;
       font-size: 11px;
-      color: var(--ochre);
-      background: var(--surface-2);
-      padding: 10px 14px;
-      margin-top: 4px;
+      letter-spacing: 0.14em;
+      color: var(--mono-ochre);
     }
-    .stage-media {
-      background: var(--surface-2);
-      min-height: 240px;
-      position: relative;
-      overflow: hidden;
-    }
-    .stage-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .stage-media iframe {
-      width: 100%;
-      height: 100%;
-      min-height: 260px;
-      border: none;
-      display: block;
-    }
-    .proj-ref-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      margin-top: 20px;
-    }
-    .proj-ref-card {
-      background: var(--surface);
-      padding: 26px;
-      border-top: 3px solid var(--ochre);
-    }
-    .proj-ref-card h3 {
+
+    .mono-movement-title {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 1.55rem;
-      letter-spacing: 0.04em;
-      margin: 6px 0 14px;
-      color: var(--white);
+      letter-spacing: 0.03em;
+      color: var(--mono-white);
+      margin: 0;
+      line-height: 1.08;
+      font-weight: 400;
     }
-    .proj-ref-list {
+
+    .mono-movement p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: var(--mono-prose);
+    }
+
+    /* CONTEMPORARY PRACTICE DIALOGUE (CLEAN HAIRLINE CATALOGUE) */
+    .mono-dialogue-list {
+      border-top: 1px solid var(--mono-hairline);
+      margin-top: 32px;
+    }
+
+    .mono-dialogue-item {
+      display: grid;
+      grid-template-columns: minmax(200px, 270px) minmax(0, 1fr);
+      gap: 12px 32px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--mono-hairline-soft);
+      align-items: baseline;
+    }
+
+    .mono-dialogue-artist {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--mono-white);
+      line-height: 1.4;
+    }
+
+    .mono-dialogue-work {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mono-ochre);
+      margin-top: 5px;
+      font-weight: 400;
+    }
+
+    .mono-dialogue-note {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.68;
+      color: var(--mono-prose);
+    }
+
+    /* ARCHIVAL BIBLIOGRAPHY */
+    .mono-bib-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 48px;
+    }
+
+    .mono-bib-head {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mono-ochre);
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--mono-hairline);
+    }
+
+    .mono-bib-list {
       list-style: none;
       margin: 0;
       padding: 0;
@@ -333,198 +497,100 @@
       flex-direction: column;
       gap: 12px;
     }
-    .proj-ref-list li {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.55;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+    .mono-bib-list li {
+      font-size: 0.89rem;
+      line-height: 1.58;
+      color: var(--mono-muted);
     }
-    .proj-ref-list li:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
+
+    .mono-bib-list strong {
+      color: var(--mono-white);
+      font-weight: 500;
     }
-    .proj-ref-list strong {
-      color: var(--white);
-      font-weight: 700;
-    }
-    .proj-ref-list em {
-      color: #D8DCE6;
+
+    .mono-bib-list em {
+      color: var(--mono-prose);
       font-style: italic;
     }
-    .proj-next-bar {
-      background: var(--surface-2);
-      padding: 28px;
+
+    /* QUIET CLOSING EXHIBITION FOOTER STRIP */
+    .mono-closing {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-    }
-    .proj-next-bar h3 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.8rem;
-      margin: 4px 0 0;
-      color: var(--white);
-    }
-    .nile-plate-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      margin-bottom: 28px;
-    }
-    .nile-plate {
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      border-top: 3px solid var(--ochre);
-    }
-    .nile-plate-link {
-      display: flex;
-      flex: 1;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      background: #08090c;
-      padding: 12px;
-      text-decoration: none;
-      overflow: hidden;
-    }
-    .nile-plate-link img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-    .nile-plate-link:hover img {
-      transform: scale(1.015);
-    }
-    .nile-plate-cap {
-      padding: 18px 22px 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .nile-plate-cap-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 6px;
-    }
-    .nile-plate-cap-kicker {
-      font-family: 'Space Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ochre);
-    }
-    .nile-plate-open {
-      font-family: 'Space Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--white);
-      text-decoration: none;
-      background: var(--surface-2);
-      padding: 4px 8px;
-      white-space: nowrap;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    .nile-plate-open:hover {
-      background: var(--ochre);
-      color: #08090c;
-    }
-    .nile-plate-cap p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.55;
-    }
-    .nile-subhead {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ochre);
-      margin: 28px 0 14px;
-    }
-    .nile-four-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .nile-arc-card {
-      background: var(--surface);
-      padding: 22px;
-      border-left: 3px solid var(--ochre);
-    }
-    .nile-arc-card h3 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.45rem;
-      letter-spacing: 0.03em;
-      margin: 6px 0 8px;
-      color: var(--white);
-      line-height: 1.05;
-    }
-    .nile-arc-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
-    .nile-ledger-card {
-      background: var(--surface-2);
-      padding: 22px;
-      border-top: 3px solid var(--ochre);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .nile-ledger-val {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.15rem;
-      letter-spacing: 0.03em;
-      line-height: 1;
-      color: var(--ochre);
-      margin-bottom: 8px;
-    }
-    .nile-ledger-title {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--white);
-      margin-bottom: 8px;
-    }
-    .nile-ledger-src {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-    @media (max-width: 960px) {
-      .nile-four-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 900px) {
-      .proj-two-col, .proj-research-grid, .proj-ref-grid, .stage-row, .nile-plate-grid {
-        grid-template-columns: 1fr;
-      }
-      .stage-media { min-height: 210px; aspect-ratio: 16 / 10; }
-    }
-    @media (max-width: 600px) {
-      .proj-wrap { padding: 32px 16px 56px; }
-      .proj-card, .proj-card-accent, .proj-ref-card, .stage-body, .proj-next-bar, .nile-arc-card, .nile-ledger-card { padding: 20px; }
-      .nile-four-grid { grid-template-columns: 1fr; }
-      .proj-kicker-dark { margin-left: 0; margin-top: 6px; }
-      .proj-actions a { width: 100%; justify-content: center; }
+      gap: 24px 40px;
+      padding-top: 44px;
+      border-top: 1px solid var(--mono-hairline);
     }
 
+    .mono-closing-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mono-dim);
+      margin: 0 0 6px;
+    }
+
+    .mono-closing-next {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+      letter-spacing: 0.03em;
+      color: var(--mono-white);
+      text-decoration: none;
+      line-height: 1.05;
+      transition: color 0.2s ease;
+    }
+
+    .mono-closing-next:hover {
+      color: var(--mono-ochre);
+    }
+
+    .mono-closing-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .mono-header {
+        grid-template-columns: 1fr;
+      }
+      .mono-spread {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .mono-marginalia {
+        position: static;
+      }
+      .mono-movement {
+        grid-template-columns: 44px minmax(0, 1fr);
+      }
+      .mono-movement p {
+        grid-column: 1 / -1;
+      }
+      .mono-dialogue-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .mono-ledger,
+      .mono-bib-grid {
+        grid-template-columns: 1fr;
+      }
+      .mono-colophon-row {
+        grid-template-columns: 100px minmax(0, 1fr);
+      }
+      .mono-btn-primary {
+        width: 100%;
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -566,285 +632,440 @@
   <a href="../../index.html#contact" class="drawer-cta">Book a Project or Commission</a>
 </div>
 
-  <main class="proj-wrap">
+<main class="monograph">
+
+  <!-- EXHIBITION HEADER & COLOPHON -->
+  <header class="mono-header">
     <div>
-      <span class="proj-kicker">COMPLETED PROJECT · EXHIBITED WORK</span>
-      <span class="proj-kicker-dark">FULLDOME UK FESTIVAL 2022 · MARKET HALL 15M DOME</span>
-    </div>
-    <h1 class="proj-h1">Death of the Nile: Fulldome UK Cinema Work</h1>
-    <p class="proj-lead">An independent research-based 180 degree fulldome artwork developed in Plymouth with i-DAT, translating Nile Basin climate change and water scarcity into an enveloping spatial experience built in Unreal Engine.</p>
-    <div class="proj-actions">
-      <a href="../../immersive-lab/death-of-the-nile-2.html" class="proj-btn-primary">Launch Interactive Nile Prototype</a>
-      <a href="../../assets/death_of_the_nile/death_of_the_nile_curatorial_dossier.pdf" target="_blank" rel="noopener" class="proj-btn-sec">Curatorial Dossier (5-Page PDF)</a>
-      <a href="#screening-exhibition" class="proj-btn-sec">Watch Fulldome Preview Below</a>
-      <a href="../../lab/" class="proj-btn-sec">Explore Fulldome R&amp;D Dossier</a>
-      <a href="../../index.html#latest-works" class="proj-btn-sec">Back to All Projects</a>
-    </div>
-
-    <div class="proj-hero-media">
-      <img src="../../assets/death_of_the_nile_dome_preview.jpg" alt="Death of the Nile 180 degree fulldome cinema projection frame" />
-      <div class="proj-hero-caption">DEATH OF THE NILE (2022) · EXHIBITED AT FULLDOME UK FESTIVAL</div>
+      <p class="mono-overline">Fulldome Artwork · Exhibition Monograph · 2022 &amp; Second Edition</p>
+      <h1 class="mono-title">Death of the Nile</h1>
+      <p class="mono-standfirst">
+        An independent practice-based 180 degree fulldome artwork and spatial hydrology inquiry by Mohamed Elwakil. First presented at the Fulldome UK Festival 2022 inside Plymouth's 15-metre Market Hall Dome, and now advancing into a Second Edition built in real-time Unreal Engine 5.8 from satellite terrain of Aswan's First Cataract.
+      </p>
+      <div class="mono-actions">
+        <a href="../../immersive-lab/death-of-the-nile-2.html" class="mono-btn-primary">Launch Interactive Prototype</a>
+        <a href="../../assets/death_of_the_nile/death_of_the_nile_curatorial_dossier.pdf" target="_blank" rel="noopener" class="mono-link-quiet">Curatorial Dossier (PDF) &nearr;</a>
+        <a href="https://www.youtube.com/watch?v=oCx7i4Hb3H0" target="_blank" rel="noopener" class="mono-link-quiet">2022 Screening Film &nearr;</a>
+      </div>
     </div>
 
-    <section class="proj-section" id="description-concept">
-      <div class="proj-sec-label">01 · OVERVIEW &amp; ARTISTIC DIRECTION</div>
-      <h2 class="proj-h2">DESCRIPTION &amp; CONCEPT</h2>
-      <div class="proj-two-col">
-        <div class="proj-card">
-          <h3>Project Description</h3>
-          <p>Death of the Nile (2022) is an independent artistic work and research-based 180 degree fulldome film developed in Plymouth with i-DAT and exhibited at the Fulldome UK Festival at the Market Hall 15m Dome.</p>
-          <p>Placing the audience directly inside the shifting landscape of the Nile River, the work transforms hydrological climate data, rising heat, and diminishing water levels into a physical, surround visual and acoustic experience.</p>
+    <dl class="mono-colophon" aria-label="Exhibition Metadata">
+      <div class="mono-colophon-row">
+        <dt>Artist</dt>
+        <dd>Mohamed Elwakil, Mo360 Immersive Studio</dd>
+      </div>
+      <div class="mono-colophon-row">
+        <dt>Premiere</dt>
+        <dd>Fulldome UK Festival 2022, Market Hall 15 m Dome, Plymouth</dd>
+      </div>
+      <div class="mono-colophon-row">
+        <dt>Partner Lab</dt>
+        <dd>i-DAT, Plymouth, Devon</dd>
+      </div>
+      <div class="mono-colophon-row">
+        <dt>Medium</dt>
+        <dd>180&deg; Fulldome Cinema · Unreal Engine 5.8 · Spatial Audio</dd>
+      </div>
+      <div class="mono-colophon-row">
+        <dt>Site Focus</dt>
+        <dd>First Cataract, Aswan, Egypt (24.08&deg; N, 32.89&deg; E)</dd>
+      </div>
+      <div class="mono-colophon-row">
+        <dt>Status</dt>
+        <dd>Exhibited (2022) · Second Edition in development</dd>
+      </div>
+    </dl>
+  </header>
+
+  <!-- HERO EXHIBITION PLATE -->
+  <figure class="mono-plate">
+    <a href="https://www.youtube.com/watch?v=oCx7i4Hb3H0" target="_blank" rel="noopener" class="mono-plate-frame mono-plate-hero">
+      <img src="../../assets/death_of_the_nile_dome_preview.jpg" alt="Death of the Nile 180 degree fulldome projection frame from Fulldome UK Festival 2022" loading="eager" />
+    </a>
+    <figcaption class="mono-plate-caption">
+      <p><span class="mono-plate-id">Figure 1</span>180 degree equidistant fulldome projection study, developed in Plymouth with i-DAT and screened at the Fulldome UK Festival 2022 inside the 15-metre Market Hall Dome.</p>
+      <a href="https://www.youtube.com/watch?v=oCx7i4Hb3H0" target="_blank" rel="noopener" class="mono-plate-action">Watch 2022 Screening Clip &nearr;</a>
+    </figcaption>
+  </figure>
+
+  <!-- CHAPTER 1: ARTISTIC & SPATIAL PRACTICE -->
+  <section class="mono-spread" id="spatial-practice">
+    <aside class="mono-marginalia">
+      <h2 class="mono-chapter-title">Artistic &amp; Spatial Practice</h2>
+      <p class="mono-marginalia-note">
+        180&deg; equidistant hemispherical cinema designed for unhurried, sensory-safe viewing beneath a 15-metre dome.
+      </p>
+      <ul class="mono-chrono">
+        <li>
+          <strong>Engine Pipeline</strong>
+          Real-time Unreal Engine 5.8 domemaster rendering with luminous point-cloud terrain and fluid currents.
+        </li>
+        <li>
+          <strong>Spatial Comfort</strong>
+          Locked-horizon camera choreography calibrated to avoid motion sickness across large public audiences.
+        </li>
+      </ul>
+    </aside>
+
+    <div class="mono-prose">
+      <p>
+        Growing up along the Nile changes how a person reads water. A river is never background scenery; it is living memory, seasonal agriculture, granite architecture, and the daily pulse of millions of households. Yet when water scarcity enters public discourse, it arrives mostly as flattened statistical charts, policy briefs, or distant news headlines that keep the crisis safely at arm's length.
+      </p>
+      <p>
+        <em>Death of the Nile</em> moves hydrological reality out of the flat rectangle and into the shared architecture of the 180 degree fulldome theatre. First exhibited at the Fulldome UK Festival 2022 inside Plymouth's 15-metre Market Hall Dome in collaboration with i-DAT, the work surrounds viewers with the shifting currents, sediment memory, and acoustic weight of the Nile corridor.
+      </p>
+      <blockquote class="mono-quote">
+        <p>Inside a hemispherical dome, the horizon no longer sits in front of the viewer. It wraps the room, turning slow hydrological withdrawal into a physical presence shared by everyone beneath the vault.</p>
+      </blockquote>
+      <p>
+        For the Second Edition now in development in real-time Unreal Engine 5.8, the visual language shifts away from photorealistic spectacle toward luminous point-cloud geography and fluid current streamlines built directly from Earth observation datasets. Camera motion remains deliberately restrained and horizon-locked, honouring sensory-safe pacing so museum and festival audiences can dwell inside the landscape without vestibular strain.
+      </p>
+    </div>
+  </section>
+
+  <!-- PLATE A: EARTH OBSERVATION TERRAIN -->
+  <figure class="mono-plate">
+    <a href="../../assets/death_of_the_nile/aswan_real_satellite_plate.jpg" target="_blank" rel="noopener" class="mono-plate-frame">
+      <img src="../../assets/death_of_the_nile/aswan_real_satellite_plate.jpg" alt="Real ESA Copernicus GLO-30 DEM, 4K Esri Orthophoto and 3D Shaded Relief of Aswan First Cataract" loading="eager" />
+    </a>
+    <figcaption class="mono-plate-caption">
+      <p><span class="mono-plate-id">Plate A</span>Earth Observation Terrain. Real ESA Copernicus GLO-30 elevation data, 4K Esri orthophoto, and 3D shaded relief across Aswan's First Cataract (6 km x 6 km, UTM 36N).</p>
+      <a href="../../assets/death_of_the_nile/aswan_real_satellite_plate.jpg" target="_blank" rel="noopener" class="mono-plate-action">Inspect Full Plate &nearr;</a>
+    </figcaption>
+  </figure>
+
+  <!-- CHAPTER 2: HISTORICAL MEMORY -->
+  <section class="mono-spread" id="historical-memory">
+    <aside class="mono-marginalia">
+      <h2 class="mono-chapter-title">Historical Memory</h2>
+      <p class="mono-marginalia-note">
+        From the stone Nilometers of Elephantine to the photographic plates of 1857 and the twentieth-century dams at Aswan.
+      </p>
+      <ul class="mono-chrono">
+        <li>
+          <strong>Ancient Kemet</strong>
+          Three river seasons: <em>Akhet</em> (inundation), <em>Peret</em> (emergence), and <em>Shemu</em> (harvest), measured on Elephantine Island.
+        </li>
+        <li>
+          <strong>1857 · Francis Frith</strong>
+          Glass-plate wet-collodion photographs documenting the un-dammed First Cataract rapids before modern impoundment.
+        </li>
+        <li>
+          <strong>1902 · Aswan Low Dam</strong>
+          First major masonry barrier across the cataract, raising seasonal storage and altering island hydrology.
+        </li>
+        <li>
+          <strong>1960 to 1970 · High Dam</strong>
+          Construction of the Aswan High Dam, ending the annual flood cycle and submerging historic Nubian terrain beneath Lake Nasser.
+        </li>
+      </ul>
+    </aside>
+
+    <div class="mono-prose">
+      <p>
+        For millennia, the First Cataract at Aswan marked the threshold where the Nile broke through black granite boulders into Upper Egypt. Ancient Kemet ordered its entire calendar around the river's annual return: <em>Akhet</em>, when dark volcanic silt flooded the valley; <em>Peret</em>, when the waters receded and crops emerged from freshly nourished soil; and <em>Shemu</em>, the dry harvest season. Carved stone staircases on Elephantine Island served as Nilometers, allowing temple priests and civic administrators to read the height of the inundation and anticipate abundance or famine months ahead.
+      </p>
+      <p>
+        In 1857, the British photographer Francis Frith carried fragile glass plates into this granite archipelago, recording the un-dammed First Cataract while white-water rapids still swept freely around Philae, Sehel, and Elephantine. His plates remain one of the last direct visual records of the cataract before modern river engineering remade its geometry.
+      </p>
+      <p>
+        Half a century later, the completion of the 1902 Aswan Low Dam began taming the seasonal pulse. Between 1960 and 1970, the Aswan High Dam permanently ended the annual inundation, creating Lake Nasser upstream, generating vital national electricity and year-round irrigation, and at the same time submerging ancestral Nubian villages and monuments beneath reservoir waters. <em>Death of the Nile</em> holds this layered memory without nostalgia or caricature: every granite outcrop in the satellite mesh carries both human ingenuity and irreversible ecological loss.
+      </p>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3: CONSERVATION & CLIMATE HYDROLOGY -->
+  <section class="mono-spread" id="conservation-hydrology">
+    <aside class="mono-marginalia">
+      <h2 class="mono-chapter-title">Conservation &amp; Climate Scarcity</h2>
+      <p class="mono-marginalia-note">
+        Where pre-dam Nilotic woodland survives beside measurable twenty-first-century water stress.
+      </p>
+      <ul class="mono-chrono">
+        <li>
+          <strong>Saluga &amp; Ghazal</strong>
+          Declared a Protected Area in 1986 (50 hectares), preserving Egypt's last intact fragment of pre-dam Nilotic acacia gallery forest.
+        </li>
+        <li>
+          <strong>Living Biodiversity</strong>
+          94 to 120+ native plant species and 60 to 135 resident and migratory bird species across the granite river islands.
+        </li>
+      </ul>
+    </aside>
+
+    <div class="mono-prose mono-prose--wide">
+      <div class="mono-prose">
+        <p>
+          Between the First Cataract's granite channels lies the <strong>Saluga and Ghazal Protected Area</strong>, designated in 1986 and covering 50 hectares of low river islands just downstream of the old dam. Small enough to cross by felucca in minutes, these islands preserve Egypt's rare surviving fragment of pre-dam Nilotic acacia gallery forest. Botanical and ornithological surveys record between 94 and 120+ native plant species alongside 60 to 135 resident and migratory bird species that still rely on this pocket of shaded river canopy along the East African flyway.
+        </p>
+        <p>
+          Surrounding this delicate sanctuary is a basin under intensifying climatic and demographic pressure. Egypt's annual allocation remains anchored to the 1959 treaty quota of 55.5 billion cubic metres per year, while rapid population growth and rising regional temperatures have pushed renewable water availability per person from roughly 2,000+ cubic metres in 1960 down to 500 to 560 cubic metres today, right at the United Nations Falkenmark threshold for absolute water scarcity. Upstream impoundment retains 97% to 98% of the river's fertile volcanic silt behind the High Dam, while Lake Nasser loses an estimated 10 to 12 billion cubic metres each year to desert evaporation.
+        </p>
+      </div>
+
+      <div class="mono-ledger" aria-label="Verified Nile Basin Hydrological Ledger">
+        <div class="mono-ledger-item">
+          <div class="mono-ledger-val">55.5 BCM/yr</div>
+          <div class="mono-ledger-label">1959 Treaty Quota</div>
+          <p class="mono-ledger-desc">Egypt's fixed annual Nile allocation under the 1959 Nile Waters Agreement (FAO / MWRI).</p>
         </div>
-        <div class="proj-card-accent">
-          <h3>Artistic Concept</h3>
-          <p>Growing up connected to the Nile shapes how you understand a river. It is not background scenery; it is living memory, agriculture, architecture, and daily survival for millions of people.</p>
-          <p>The artistic concept was to move climate crisis storytelling out of flat charts and distant news reports into a shared dome cinema where viewers feel the river rising, drying, and fracturing overhead.</p>
+        <div class="mono-ledger-item">
+          <div class="mono-ledger-val">500 to 560 m&sup3;</div>
+          <div class="mono-ledger-label">Renewable Water Per Capita</div>
+          <p class="mono-ledger-desc">Fallen from ~2,000+ m&sup3; in 1960 to the UN absolute scarcity line (CAPMAS / World Bank).</p>
+        </div>
+        <div class="mono-ledger-item">
+          <div class="mono-ledger-val">97% to 98%</div>
+          <div class="mono-ledger-label">Volcanic Silt Held Upstream</div>
+          <p class="mono-ledger-desc">Suspended nutrient-rich sediment retained behind the Aswan High Dam (UNESCO / Nile Basin studies).</p>
+        </div>
+        <div class="mono-ledger-item">
+          <div class="mono-ledger-val">10 to 12 BCM/yr</div>
+          <div class="mono-ledger-label">Lake Nasser Evaporation</div>
+          <p class="mono-ledger-desc">Estimated annual surface water lost to arid-zone evaporation across the reservoir basin.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="proj-section" id="research-foundation">
-      <div class="proj-sec-label">02 · PRACTICE-LED INQUIRY</div>
-      <h2 class="proj-h2">RESEARCH FOUNDATION</h2>
-      <p class="proj-lead" style="margin-bottom:20px;">Developed as an independent practice-led artistic inquiry in Plymouth with i-DAT, bringing hydrological environmental data together with real time 180 degree spherical dome cinema production.</p>
-      <div class="proj-research-grid">
-        <div class="proj-stat-card">
-          <div class="proj-stat-num">01 · CLIMATE &amp; RIVER DATA</div>
-          <h4>Nile Basin Water Scarcity</h4>
-          <p>Examined hydrological flow shifts, upstream infrastructure pressure, evaporation rates, and ecological vulnerability across the Nile corridor.</p>
-        </div>
-        <div class="proj-stat-card">
-          <div class="proj-stat-num">02 · FULLDOME CINEMA GRAMMAR</div>
-          <h4>180° Spherical Framing</h4>
-          <p>Investigated how horizon placement, zenith tension, and camera velocity behave inside a hemispherical theatre without causing audience disorientation.</p>
-        </div>
-        <div class="proj-stat-card">
-          <div class="proj-stat-num">03 · REAL TIME ENGINE PIPELINE</div>
-          <h4>Unreal Engine Domemaster</h4>
-          <p>Built a complete real time Unreal Engine rendering workflow capable of outputting crisp 180 degree equidistant fisheye masters for festival projection.</p>
-        </div>
-      </div>
-    </section>
+  <!-- PLATE B: POINT CLOUD & FLUID STREAMLINES -->
+  <figure class="mono-plate">
+    <a href="../../assets/death_of_the_nile/aswan_pointcloud_fluid_plate.jpg" target="_blank" rel="noopener" class="mono-plate-frame">
+      <img src="../../assets/death_of_the_nile/aswan_pointcloud_fluid_plate.jpg" alt="250,000-Point Real Satellite Point Cloud and Nile Current Fluid Streamlines around Sehel, Saluga and Ghazal, and Elephantine" loading="eager" />
+    </a>
+    <figcaption class="mono-plate-caption">
+      <p><span class="mono-plate-id">Plate B</span>Point Cloud &amp; Fluid Currents. 250,000-point satellite elevation cloud and Nile flow streamlines tracing Sehel, Saluga and Ghazal, and Elephantine for Unreal Engine 5.8.</p>
+      <a href="../../assets/death_of_the_nile/aswan_pointcloud_fluid_plate.jpg" target="_blank" rel="noopener" class="mono-plate-action">Inspect Full Plate &nearr;</a>
+    </figcaption>
+  </figure>
 
-    <section class="proj-section" id="screening-exhibition">
-      <div class="proj-sec-label">03 · EXHIBITION &amp; SCREENING</div>
-      <h2 class="proj-h2">FULLDOME UK FESTIVAL PRESENTATION</h2>
-      
-      <div class="stage-row">
-        <div class="stage-body">
-          <div class="stage-meta">
-            <span class="stage-num">OFFICIAL SELECTION</span>
-            <span class="stage-status">FULLDOME UK FESTIVAL</span>
-          </div>
-          <h3>Screened at Market Hall 15m Immersive Dome</h3>
-          <p>Delivered and screened as an official selection at the Fulldome UK Festival in Plymouth, placing audiences beneath the shifting horizons and acoustic atmosphere of the Nile Basin inside the 15-metre Market Hall immersive dome theatre.</p>
-          <div class="stage-outcome" style="margin-top:16px;">
-            Market Hall 15m Dome · 180° Equidistant Fisheye Master · Multi-Channel Spatial Soundscape · Fulldome UK 2022
-          </div>
+  <!-- CHAPTER 4: SECOND EDITION FOUR-ACT STRUCTURE -->
+  <section class="mono-spread" id="second-edition">
+    <aside class="mono-marginalia">
+      <h2 class="mono-chapter-title">Second Edition Sequence</h2>
+      <p class="mono-marginalia-note">
+        In development for 15-metre fulldome exhibition. Four unhurried movements translating satellite topography and river flow into spatial cinema.
+      </p>
+    </aside>
+
+    <div class="mono-prose mono-prose--wide">
+      <div class="mono-movements">
+        <div class="mono-movement">
+          <div class="mono-movement-num">ACT I</div>
+          <h3 class="mono-movement-title">The Living Pulse</h3>
+          <p>Steady riverine flow moves through the First Cataract, tracing dark granite channels and the green acacia canopy of Saluga and Ghazal in calm overhead motion.</p>
         </div>
-        <div class="stage-media">
-          <a href="https://www.youtube.com/watch?v=oCx7i4Hb3H0" target="_blank" rel="noopener" style="display:block;position:relative;width:100%;height:100%;text-decoration:none;">
-            <img src="../../assets/death_of_the_nile_dome_preview.jpg" alt="Watch Death of the Nile Fulldome UK Film Preview" loading="eager" />
-            <span style="position:absolute;left:16px;bottom:16px;background:#C87D28;color:#0B0C0F;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:10px 16px;">&#9654; Watch Film Preview</span>
-          </a>
+        <div class="mono-movement">
+          <div class="mono-movement-num">ACT II</div>
+          <h3 class="mono-movement-title">The Slow Withdrawal</h3>
+          <p>Hydrological drawdown gradually exposes granite shoals and pale sediment banks, turning basin water scarcity and evaporation pressure into a legible spatial shift.</p>
+        </div>
+        <div class="mono-movement">
+          <div class="mono-movement-num">ACT III</div>
+          <h3 class="mono-movement-title">Submerged Memory</h3>
+          <p>Contours of Sehel Island, Elephantine's Nilometer steps, and sunken Nubian topography dissolve into sparse luminous point-cloud constellations across the dome zenith.</p>
+        </div>
+        <div class="mono-movement">
+          <div class="mono-movement-num">ACT IV</div>
+          <h3 class="mono-movement-title">Witness &amp; Stewardship</h3>
+          <p>The current settles into quiet clarity, holding the sanctuary islands in gentle light and offering audiences a shared space to reflect on river ecology and care.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="proj-section" id="second-edition-brief">
-      <div class="proj-sec-label">04 · VISUAL BRIEF · IN DEVELOPMENT</div>
-      <h2 class="proj-h2">SECOND EDITION: ASWAN FIRST CATARACT (IN DEVELOPMENT)</h2>
-      <p class="proj-lead" style="margin-bottom:24px;">Built directly from real ESA Copernicus GLO-30 elevation data and Esri satellite imagery across Aswan's First Cataract, the new Unreal Engine 5.8 edition translates living river geography into luminous point-cloud terrain and fluid currents for sensory-safe 15-metre fulldome exhibition.</p>
+  <!-- CHAPTER 5: IN DIALOGUE WITH CONTEMPORARY PRACTICE -->
+  <section class="mono-spread" id="contemporary-dialogue">
+    <aside class="mono-marginalia">
+      <h2 class="mono-chapter-title">In Dialogue with Contemporary Practice</h2>
+      <p class="mono-marginalia-note">
+        Artists, studios, and architectural precedents that inform the spatial grammar, ecological focus, and panoramic lineage of the work.
+      </p>
+    </aside>
 
-      <div class="nile-plate-grid">
-        <figure class="nile-plate" style="margin:0;">
-          <a href="../../assets/death_of_the_nile/aswan_real_satellite_plate.jpg" target="_blank" rel="noopener" class="nile-plate-link">
-            <img src="../../assets/death_of_the_nile/aswan_real_satellite_plate.jpg" alt="Real ESA Copernicus GLO-30 DEM, 4K Esri Orthophoto and 3D Shaded Relief of Aswan First Cataract" loading="eager" />
-          </a>
-          <figcaption class="nile-plate-cap">
-            <div class="nile-plate-cap-head">
-              <div class="nile-plate-cap-kicker">PLATE A · EARTH OBSERVATION TERRAIN</div>
-              <a href="../../assets/death_of_the_nile/aswan_real_satellite_plate.jpg" target="_blank" rel="noopener" class="nile-plate-open">Full Plate &nearr;</a>
-            </div>
-            <p>Real ESA Copernicus GLO-30 DEM, 4K Esri Orthophoto &amp; 3D Shaded Relief, Aswan First Cataract (6 km x 6 km, UTM 36N).</p>
-          </figcaption>
-        </figure>
-
-        <figure class="nile-plate" style="margin:0;">
-          <a href="../../assets/death_of_the_nile/aswan_pointcloud_fluid_plate.jpg" target="_blank" rel="noopener" class="nile-plate-link">
-            <img src="../../assets/death_of_the_nile/aswan_pointcloud_fluid_plate.jpg" alt="250,000-Point Real Satellite Point Cloud and Nile Current Fluid Streamlines around Sehel, Saluga and Ghazal, and Elephantine" loading="eager" />
-          </a>
-          <figcaption class="nile-plate-cap">
-            <div class="nile-plate-cap-head">
-              <div class="nile-plate-cap-kicker">PLATE B · POINT CLOUD &amp; FLUID STREAMLINES</div>
-              <a href="../../assets/death_of_the_nile/aswan_pointcloud_fluid_plate.jpg" target="_blank" rel="noopener" class="nile-plate-open">Full Plate &nearr;</a>
-            </div>
-            <p>250,000-Point Real Satellite Point Cloud &amp; Nile Current Fluid Streamlines around Sehel, Saluga and Ghazal, and Elephantine.</p>
-          </figcaption>
-        </figure>
+    <div class="mono-prose mono-prose--wide">
+      <div class="mono-prose">
+        <p>
+          <em>Death of the Nile</em> sits within a wider conversation among contemporary British and international studios using real-time simulation, ecological data, and panoramic architecture to make planetary systems legible to the human senses. Rather than treating technology as an end in itself, these works show how restraint, material honesty, and shared physical space can deepen ecological attention.
+        </p>
       </div>
 
-      <div class="nile-subhead">CURATORIAL ARC · FOUR-ACT DOME SEQUENCE</div>
-      <div class="nile-four-grid">
-        <article class="nile-arc-card">
-          <div class="proj-stat-num">ACT I</div>
-          <h3>The Living Pulse</h3>
-          <p>Steady riverine flow sweeps through the First Cataract, tracing granite channels and green island sanctuaries in calm overhead motion.</p>
+      <div class="mono-dialogue-list">
+        <article class="mono-dialogue-item">
+          <h3 class="mono-dialogue-artist">
+            Marshmallow Laser Feast
+            <span class="mono-dialogue-work">We Live in an Ocean of Air · The (Regeneration) Lab</span>
+          </h3>
+          <p class="mono-dialogue-note">
+            Translates invisible ecological flows, breath, and vascular landscapes into embodied installation, demonstrating how scientific imaging can become intimate sensory poetry without losing factual grounding.
+          </p>
         </article>
-        <article class="nile-arc-card">
-          <div class="proj-stat-num">ACT II</div>
-          <h3>The Slow Withdrawal</h3>
-          <p>Hydrological drawdown exposes shoals and sediment banks, turning basin water pressure into a legible, unhurried spatial shift.</p>
+
+        <article class="mono-dialogue-item">
+          <h3 class="mono-dialogue-artist">
+            Universal Everything
+            <span class="mono-dialogue-work">Future You</span>
+          </h3>
+          <p class="mono-dialogue-note">
+            Uses responsive procedural form and sculptural digital materiality to mirror human movement, informing how particle behaviour in the dome can feel organic and quietly alive rather than mechanical.
+          </p>
         </article>
-        <article class="nile-arc-card">
-          <div class="proj-stat-num">ACT III</div>
-          <h3>Submerged Memory</h3>
-          <p>Granite contours of Sehel and sunken Nubian topography dissolve into sparse point-cloud constellations across the dome zenith.</p>
+
+        <article class="mono-dialogue-item">
+          <h3 class="mono-dialogue-artist">
+            onformative
+            <span class="mono-dialogue-work">Meandering River (2018)</span>
+          </h3>
+          <p class="mono-dialogue-note">
+            Examines how river systems carve, drift, and remember terrain over geological time through generative landscape cinema, echoing the slow, unhurried temporal register sought across Aswan's First Cataract.
+          </p>
         </article>
-        <article class="nile-arc-card">
-          <div class="proj-stat-num">ACT IV</div>
-          <h3>Witness &amp; Stewardship</h3>
-          <p>The current settles into luminous stillness, offering museum audiences a shared space to reflect on river ecology and care.</p>
+
+        <article class="mono-dialogue-item">
+          <h3 class="mono-dialogue-artist">
+            Tega Brain, Julian Oliver &amp; Bengt Sjolen
+            <span class="mono-dialogue-work">Asunder (2019)</span>
+          </h3>
+          <p class="mono-dialogue-note">
+            Uses Earth-system modelling and environmental simulation as critical ecological inquiry, underscoring the tensions between large-scale hydrological intervention and living river systems.
+          </p>
+        </article>
+
+        <article class="mono-dialogue-item">
+          <h3 class="mono-dialogue-artist">
+            Vincent Houze &amp; Dave &amp; Gabe
+            <span class="mono-dialogue-work">Creatures · SAT Montreal</span>
+          </h3>
+          <p class="mono-dialogue-note">
+            Choreographs real-time fluid dynamics and multi-channel spatial sound specifically for hemispherical fulldome architecture, offering a benchmark for zenith composition and audience comfort.
+          </p>
+        </article>
+
+        <article class="mono-dialogue-item">
+          <h3 class="mono-dialogue-artist">
+            Dr. Jane Prophet
+            <span class="mono-dialogue-work">Pocket Penjing</span>
+          </h3>
+          <p class="mono-dialogue-note">
+            Bridges miniature landscape contemplation, botanical preservation, and digital sculpture, resonating directly with the fragile 50-hectare sanctuary scale of Saluga and Ghazal.
+          </p>
+        </article>
+
+        <article class="mono-dialogue-item">
+          <h3 class="mono-dialogue-artist">
+            Robert Barker &amp; Robert Mitchell
+            <span class="mono-dialogue-work">The Rotunda, Leicester Square (1801)</span>
+          </h3>
+          <p class="mono-dialogue-note">
+            The architectural ancestor of British 360 degree panoramic exhibition: a purpose-built circular hall designed to immerse public audiences inside distant geography without frames or visible edges.
+          </p>
         </article>
       </div>
+    </div>
+  </section>
 
-      <div class="nile-subhead">VERIFIED RIVER LEDGER · HYDROLOGICAL CONTEXT</div>
-      <div class="nile-four-grid">
-        <article class="nile-ledger-card">
-          <div>
-            <div class="nile-ledger-val">55.5 BCM/yr</div>
-            <div class="nile-ledger-title">1959 Treaty Quota</div>
-          </div>
-          <p class="nile-ledger-src">Egypt's annual Nile allocation under the 1959 Nile Waters Agreement (FAO / MWRI).</p>
-        </article>
-        <article class="nile-ledger-card">
-          <div>
-            <div class="nile-ledger-val">500-560 m&sup3;</div>
-            <div class="nile-ledger-title">Renewable Water Per Person</div>
-          </div>
-          <p class="nile-ledger-src">Annual per capita share, below the UN Falkenmark absolute scarcity line (CAPMAS / World Bank).</p>
-        </article>
-        <article class="nile-ledger-card">
-          <div>
-            <div class="nile-ledger-val">97%-98%</div>
-            <div class="nile-ledger-title">Silt Held Upstream</div>
-          </div>
-          <p class="nile-ledger-src">Suspended river sediment retained behind the Aswan High Dam (UNESCO / Nile Basin studies).</p>
-        </article>
-        <article class="nile-ledger-card">
-          <div>
-            <div class="nile-ledger-val">1986 | 50 ha</div>
-            <div class="nile-ledger-title">Saluga &amp; Ghazal Sanctuary</div>
-          </div>
-          <p class="nile-ledger-src">Protected First Cataract river islands preserving rare Acacia flora (Egyptian Environmental Affairs Agency).</p>
-        </article>
-      </div>
-    </section>
+  <!-- CHAPTER 6: ARCHIVAL BIBLIOGRAPHY & DATASETS -->
+  <section class="mono-spread mono-spread--no-border" id="references">
+    <aside class="mono-marginalia">
+      <h2 class="mono-chapter-title">Selected Sources &amp; Datasets</h2>
+      <p class="mono-marginalia-note">
+        Theoretical literature, hydrological studies, and open Earth observation datasets underpinning the exhibition research.
+      </p>
+    </aside>
 
-    <section class="proj-section" id="artistic-lineage-references">
-      <div class="proj-sec-label">05 · ARTISTIC LINEAGE &amp; RESEARCH REFERENCES</div>
-      <h2 class="proj-h2">ARTISTIC LINEAGE &amp; RESEARCH REFERENCES</h2>
-      <p class="proj-lead" style="margin-bottom:20px;">Curated theoretical, artistic, and hydrological sources informing the spatial framing, speculative methodology, and river basin terrain of Death of the Nile.</p>
-      <div class="proj-ref-grid">
-        <article class="proj-ref-card">
-          <div class="proj-stat-num">01 · FULLDOME &amp; PRESENCE</div>
-          <h3>Spatial Cinema &amp; Immersion</h3>
-          <ul class="proj-ref-list">
-            <li><strong>McConville, D. (2007)</strong> <em>Cosmological Cinema</em> (<em>Technoetic Arts</em> 5(2)).</li>
+    <div class="mono-prose mono-prose--wide">
+      <div class="mono-bib-grid">
+        <div>
+          <h3 class="mono-bib-head">Spatial Cinema, Presence &amp; Speculative Practice</h3>
+          <ul class="mono-bib-list">
+            <li><strong>McConville, D. (2007)</strong> <em>Cosmological Cinema: Pedagogy, Propaganda, and Perturbation in Early Dome Theaters</em> (<em>Technoetic Arts</em> 5(2)).</li>
             <li><strong>Gere, C. (2004)</strong> <em>New Media Art and the Gallery in the Digital Age</em> (<em>Tate Papers</em> 2).</li>
-            <li><strong>Slater, M. &amp; Wilbur, S. (1997)</strong> Foundational framework on presence and immersion in virtual environments.</li>
+            <li><strong>Slater, M. &amp; Wilbur, S. (1997)</strong> <em>A Framework for Immersive Virtual Environments (FIVE)</em>, presence and immersion methodology.</li>
             <li><strong>Manovich, L. (2006)</strong> <em>The Poetics of Augmented Space</em>.</li>
-          </ul>
-        </article>
-        <article class="proj-ref-card">
-          <div class="proj-stat-num">02 · SPECULATIVE &amp; INTERACTIVE ARTWORKS</div>
-          <h3>Ecological &amp; Participatory Practice</h3>
-          <ul class="proj-ref-list">
             <li><strong>Dunne, A. &amp; Raby, F. (2013)</strong> <em>Speculative Everything</em> (MIT Press).</li>
             <li><strong>Kluszczynski, R. (2010)</strong> <em>Strategies of Interactive Art</em>.</li>
-            <li><strong>Marshmallow Laser Feast</strong> (<em>We Live in an Ocean of Air</em>, 2019; <em>The (Regeneration) Lab</em>, 2022).</li>
-            <li><strong>onformative</strong> (<em>Meandering River</em>, 2018).</li>
-            <li><strong>Tega Brain, Julian Oliver &amp; Bengt Sjolen</strong> (<em>Asunder</em>, 2019).</li>
-            <li><strong>Vincent Houze, Dave &amp; Gabe</strong> (<em>Creatures</em>, SAT).</li>
           </ul>
-        </article>
-        <article class="proj-ref-card">
-          <div class="proj-stat-num">03 · NILE BASIN HYDROLOGY &amp; EARTH OBSERVATION</div>
-          <h3>Climate Science &amp; Terrain Datasets</h3>
-          <ul class="proj-ref-list">
-            <li><strong>Schewe, J. et al. (2014)</strong> (<em>PNAS</em> 111(9)).</li>
-            <li><strong>Di Baldassarre, G. et al. (2011)</strong> (<em>Hydrological Sciences Journal</em> 56(2)).</li>
-            <li><strong>El Din Mohamed Omar, M. et al. (2021)</strong> (<em>Water Science and Engineering</em> 14(1)).</li>
-            <li><strong>Agrawala, S. et al. (2004)</strong> (OECD).</li>
-            <li><strong>Passell, H. et al. (2016)</strong> (Sandia).</li>
-            <li><strong>Earth Observation Datasets:</strong> <strong>GEBCO</strong> bathymetry, <strong>NASA JPL SRTM</strong>, and <strong>ESA Copernicus GLO-30 DEM</strong>.</li>
+        </div>
+        <div>
+          <h3 class="mono-bib-head">Nile Basin Hydrology &amp; Earth Observation</h3>
+          <ul class="mono-bib-list">
+            <li><strong>Schewe, J. et al. (2014)</strong> Multimodel assessment of water scarcity under climate change (<em>PNAS</em> 111(9)).</li>
+            <li><strong>Di Baldassarre, G. et al. (2011)</strong> Future hydrology and climate in the River Nile basin (<em>Hydrological Sciences Journal</em> 56(2)).</li>
+            <li><strong>El Din Mohamed Omar, M. et al. (2021)</strong> Water scarcity and basin management in Egypt (<em>Water Science and Engineering</em> 14(1)).</li>
+            <li><strong>Agrawala, S. et al. (2004)</strong> <em>Development and Climate Change in Egypt: Focus on Coastal Resources and the Nile</em> (OECD).</li>
+            <li><strong>Passell, H. et al. (2016)</strong> Nile Basin hydrological modelling studies (Sandia National Laboratories).</li>
+            <li><strong>Terrain &amp; Bathymetry:</strong> <strong>ESA Copernicus GLO-30 DEM</strong>, <strong>Esri World Imagery</strong>, <strong>NASA JPL SRTM</strong>, and <strong>GEBCO</strong> bathymetry.</li>
           </ul>
-        </article>
-      </div>
-    </section>
-
-    <div class="proj-next-bar">
-      <div>
-        <div class="proj-sec-label" style="margin-bottom:2px;">RETURN TO FIRST FLAGSHIP PROJECT</div>
-        <h3>Plymouth Chronicles: 14 Royal Navy Figureheads in 3D</h3>
-      </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="../plymouth-chronicles/" class="proj-btn-primary">Open Project Dossier &rarr;</a>
-        <a href="../../index.html#latest-works" class="proj-btn-sec">All Projects</a>
-      </div>
-    </div>
-  </main>
-
-  <footer class="mo360-site-footer">
-    <div class="mo360-footer-inner">
-      <div>
-        <a href="../../index.html" class="mo360-footer-brand">
-          <img src="../../assets/brand/mo360_emblem_twotone.svg" alt="Mo360 Immersive Studio Emblem" />
-          <span class="mo360-site-brand-stack">
-            <span class="mo360-site-brand-row">
-              <span class="mo360-site-brand-main">MO360 IMMERSIVE</span>
-              <span class="mo360-site-brand-tag">STUDIO</span>
-            </span>
-            <span class="mo360-site-brand-sub">Plymouth, Devon, United Kingdom</span>
-          </span>
-        </a>
-        <p class="mo360-footer-desc">
-          Independent creative technology, fulldome, real-time 3D, 360 virtual tours, and commercial digital production studio led by Mohamed Elwakil.
-        </p>
-        <div class="mo360-footer-direct">
-          <a href="mailto:info@mo360immersivestudio.co.uk">info@mo360immersivestudio.co.uk</a>
-          <a href="tel:+447568668918">+44 7568 668918</a>
-          <a href="https://www.instagram.com/mo360.uk" target="_blank" rel="noopener noreferrer">Instagram @mo360.uk</a>
         </div>
       </div>
-      <div class="mo360-footer-col">
-        <h4>Studio Divisions</h4>
-        <ul class="mo360-footer-list">
-          <li><a href="../../index.html">Studio Home</a></li>
-          <li><a href="../../immersive-lab/">Media Lab</a></li>
-          <li><a href="../../studio/">Commercial Studio</a></li>
-          <li><a href="../../tours/">Mo360 Immersive Tours</a></li>
-          <li><a href="../../academy/">Mo360 Immersive Academy</a></li>
-        </ul>
-      </div>
-      <div class="mo360-footer-col">
-        <h4>Community &amp; Info</h4>
-        <ul class="mo360-footer-list">
-          <li><a href="../../creative-coding-plymouth/">Creative Coding Plymouth</a></li>
-          <li><a href="../../about/">About &amp; Contact</a></li>
-          <li><a href="../../surveys/">CAA Drone Surveys</a></li>
-          <li><a href="../../archive/">Artist Archive</a></li>
-          <li><a href="../../card/">Digital Card</a></li>
-        </ul>
-      </div>
     </div>
-    <div class="mo360-footer-bottom">
-      <span>Mo360 Immersive Studio · Plymouth, Devon, UK</span>
-      <span>Service Area: Plymouth, Devon, Cornwall &amp; UK</span>
-    </div>
-  </footer>
+  </section>
 
-  <script src="../../assets/js/site-chrome.js"></script>
+  <!-- CLOSING MONOGRAPH NAVIGATION -->
+  <nav class="mono-closing" aria-label="Monograph Navigation">
+    <div>
+      <p class="mono-closing-label">Continue Reading · Flagship Heritage Work</p>
+      <a href="../plymouth-chronicles/" class="mono-closing-next">Plymouth Chronicles: 14 Royal Navy Figureheads in 3D &rarr;</a>
+    </div>
+    <div class="mono-closing-links">
+      <a href="../../immersive-lab/death-of-the-nile-2.html" class="mono-link-quiet">Interactive Prototype</a>
+      <a href="../../assets/death_of_the_nile/death_of_the_nile_curatorial_dossier.pdf" target="_blank" rel="noopener" class="mono-link-quiet">Curatorial PDF &nearr;</a>
+      <a href="../../index.html#latest-works" class="mono-link-quiet">All Projects</a>
+    </div>
+  </nav>
+
+</main>
+
+<footer class="mo360-site-footer">
+  <div class="mo360-footer-inner">
+    <div>
+      <a href="../../index.html" class="mo360-footer-brand">
+        <img src="../../assets/brand/mo360_emblem_twotone.svg" alt="Mo360 Immersive Studio Emblem" />
+        <span class="mo360-site-brand-stack">
+          <span class="mo360-site-brand-row">
+            <span class="mo360-site-brand-main">MO360 IMMERSIVE</span>
+            <span class="mo360-site-brand-tag">STUDIO</span>
+          </span>
+          <span class="mo360-site-brand-sub">Plymouth, Devon, United Kingdom</span>
+        </span>
+      </a>
+      <p class="mo360-footer-desc">
+        Independent creative technology, fulldome, real-time 3D, 360 virtual tours, and commercial digital production studio led by Mohamed Elwakil.
+      </p>
+      <div class="mo360-footer-direct">
+        <a href="mailto:info@mo360immersivestudio.co.uk">info@mo360immersivestudio.co.uk</a>
+        <a href="tel:+447568668918">+44 7568 668918</a>
+        <a href="https://www.instagram.com/mo360.uk" target="_blank" rel="noopener noreferrer">Instagram @mo360.uk</a>
+      </div>
+    </div>
+    <div class="mo360-footer-col">
+      <h4>Studio Divisions</h4>
+      <ul class="mo360-footer-list">
+        <li><a href="../../index.html">Studio Home</a></li>
+        <li><a href="../../immersive-lab/">Media Lab</a></li>
+        <li><a href="../../studio/">Commercial Studio</a></li>
+        <li><a href="../../tours/">Mo360 Immersive Tours</a></li>
+        <li><a href="../../academy/">Mo360 Immersive Academy</a></li>
+      </ul>
+    </div>
+    <div class="mo360-footer-col">
+      <h4>Community &amp; Info</h4>
+      <ul class="mo360-footer-list">
+        <li><a href="../../creative-coding-plymouth/">Creative Coding Plymouth</a></li>
+        <li><a href="../../about/">About &amp; Contact</a></li>
+        <li><a href="../../surveys/">CAA Drone Surveys</a></li>
+        <li><a href="../../archive/">Artist Archive</a></li>
+        <li><a href="../../card/">Digital Card</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mo360-footer-bottom">
+    <span>Mo360 Immersive Studio · Plymouth, Devon, UK</span>
+    <span>Service Area: Plymouth, Devon, Cornwall &amp; UK</span>
+  </div>
+</footer>
+
+<script src="../../assets/js/site-chrome.js"></script>
 
 </body>
 </html>
