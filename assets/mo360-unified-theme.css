@@ -6,15 +6,15 @@
    ========================================================================== */
 
 :root {
-  --mo-black: #08090c;
-  --mo-nav: #0b0d11;
-  --mo-grey: #15181f;
-  --mo-grey-2: #222630;
-  --mo-grey-hover: #2b313e;
-  --mo-ochre: #F59E0B;
-  --mo-white: #ffffff;
-  --mo-text: #e5e7eb;
-  --mo-muted: #9ca3af;
+  --mo-black: #0B0C0F;
+  --mo-nav: #0B0C0F;
+  --mo-grey: #13151B;
+  --mo-grey-2: #1B1E27;
+  --mo-grey-hover: #242834;
+  --mo-ochre: #C87D28;
+  --mo-white: #F5F5F0;
+  --mo-text: #D8DCE6;
+  --mo-muted: #9AA2B2;
 }
 
 html, body {
@@ -310,8 +310,8 @@ button:not(.mo360-ham):not(.mo360-menu-btn):not(.sr-card):not(.vt-scene-btn) {
   color: #ffffff !important;
 }
 .btn-sm-outline:hover, .pill-link:hover, .nav-pill:hover, .btn-secondary:hover {
-  background: #F59E0B !important;
-  color: #08090c !important;
+  background: #C87D28 !important;
+  color: #0B0C0F !important;
 }
 .board-card, .still-card, .course-card, .hero-interactive-card {
   border: none !important;

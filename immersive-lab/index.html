@@ -55,16 +55,17 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/brand-system.css" />
   <style>
     :root {
-      --bg: #08090c;
-      --surface: #15181f;
-      --surface-alt: #1d212b;
-      --ochre: #F59E0B;
-      --ochre-hover: #d97706;
-      --white: #ffffff;
-      --muted: #b4b9c4;
+      --bg: #0B0C0F;
+      --surface: #13151B;
+      --surface-alt: #1B1E27;
+      --ochre: #C87D28;
+      --ochre-hover: #D4882A;
+      --white: #F5F5F0;
+      --muted: #B4B9C4;
       --subtle: #828998;
       --hairline: rgba(255, 255, 255, 0.08);
     }
@@ -84,6 +85,7 @@
       color: var(--white);
       font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
       line-height: 1.65;
+      padding-top: var(--mo-nav-h);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -826,60 +828,68 @@
   </style>
 </head>
 <body>
-  <nav aria-label="Mo360 Immersive Studio Navigation" class="mo360-nav">
-    <a class="mo360-nav-brand" href="/">
-      <img alt="Mo360 Immersive Studio Emblem" src="../assets/brand_logos/mo360_emblem_official_clean.png" />
-      <span class="mo360-brand-stack">
-        <span class="mo360-brand-row">
-          <span class="mo360-brand-main">MO360 IMMERSIVE</span>
-          <span class="mo360-brand-badge">MEDIA LAB</span>
+  <nav aria-label="Primary Navigation" class="mo360-site-nav">
+    <a class="mo360-site-brand" href="/">
+      <img alt="Mo360 Immersive Studio Emblem" src="../assets/brand/mo360_emblem_twotone.svg" />
+      <span class="mo360-site-brand-stack">
+        <span class="mo360-site-brand-row">
+          <span class="mo360-site-brand-main">MO360 IMMERSIVE</span>
+          <span class="mo360-site-brand-tag">MEDIA LAB</span>
         </span>
-        <span class="mo360-brand-sub">Immersive Studio · Plymouth UK</span>
+        <span class="mo360-site-brand-sub">Spatial R&amp;D · Interactive Systems</span>
       </span>
     </a>
 
-    <ul class="mo360-nav-links">
+    <ul class="mo360-site-links">
       <li><a href="/immersive-lab/" class="active">Media Lab</a></li>
-      <li><a href="/studio/">Commercial Studio</a></li>
-      <li><a href="/tours/">Mo360 Immersive Tours</a></li>
-      <li><a href="/creative-coding-plymouth/">Creative Coding Plymouth</a></li>
-      <li><a href="/academy/">Mo360 Immersive Academy</a></li>
+      <li><a href="/studio/">Commercial</a></li>
+      <li><a href="/tours/">Tours</a></li>
+      <li><a href="/creative-coding-plymouth/">Creative Coding</a></li>
+      <li><a href="/academy/">Academy</a></li>
       <li><a href="/about/">About</a></li>
+      <li><a href="/about/#contact" class="nav-cta">Contact</a></li>
     </ul>
 
-    <button aria-label="Toggle Menu" class="mo360-ham" onclick="document.getElementById('mo360Drawer').classList.toggle('open')" type="button">
+    <button aria-label="Toggle Menu" aria-expanded="false" class="mo360-site-ham" type="button">
       <span></span>
       <span></span>
       <span></span>
     </button>
   </nav>
 
-  <div class="mo360-drawer" id="mo360Drawer">
-    <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/immersive-lab/" class="active">Media Lab</a></li>
-      <li><a href="/studio/">Commercial Studio</a></li>
-      <li><a href="/tours/">Mo360 Immersive Tours</a></li>
-      <li><a href="/creative-coding-plymouth/">Creative Coding Plymouth</a></li>
-      <li><a href="/academy/">Mo360 Immersive Academy</a></li>
-      <li><a href="/about/">About</a></li>
-      <li><a href="/surveys/">Drone Surveys</a></li>
-      <li><a href="/about/#contact">Contact</a></li>
-    </ul>
+  <div class="mo360-site-drawer" id="mo360SiteDrawer">
+    <a href="/">Studio Home</a>
+    <a href="/immersive-lab/" class="active">Media Lab</a>
+    <a href="/studio/">Commercial Studio</a>
+    <a href="/tours/">Mo360 Immersive Tours</a>
+    <a href="/creative-coding-plymouth/">Creative Coding Plymouth</a>
+    <a href="/academy/">Mo360 Immersive Academy</a>
+    <a href="/about/">About</a>
+    <a href="/surveys/">Drone Surveys</a>
+    <a href="/about/#contact" class="drawer-cta">Contact Studio</a>
   </div>
 
   <main>
     <header class="hero">
-      <div class="container">
-        <span class="eyebrow">Mo360 Immersive Media Lab</span>
-        <h1>Spatial Research, Fulldome Lab &amp; Studio Tools</h1>
-        <p>
-          Mo360 Immersive Media Lab brings all of our research and development together in one place, from fulldome cinema and sensory spatial sound to in house 360 survey and aerial mapping software. Looking for structured courses? Visit Mo360 Immersive Academy.
-        </p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#research-tools">Explore Lab Tools</a>
-          <a class="btn-secondary" href="../academy/">Visit Mo360 Immersive Academy</a>
+      <div class="container mo360-hero-split">
+        <div>
+          <span class="eyebrow">Mo360 Immersive Media Lab · Active R&amp;D</span>
+          <h1>Spatial Research, Fulldome Lab &amp; Studio Tools</h1>
+          <p>
+            Mo360 Immersive Media Lab brings all of our research and development together in one place, from fulldome cinema and sensory spatial sound to in-house 360 survey and aerial mapping software overviews. Looking for planned courses? Visit Mo360 Immersive Academy.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#research-tools">Explore Lab Tools</a>
+            <a class="btn-secondary" href="../academy/">Visit Mo360 Immersive Academy</a>
+          </div>
         </div>
+        <aside class="mo360-hero-frame">
+          <img src="../assets/media_lab/spatial_survey_studio_cover.jpg" alt="Mo360 Immersive Spatial Survey and Fulldome Media Lab R&D workspace" />
+          <div class="mo360-hero-frame-cap">
+            <strong>Active Spatial R&amp;D</strong>
+            <span>Fulldome · Web3D · Capture Tools</span>
+          </div>
+        </aside>
       </div>
     </header>
 
@@ -1090,24 +1100,55 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
+  <footer class="mo360-site-footer">
+    <div class="mo360-footer-inner">
       <div>
-        <div class="footer-brand">Mo360 Immersive Media Lab · Mo360 Immersive Studio</div>
-        <div>Plymouth, Devon, United Kingdom</div>
-        <div>Founded by Mohamed Elwakil, Visual Artist, Creative Technologist, and Creative Director.</div>
-      </div>
-      <div class="footer-contact">
-        <div><a href="mailto:info@mo360immersivestudio.co.uk">info@mo360immersivestudio.co.uk</a></div>
-        <div><a href="tel:+447568668918">+44 7568 668918</a></div>
-        <div class="footer-links">
-          <a href="/">Mo360 Immersive Studio</a>
-          <a href="../academy/">Academy</a>
-          <a href="../creative-coding-plymouth/">Creative Coding</a>
-          <a href="../tours/">Immersive Tours</a>
+        <a href="/" class="mo360-footer-brand">
+          <img src="../assets/brand/mo360_emblem_twotone.svg" alt="Mo360 Immersive Studio Emblem" />
+          <span class="mo360-site-brand-stack">
+            <span class="mo360-site-brand-row">
+              <span class="mo360-site-brand-main">MO360 IMMERSIVE</span>
+              <span class="mo360-site-brand-tag">STUDIO</span>
+            </span>
+            <span class="mo360-site-brand-sub">Plymouth, Devon, United Kingdom</span>
+          </span>
+        </a>
+        <p class="mo360-footer-desc">
+          Mo360 Immersive Media Lab is the active R&amp;D division of Mo360 Immersive Studio in Plymouth, Devon, founded by Mohamed Elwakil.
+        </p>
+        <div class="mo360-footer-direct">
+          <a href="mailto:info@mo360immersivestudio.co.uk">info@mo360immersivestudio.co.uk</a>
+          <a href="tel:+447568668918">+44 7568 668918</a>
+          <a href="https://www.instagram.com/mo360.uk" target="_blank" rel="noopener noreferrer">Instagram @mo360.uk</a>
         </div>
       </div>
+      <div class="mo360-footer-col">
+        <h4>Studio Divisions</h4>
+        <ul class="mo360-footer-list">
+          <li><a href="/">Studio Home</a></li>
+          <li><a href="/immersive-lab/">Media Lab</a></li>
+          <li><a href="/studio/">Commercial Studio</a></li>
+          <li><a href="/tours/">Mo360 Immersive Tours</a></li>
+          <li><a href="/academy/">Mo360 Immersive Academy</a></li>
+        </ul>
+      </div>
+      <div class="mo360-footer-col">
+        <h4>Community &amp; Info</h4>
+        <ul class="mo360-footer-list">
+          <li><a href="/creative-coding-plymouth/">Creative Coding Plymouth</a></li>
+          <li><a href="/about/">About &amp; Contact</a></li>
+          <li><a href="/surveys/">CAA Drone Surveys</a></li>
+          <li><a href="/archive/">Artist Archive</a></li>
+          <li><a href="/card/">Digital Card</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mo360-footer-bottom">
+      <span>Mo360 Immersive Media Lab · Part of Mo360 Immersive Studio, Plymouth, UK</span>
+      <span>Active Spatial R&amp;D · Tool Overviews Only</span>
     </div>
   </footer>
+
+  <script src="../assets/js/site-chrome.js"></script>
 </body>
 </html>

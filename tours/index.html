@@ -53,108 +53,103 @@
     ]
   }
   </script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/mo360-unified-theme.css?v=solid3col" />
-
+  <link rel="stylesheet" href="../assets/css/brand-system.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: #08090c;
-      color: #f5f5f0;
+      background: var(--mo-obsidian);
+      color: var(--mo-white);
       font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.65;
+      padding-top: var(--mo-nav-h);
       overflow-x: hidden;
     }
     .page-wrap {
-      max-width: 1220px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 52px 24px 88px;
+      padding: clamp(44px, 5vw, 72px) clamp(20px, 4vw, 40px) 84px;
     }
     .hero-block {
-      text-align: center;
-      padding: 18px 0 44px;
-      border-bottom: 1px solid rgba(200, 125, 40, 0.22);
-      margin-bottom: 52px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--mo-hairline);
+      margin-bottom: 56px;
     }
     .hero-kicker {
       display: inline-block;
-      background: #14171f;
-      border-left: 3px solid #C87D28;
-      color: #F59E0B;
+      background: var(--mo-surface);
+      border-left: 3px solid var(--mo-ochre);
+      color: var(--mo-ochre);
       font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 9px 16px;
-      margin-bottom: 22px;
+      padding: 8px 14px;
+      margin-bottom: 18px;
     }
     .hero-h1 {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3rem, 6.4vw, 5.4rem);
+      font-size: clamp(3rem, 6vw, 5.1rem);
       line-height: 0.95;
       letter-spacing: 0.03em;
-      color: #ffffff;
-      max-width: 960px;
-      margin: 0 auto 20px;
+      color: var(--mo-pure-white);
+      margin-bottom: 18px;
       text-transform: uppercase;
     }
-    .hero-h1 span { color: #F59E0B; }
+    .hero-h1 span { color: var(--mo-ochre); }
     .hero-lead {
-      max-width: 780px;
-      margin: 0 auto 30px;
-      color: #cbd2df;
+      max-width: 58ch;
+      margin-bottom: 26px;
+      color: var(--mo-text);
       font-size: 1.04rem;
-      line-height: 1.72;
+      line-height: 1.7;
     }
     .cta-row {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 36px;
+      gap: 12px;
+    }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease;
     }
     .btn-primary {
-      display: inline-block;
-      background: #F59E0B;
-      color: #08090c;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 14px 24px;
-      text-decoration: none;
+      background: var(--mo-ochre);
+      color: var(--mo-obsidian);
     }
+    .btn-primary:hover { background: var(--mo-ochre-hover); }
     .btn-secondary {
-      display: inline-block;
-      border: 1px solid #C87D28;
-      color: #F59E0B;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 14px 24px;
-      text-decoration: none;
+      background: var(--mo-surface-2);
+      color: var(--mo-pure-white);
     }
     .btn-secondary:hover {
-      background: #C87D28;
-      color: #08090c;
+      background: var(--mo-ochre);
+      color: var(--mo-obsidian);
     }
     .specs-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
-      margin-top: 24px;
+      margin-top: 36px;
     }
     .spec-card {
-      background: #14171f;
-      border-top: 3px solid #C87D28;
+      background: var(--mo-surface);
+      border: 1px solid var(--mo-hairline);
+      border-top: 3px solid var(--mo-ochre);
       padding: 20px 16px;
       text-align: center;
     }
@@ -163,28 +158,27 @@
       font-size: 0.66rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #F59E0B;
+      color: var(--mo-ochre);
       margin-bottom: 6px;
     }
     .spec-val {
       font-size: 0.98rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--mo-pure-white);
     }
     .spec-sub {
-      font-size: 0.78rem;
-      color: #9ba3b4;
+      font-size: 0.8rem;
+      color: var(--mo-muted);
       margin-top: 4px;
     }
-    .sec-head {
-      margin-bottom: 28px;
-    }
+    .sec-head { margin-bottom: 28px; }
     .sec-eyebrow {
       font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
+      font-weight: 700;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: #F59E0B;
+      color: var(--mo-ochre);
       margin-bottom: 8px;
     }
     .sec-head h2 {
@@ -192,11 +186,11 @@
       font-size: clamp(2.2rem, 4.2vw, 3.2rem);
       line-height: 1;
       letter-spacing: 0.03em;
-      color: #ffffff;
+      color: var(--mo-pure-white);
       margin-bottom: 10px;
     }
     .sec-head p {
-      color: #b5bccb;
+      color: var(--mo-muted);
       max-width: 720px;
       font-size: 0.96rem;
     }
@@ -207,9 +201,9 @@
       margin-bottom: 64px;
     }
     .sector-card {
-      background: #14171f;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-top: 3px solid #C87D28;
+      background: var(--mo-surface);
+      border: 1px solid var(--mo-hairline);
+      border-top: 3px solid var(--mo-ochre);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -232,16 +226,16 @@
       font-size: 0.66rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #F59E0B;
+      color: var(--mo-ochre);
     }
     .sector-body h3 {
       font-size: 1.2rem;
-      color: #ffffff;
+      color: var(--mo-pure-white);
       line-height: 1.3;
     }
     .sector-body p {
       font-size: 0.9rem;
-      color: #b8bfcc;
+      color: var(--mo-muted);
       line-height: 1.62;
     }
     .workflow-grid {
@@ -251,8 +245,9 @@
       margin-bottom: 64px;
     }
     .step-card {
-      background: #14171f;
-      border-left: 3px solid #C87D28;
+      background: var(--mo-surface);
+      border: 1px solid var(--mo-hairline);
+      border-left: 3px solid var(--mo-ochre);
       padding: 22px 18px;
     }
     .step-num {
@@ -260,23 +255,23 @@
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.14em;
-      color: #F59E0B;
+      color: var(--mo-ochre);
       margin-bottom: 8px;
     }
     .step-card h3 {
       font-size: 1.05rem;
-      color: #ffffff;
+      color: var(--mo-pure-white);
       margin-bottom: 8px;
     }
     .step-card p {
       font-size: 0.88rem;
-      color: #b5bccb;
+      color: var(--mo-muted);
       line-height: 1.6;
     }
     .enquire-banner {
-      background: #14171f;
-      border: 1px solid rgba(200, 125, 40, 0.28);
-      border-left: 5px solid #C87D28;
+      background: var(--mo-surface);
+      border: 1px solid var(--mo-ochre-border);
+      border-left: 5px solid var(--mo-ochre);
       padding: 36px 32px;
       display: flex;
       flex-wrap: wrap;
@@ -289,29 +284,12 @@
       font-size: clamp(2rem, 3.6vw, 2.8rem);
       line-height: 1;
       margin-bottom: 8px;
-      color: #ffffff;
+      color: var(--mo-pure-white);
     }
     .enquire-banner p {
-      color: #cbd2df;
+      color: var(--mo-text);
       max-width: 640px;
       font-size: 0.95rem;
-    }
-    footer {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 28px 24px 48px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 14px;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      color: #8a92a3;
-    }
-    footer a {
-      color: #F59E0B;
-      text-decoration: none;
     }
     @media (max-width: 960px) {
       .specs-grid, .workflow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -319,36 +297,36 @@
     }
     @media (max-width: 580px) {
       .specs-grid, .workflow-grid { grid-template-columns: 1fr; }
-      .page-wrap { padding: 32px 16px 64px; }
     }
   </style>
 </head>
 <body>
-  <nav class="mo360-nav" aria-label="Primary Navigation">
-    <a href="/" class="mo360-nav-brand">
-      <img src="../assets/brand_logos/mo360_emblem_official_clean.png" alt="Mo360 Immersive Studio Emblem" />
-      <span class="mo360-brand-stack">
-        <span class="mo360-brand-row">
-          <span class="mo360-brand-main">MO360 IMMERSIVE</span>
-          <span class="mo360-brand-badge">TOURS</span>
+  <nav class="mo360-site-nav" aria-label="Primary Navigation">
+    <a href="/" class="mo360-site-brand">
+      <img src="../assets/brand/mo360_emblem_twotone.svg" alt="Mo360 Immersive Studio Emblem" />
+      <span class="mo360-site-brand-stack">
+        <span class="mo360-site-brand-row">
+          <span class="mo360-site-brand-main">MO360 IMMERSIVE</span>
+          <span class="mo360-site-brand-tag">TOURS</span>
         </span>
-        <span class="mo360-brand-sub">360 Virtual Tours &amp; Spatial Capture</span>
+        <span class="mo360-site-brand-sub">360° Virtual Tours &amp; Spatial Capture</span>
       </span>
     </a>
-    <ul class="mo360-nav-links">
+    <ul class="mo360-site-links">
       <li><a href="/immersive-lab/">Media Lab</a></li>
-      <li><a href="/studio/">Commercial Studio</a></li>
-      <li><a href="/tours/" class="active">Mo360 Immersive Tours</a></li>
-      <li><a href="/creative-coding-plymouth/">Creative Coding Plymouth</a></li>
-      <li><a href="/academy/">Mo360 Immersive Academy</a></li>
+      <li><a href="/studio/">Commercial</a></li>
+      <li><a href="/tours/" class="active">Tours</a></li>
+      <li><a href="/creative-coding-plymouth/">Creative Coding</a></li>
+      <li><a href="/academy/">Academy</a></li>
       <li><a href="/about/">About</a></li>
+      <li><a href="/about/#contact" class="nav-cta">Contact</a></li>
     </ul>
-    <button class="mo360-ham" type="button" aria-label="Toggle Menu" onclick="document.getElementById('mo360Drawer').classList.toggle('open')">
+    <button class="mo360-site-ham" type="button" aria-label="Toggle Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </nav>
-  <div class="mo360-drawer" id="mo360Drawer">
-    <a href="/">Home</a>
+  <div class="mo360-site-drawer" id="mo360SiteDrawer">
+    <a href="/">Studio Home</a>
     <a href="/immersive-lab/">Media Lab</a>
     <a href="/studio/">Commercial Studio</a>
     <a href="/tours/" class="active">Mo360 Immersive Tours</a>
@@ -356,19 +334,30 @@
     <a href="/academy/">Mo360 Immersive Academy</a>
     <a href="/about/">About</a>
     <a href="/surveys/">Drone Surveys</a>
-    <a href="/about/#contact" style="background:#F59E0B;color:#08090c;">Book Capture</a>
+    <a href="/about/#contact" class="drawer-cta">Book Capture</a>
   </div>
 
   <main class="page-wrap">
     <section class="hero-block">
-      <div class="hero-kicker">Mo360 Immersive Studio | Plymouth, Devon &amp; Cornwall</div>
-      <h1 class="hero-h1">360 VIRTUAL TOURS &amp; <span>SPATIAL CAPTURE</span></h1>
-      <p class="hero-lead">
-        Mo360 Immersive Tours produces high-resolution 360-degree virtual tours, interactive web walkthroughs, and spatial digital twins for museums, heritage sites, architectural spaces, and hospitality venues across Plymouth, Devon, and Cornwall.
-      </p>
-      <div class="cta-row">
-        <a href="mailto:info@mo360immersivestudio.co.uk?subject=Mo360%20Immersive%20Tours%20360%20Capture%20Enquiry" class="btn-primary">Commission a 360 Virtual Tour</a>
-        <a href="/immersive-lab/" class="btn-secondary">Explore Media Lab R&amp;D</a>
+      <div class="mo360-hero-split">
+        <div>
+          <div class="hero-kicker">Mo360 Immersive Studio · Plymouth, Devon &amp; Cornwall</div>
+          <h1 class="hero-h1">360 VIRTUAL TOURS &amp; <span>SPATIAL CAPTURE</span></h1>
+          <p class="hero-lead">
+            Mo360 Immersive Tours produces high-resolution 360-degree virtual tours, interactive web walkthroughs, and spatial digital twins for museums, heritage sites, architectural spaces, and hospitality venues across Plymouth, Devon, and Cornwall.
+          </p>
+          <div class="cta-row">
+            <a href="mailto:info@mo360immersivestudio.co.uk?subject=Mo360%20Immersive%20Tours%20360%20Capture%20Enquiry" class="btn-primary">Commission a 360 Virtual Tour</a>
+            <a href="/immersive-lab/" class="btn-secondary">Explore Media Lab R&amp;D</a>
+          </div>
+        </div>
+        <aside class="mo360-hero-frame">
+          <img src="../assets/06_the_box_interior_gallery_plymouth_real.jpg" alt="Gallery interior spatial capture study in Plymouth" />
+          <div class="mo360-hero-frame-cap">
+            <strong>HDR 360° Spatial Capture</strong>
+            <span>Web &amp; VR Delivery · Devon &amp; UK</span>
+          </div>
+        </aside>
       </div>
 
       <div class="specs-grid">
@@ -474,21 +463,62 @@
           Share your venue size, location, and timeline to receive a clear capture plan and quotation from Mo360 Immersive Studio in Plymouth.
         </p>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+      <div class="cta-row">
         <a href="mailto:info@mo360immersivestudio.co.uk?subject=Mo360%20Immersive%20Tours%20Enquiry" class="btn-primary">Email Studio</a>
         <a href="tel:+447568668918" class="btn-secondary">+44 7568 668918</a>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span>Mo360 Immersive Tours | Part of Mo360 Immersive Studio, Plymouth, UK</span>
-    <span>
-      <a href="/">Home</a> &middot;
-      <a href="/about/">About</a> &middot;
-      <a href="/surveys/">Drone Surveys</a> &middot;
-      <a href="https://www.instagram.com/mo360.uk" target="_blank" rel="noopener">Instagram @mo360.uk</a>
-    </span>
+  <footer class="mo360-site-footer">
+    <div class="mo360-footer-inner">
+      <div>
+        <a href="/" class="mo360-footer-brand">
+          <img src="../assets/brand/mo360_emblem_twotone.svg" alt="Mo360 Immersive Studio Emblem" />
+          <span class="mo360-site-brand-stack">
+            <span class="mo360-site-brand-row">
+              <span class="mo360-site-brand-main">MO360 IMMERSIVE</span>
+              <span class="mo360-site-brand-tag">STUDIO</span>
+            </span>
+            <span class="mo360-site-brand-sub">Plymouth, Devon, United Kingdom</span>
+          </span>
+        </a>
+        <p class="mo360-footer-desc">
+          Mo360 Immersive Tours is the 360-degree virtual tour and spatial capture service of Mo360 Immersive Studio in Plymouth, Devon.
+        </p>
+        <div class="mo360-footer-direct">
+          <a href="mailto:info@mo360immersivestudio.co.uk">info@mo360immersivestudio.co.uk</a>
+          <a href="tel:+447568668918">+44 7568 668918</a>
+          <a href="https://www.instagram.com/mo360.uk" target="_blank" rel="noopener noreferrer">Instagram @mo360.uk</a>
+        </div>
+      </div>
+      <div class="mo360-footer-col">
+        <h4>Studio Divisions</h4>
+        <ul class="mo360-footer-list">
+          <li><a href="/">Studio Home</a></li>
+          <li><a href="/immersive-lab/">Media Lab</a></li>
+          <li><a href="/studio/">Commercial Studio</a></li>
+          <li><a href="/tours/">Mo360 Immersive Tours</a></li>
+          <li><a href="/academy/">Mo360 Immersive Academy</a></li>
+        </ul>
+      </div>
+      <div class="mo360-footer-col">
+        <h4>Community &amp; Info</h4>
+        <ul class="mo360-footer-list">
+          <li><a href="/creative-coding-plymouth/">Creative Coding Plymouth</a></li>
+          <li><a href="/about/">About &amp; Contact</a></li>
+          <li><a href="/surveys/">CAA Drone Surveys</a></li>
+          <li><a href="/archive/">Artist Archive</a></li>
+          <li><a href="/card/">Digital Card</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mo360-footer-bottom">
+      <span>Mo360 Immersive Tours · Part of Mo360 Immersive Studio, Plymouth, UK</span>
+      <span>Service Area: Plymouth, Devon, Cornwall &amp; UK</span>
+    </div>
   </footer>
+
+  <script src="../assets/js/site-chrome.js"></script>
 </body>
 </html>

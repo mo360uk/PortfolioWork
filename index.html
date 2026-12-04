@@ -146,7 +146,7 @@
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--black:#0a0a0a;--gb:#F59E0B;--white:#f5f5f0;--grey:#888880;--dark:#141414;--border:rgba(212,147,69,0.15);}
+:root{--black:#0B0C0F;--gb:#C87D28;--white:#F5F5F0;--grey:#9AA2B2;--dark:#13151B;--border:rgba(212,147,69,0.15);}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
@@ -166,16 +166,16 @@ nav{position:fixed;top:0;left:0;right:0;padding:1rem 2.5rem;display:flex;justify
 .mob-menu a{color:var(--white);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;padding:.5rem 0;border-bottom:1px solid var(--border);}
 .mob-menu.open{display:flex;}
 
-/* HERO — Plymouth Sound panoramic */
+/* HERO - Plymouth Sound panoramic */
 .hero{min-height:100vh;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;}
 .hero-bg{position:absolute;inset:0;overflow:hidden;background:#06080b;}
 .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.35s cubic-bezier(.22,.61,.36,1),transform 6.5s ease-out;filter:brightness(.58) contrast(1.08) saturate(1.12);will-change:opacity,transform;}
 .hero-slide.active{opacity:1;transform:scale(1);}
-.hero-project-hud{display:inline-flex;align-items:center;gap:10px;background:rgba(10,14,20,0.92);border:1px solid rgba(245,158,11,0.5);padding:7px 14px;margin-bottom:18px;border-radius:2px;}
-.hero-hud-label{font-family:'Space Mono',monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#F59E0B;font-weight:700;}
+.hero-project-hud{display:inline-flex;align-items:center;gap:10px;background:rgba(10,14,20,0.92);border:1px solid rgba(200,125,40,0.5);padding:7px 14px;margin-bottom:18px;border-radius:2px;}
+.hero-hud-label{font-family:'Space Mono',monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#C87D28;font-weight:700;}
 .hero-hud-dots{display:inline-flex;gap:6px;align-items:center;}
 .hero-hud-dot{width:22px;height:4px;background:rgba(255,255,255,0.22);border:none;cursor:pointer;padding:0;transition:all .25s ease;}
-.hero-hud-dot.active{background:#F59E0B;width:32px;}
+.hero-hud-dot.active{background:#C87D28;width:32px;}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,11,0.72) 0%,rgba(6,8,11,0.34) 42%,rgba(6,8,11,0.95) 100%),linear-gradient(90deg,rgba(6,8,11,0.88) 0%,rgba(6,8,11,0.45) 55%,rgba(6,8,11,0.2) 100%);pointer-events:none;}
 .hero-content{position:relative;z-index:2;padding:7.5rem 4rem 5rem;max-width:980px;}
 .eyebrow-sm{display:inline-flex;align-items:center;gap:.6rem;font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gb);margin-bottom:1.5rem;}
@@ -210,7 +210,7 @@ section{position:relative;z-index:1;padding:6rem 4rem;max-width:1300px;margin:0 
 h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,4vw,3.2rem);letter-spacing:.03em;line-height:1;margin-bottom:1rem;}
 .sec-sub{font-size:.72rem;color:var(--grey);line-height:1.8;max-width:560px;}
 
-/* DOME — immersive section */
+/* DOME - immersive section */
 .dome-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem;}
 .dome-card{position:relative;overflow:hidden;border:1px solid var(--border);transition:border-color .3s;}
 .dome-card:hover{border-color:var(--gb);}
@@ -498,62 +498,62 @@ footer{position:relative;z-index:1;padding:2rem 4rem;border-top:1px solid var(--
 .flagship-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0d141d;border-bottom:1px solid rgba(212,147,69,0.2);}
 .flagship-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
 .flagship-card:hover .flagship-media img{transform:scale(1.03);}
-.flagship-num{position:absolute;top:14px;left:14px;background:rgba(10,10,10,0.86);border:1px solid rgba(212,147,69,0.55);color:#F59E0B;font-family:'Space Mono',monospace;font-size:.66rem;font-weight:700;letter-spacing:.12em;padding:5px 11px;border-radius:99px;backdrop-filter:blur(8px);}
+.flagship-num{position:absolute;top:14px;left:14px;background:rgba(10,10,10,0.86);border:1px solid rgba(212,147,69,0.55);color:#C87D28;font-family:'Space Mono',monospace;font-size:.66rem;font-weight:700;letter-spacing:.12em;padding:5px 11px;border-radius:99px;backdrop-filter:blur(8px);}
 .flagship-status{position:absolute;top:14px;right:14px;background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.5);color:#6ee7b7;font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:99px;backdrop-filter:blur(8px);}
 .flagship-body{padding:1.8rem 1.8rem 2rem;display:flex;flex-direction:column;flex:1;justify-content:space-between;gap:1.2rem;}
-.flagship-eyebrow{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#F59E0B;margin-bottom:.45rem;}
+.flagship-eyebrow{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#C87D28;margin-bottom:.45rem;}
 .flagship-title{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.04em;line-height:1.08;color:#f5f5f0;margin-bottom:.65rem;}
 .flagship-desc{font-size:.9rem;line-height:1.65;color:#c9c9c2;}
 .flagship-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:.85rem;}
 .flagship-tag{font-family:'Space Mono',monospace;font-size:.62rem;padding:4px 9px;border-radius:6px;background:rgba(212,147,69,0.1);border:1px solid rgba(212,147,69,0.25);color:#e7cfa8;}
 .flagship-actions{display:flex;flex-wrap:wrap;gap:9px;padding-top:.85rem;border-top:1px solid rgba(255,255,255,0.08);}
-.flagship-btn-primary{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:99px;background:linear-gradient(135deg,#F59E0B,#F59E0B);color:#0a0a0a;font-size:.76rem;font-weight:700;text-decoration:none;transition:opacity .2s;}
+.flagship-btn-primary{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:99px;background:linear-gradient(135deg,#C87D28,#C87D28);color:#0a0a0a;font-size:.76rem;font-weight:700;text-decoration:none;transition:opacity .2s;}
 .flagship-btn-primary:hover{opacity:.9;}
 .flagship-btn-sec{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:99px;border:1px solid rgba(212,147,69,0.4);background:rgba(212,147,69,0.08);color:#f5f5f0;font-size:.75rem;font-weight:600;text-decoration:none;transition:all .2s;}
-.flagship-btn-sec:hover{border-color:#F59E0B;color:#F59E0B;}
+.flagship-btn-sec:hover{border-color:#C87D28;color:#C87D28;}
 .residency-strip{margin-top:2.2rem;padding:1.5rem 2rem;border-radius:16px;background:linear-gradient(135deg,rgba(212,147,69,0.1),rgba(14,107,168,0.1));border:1px solid rgba(212,147,69,0.32);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem;}
 @media(max-width:900px){.flagship-grid{grid-template-columns:1fr;}.flagship-section{padding:3.8rem 1.25rem;}}
 
 
-/* BOLD STUDIO ONE-PAGE PROGRESS, LIVE 3D EMBED STAGE & ECOSYSTEM WRAP-UP */
-.studio-scroll-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#F59E0B,#e6af4b,#38bdf8);z-index:999;box-shadow:0 0 10px rgba(212,147,69,0.65);pointer-events:none;}
+/* BOLD STUDIO ONE-PAGE PROGRESS, LIVE 3D EMBED STAGE & STUDIO PILLARS */
+.studio-scroll-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#C87D28,#e6af4b,#38bdf8);z-index:999;box-shadow:0 0 10px rgba(212,147,69,0.65);pointer-events:none;}
 .metrics-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:2rem;padding:1.25rem 1.5rem;border-radius:16px;background:rgba(12,14,18,0.82);border:1px solid rgba(212,147,69,0.3);backdrop-filter:blur(12px);}
 .metric-cell{border-right:1px solid rgba(255,255,255,0.08);padding-right:10px;}
 .metric-cell:last-child{border-right:none;padding-right:0;}
-.metric-val{font-family:'Bebas Neue',sans-serif;font-size:1.75rem;letter-spacing:.04em;color:#F59E0B;line-height:1;}
+.metric-val{font-family:'Bebas Neue',sans-serif;font-size:1.75rem;letter-spacing:.04em;color:#C87D28;line-height:1;}
 .metric-lbl{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#cfccc4;margin-top:4px;line-height:1.35;}
 
 .live-embed-theater{margin-top:2.4rem;border-radius:20px;overflow:hidden;border:1px solid rgba(212,147,69,0.42);background:linear-gradient(165deg,#0d131c,#070a0f);box-shadow:0 28px 70px rgba(0,0,0,0.72);}
 .theater-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:1.1rem 1.5rem;background:rgba(14,20,30,0.94);border-bottom:1px solid rgba(212,147,69,0.24);}
 .theater-tabs{display:flex;flex-wrap:wrap;gap:8px;}
 .theater-tab{padding:8px 14px;border-radius:99px;border:1px solid rgba(212,147,69,0.35);background:rgba(20,28,40,0.8);color:#d7d3cb;font-family:'Space Mono',monospace;font-size:.66rem;font-weight:700;cursor:pointer;transition:all .2s ease;}
-.theater-tab:hover{border-color:#F59E0B;color:#fff;}
-.theater-tab.active{background:linear-gradient(135deg,#F59E0B,#F59E0B);color:#0a0a0a;border-color:transparent;}
+.theater-tab:hover{border-color:#C87D28;color:#fff;}
+.theater-tab.active{background:linear-gradient(135deg,#C87D28,#C87D28);color:#0a0a0a;border-color:transparent;}
 .theater-frame-wrap{position:relative;width:100%;height:540px;background:#05080d;}
 .theater-frame-wrap iframe{width:100%;height:100%;border:none;display:block;}
 .theater-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:.9rem 1.5rem;background:rgba(10,14,20,0.96);border-top:1px solid rgba(255,255,255,0.06);font-size:.82rem;color:#c9c9c2;}
 
-.ecosystem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin-top:2rem;}
+.studio-pillars-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin-top:2rem;}
 .eco-card{border-radius:16px;overflow:hidden;border:1px solid rgba(212,147,69,0.25);background:rgba(16,18,22,0.95);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .25s ease,border-color .25s ease;}
-.eco-card:hover{transform:translateY(-4px);border-color:#F59E0B;}
+.eco-card:hover{transform:translateY(-4px);border-color:#C87D28;}
 .eco-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;}
 .eco-card-body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:6px;}
-.eco-card-tag{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#F59E0B;}
+.eco-card-tag{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#C87D28;}
 .eco-card-title{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.04em;color:#f5f5f0;}
 .eco-card-desc{font-size:.8rem;line-height:1.5;color:#a8a49c;}
 
-@media(max-width:1024px){.metrics-strip{grid-template-columns:repeat(2,minmax(0,1fr));}.ecosystem-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.theater-frame-wrap{height:440px;}}
-@media(max-width:640px){.hero{padding-top:112px;}.metrics-strip{grid-template-columns:1fr;}.metric-cell{border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;}.metric-cell:last-child{border-bottom:none;}.ecosystem-grid{grid-template-columns:1fr;}.theater-frame-wrap{height:360px;}}
+@media(max-width:1024px){.metrics-strip{grid-template-columns:repeat(2,minmax(0,1fr));}.studio-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.theater-frame-wrap{height:440px;}}
+@media(max-width:640px){.hero{padding-top:112px;}.metrics-strip{grid-template-columns:1fr;}.metric-cell{border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;}.metric-cell:last-child{border-bottom:none;}.studio-pillars-grid{grid-template-columns:1fr;}.theater-frame-wrap{height:360px;}}
 
 
 /* SHARP ARCHITECTURAL EDGES & FRESH BOLD STUDIO PALETTE OVERRIDE */
 :root{
   --black:#06080b;
-  --gb:#F59E0B;
+  --gb:#C87D28;
   --white:#FFFFFF;
   --grey:#B4B9C2;
   --dark:#0D1117;
-  --border:rgba(245,158,11,0.34);
+  --border:rgba(200,125,40,0.34);
 }
 body{background:#06080b;color:#FFFFFF;}
 .btn-p,.btn-o,.nav-links a,.patriots-referral-banner,.flagship-card,.flagship-num,.flagship-status,.flagship-tag,.flagship-btn-primary,.flagship-btn-sec,.residency-strip,.metrics-strip,.live-embed-theater,.theater-tab,.eco-card,.cred,.badge,.pstep,.dome-card,.dome-card-hero,.gcard,.dcard,.vcard,.studio-about-photo img,.view-more-btn,.gallery-more-btn{
@@ -565,18 +565,18 @@ body{background:#06080b;color:#FFFFFF;}
   box-shadow:none !important;
 }
 .flagship-card:hover,.eco-card:hover,.cred:hover,.dcard:hover{
-  border-color:#F59E0B !important;
+  border-color:#C87D28 !important;
   box-shadow:0 16px 40px rgba(0,0,0,0.65) !important;
 }
-.flagship-media{border-bottom:2px solid #F59E0B !important;}
-.flagship-num{background:#06080b !important;color:#F59E0B !important;border:1px solid #F59E0B !important;}
+.flagship-media{border-bottom:2px solid #C87D28 !important;}
+.flagship-num{background:#06080b !important;color:#C87D28 !important;border:1px solid #C87D28 !important;}
 .flagship-status{background:#052e23 !important;color:#34d399 !important;border:1px solid #10b981 !important;}
 .flagship-title,.eco-card-title,h1,h2,h3{color:#FFFFFF !important;}
 .flagship-desc,.eco-card-desc,.sec-sub,.hero-sub{color:#D4D8E0 !important;}
 .flagship-btn-primary,.theater-tab.active{
-  background:#F59E0B !important;
+  background:#C87D28 !important;
   color:#06080b !important;
-  border:1px solid #F59E0B !important;
+  border:1px solid #C87D28 !important;
   font-weight:800 !important;
   letter-spacing:0.04em;
 }
@@ -586,13 +586,13 @@ body{background:#06080b;color:#FFFFFF;}
   border:1px solid rgba(255,255,255,0.22) !important;
 }
 .flagship-btn-sec:hover,.theater-tab:hover{
-  border-color:#F59E0B !important;
-  color:#F59E0B !important;
+  border-color:#C87D28 !important;
+  color:#C87D28 !important;
 }
-.metric-val{color:#F59E0B !important;}
+.metric-val{color:#C87D28 !important;}
 .metric-lbl{color:#E2E8F0 !important;}
-.theater-header{background:#0A0E14 !important;border-bottom:2px solid #F59E0B !important;}
-nav{background:rgba(6,8,11,0.96) !important;border-bottom:1px solid rgba(245,158,11,0.35) !important;}
+.theater-header{background:#0A0E14 !important;border-bottom:2px solid #C87D28 !important;}
+nav{background:rgba(6,8,11,0.96) !important;border-bottom:1px solid rgba(200,125,40,0.35) !important;}
 
 
 /* COMPACT TABBED STUDIO ARCHIVE SHOWCASE (SHORTENS SCROLL WITHOUT REMOVING ANY WORK) */
@@ -600,21 +600,21 @@ nav{background:rgba(6,8,11,0.96) !important;border-bottom:1px solid rgba(245,158
 .archive-tabs-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid rgba(255,255,255,0.12);}
 .archive-tab-bar{display:flex;flex-wrap:wrap;gap:8px;}
 .archive-tab-btn{padding:10px 18px;border-radius:2px;border:1px solid rgba(255,255,255,0.2);background:#0D131C;color:#D4D8E0;font-family:'Space Mono',monospace;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s ease;}
-.archive-tab-btn:hover{border-color:#F59E0B;color:#F59E0B;}
-.archive-tab-btn.active{background:#F59E0B;color:#06080b;border-color:#F59E0B;}
+.archive-tab-btn:hover{border-color:#C87D28;color:#C87D28;}
+.archive-tab-btn.active{background:#C87D28;color:#06080b;border-color:#C87D28;}
 .archive-panel-hidden{display:none !important;}
 #work360,#photography,#services,#reels,#design{padding-top:2rem !important;padding-bottom:2.5rem !important;}
 @media(max-width:768px){.archive-tabs-shell{padding:2.5rem 1.25rem 0.5rem;}.archive-tab-btn{font-size:.62rem;padding:8px 12px;}}
 
 
 /* BOLD SOLID PROJECT INTERFACE UPGRADE */
-.flagship-card{background:#0c1017 !important;border:2px solid rgba(245,158,11,0.32) !important;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;}
-.flagship-card:hover{border-color:#F59E0B !important;transform:translateY(-4px);box-shadow:0 24px 56px rgba(0,0,0,0.75) !important;}
-.flagship-media{aspect-ratio:16/9;border-bottom:3px solid #F59E0B !important;background:#06080b;}
-.flagship-num{background:#F59E0B !important;color:#06080b !important;font-family:'Space Mono',monospace;font-weight:700;font-size:.66rem;letter-spacing:.1em;padding:5px 11px;border:none !important;}
+.flagship-card{background:#0c1017 !important;border:2px solid rgba(200,125,40,0.32) !important;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;}
+.flagship-card:hover{border-color:#C87D28 !important;transform:translateY(-4px);box-shadow:0 24px 56px rgba(0,0,0,0.75) !important;}
+.flagship-media{aspect-ratio:16/9;border-bottom:3px solid #C87D28 !important;background:#06080b;}
+.flagship-num{background:#C87D28 !important;color:#06080b !important;font-family:'Space Mono',monospace;font-weight:700;font-size:.66rem;letter-spacing:.1em;padding:5px 11px;border:none !important;}
 .flagship-status{background:#06080b !important;color:#34d399 !important;border:1px solid #10b981 !important;font-family:'Space Mono',monospace;font-weight:700;font-size:.62rem;letter-spacing:.1em;padding:5px 10px;}
 .flagship-body{padding:1.75rem 1.85rem 1.95rem !important;background:#0c1017;gap:1.1rem;}
-.flagship-eyebrow{color:#F59E0B !important;font-size:.68rem !important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.45rem;}
+.flagship-eyebrow{color:#C87D28 !important;font-size:.68rem !important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.45rem;}
 .flagship-title{font-family:'DM Sans',sans-serif !important;font-weight:700 !important;font-size:clamp(1.32rem,2vw,1.62rem) !important;letter-spacing:-.01em !important;line-height:1.18 !important;color:#FFFFFF !important;margin-bottom:.65rem;}
 .flagship-desc{font-size:.92rem !important;line-height:1.6 !important;color:#E2E8F0 !important;font-weight:400;}
 .flagship-tags{gap:7px !important;margin-top:1rem !important;}
@@ -624,15 +624,15 @@ nav{background:rgba(6,8,11,0.96) !important;border-bottom:1px solid rgba(245,158
 .flagship-btn-sec{padding:10px 15px !important;font-size:.72rem !important;font-weight:600;background:#141b26 !important;}
 
 
-.flagship-brief{margin-top:.85rem;padding:.85rem 1rem;background:#070a0f;border-left:3px solid #F59E0B;display:flex;flex-direction:column;gap:.5rem;}
+.flagship-brief{margin-top:.85rem;padding:.85rem 1rem;background:#070a0f;border-left:3px solid #C87D28;display:flex;flex-direction:column;gap:.5rem;}
 .flagship-brief-row{font-size:.83rem;line-height:1.55;color:#cbd5e1;}
-.flagship-brief-row strong{color:#F59E0B;font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;margin-right:6px;}
+.flagship-brief-row strong{color:#C87D28;font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;margin-right:6px;}
 
 
 /* STRICT 3-COLOUR BOLD SOLID ARCHITECTURAL SYSTEM (BLACK + DARK GREY + OCHRE YELLOW, ZERO OUTLINE FRAMES) */
 body{background:#08090c !important;color:#ffffff !important;}
 nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
-.hero-project-hud{background:#161920 !important;border:none !important;border-left:4px solid #F59E0B !important;}
+.hero-project-hud{background:#161920 !important;border:none !important;border-left:4px solid #C87D28 !important;}
 .flagship-card,.eco-card,.live-embed-theater,.metrics-strip,.residency-strip,.cred,.pstep,.dome-card,.gcard,.dcard,.vcard,.theater-header{
   background:#15181f !important;
   border:none !important;
@@ -644,12 +644,12 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
   transform:translateY(-3px);
 }
 .flagship-body{background:transparent !important;}
-.flagship-media{border-bottom:3px solid #F59E0B !important;}
-.flagship-num{background:#F59E0B !important;color:#08090c !important;border:none !important;}
-.flagship-status{background:#242934 !important;color:#F59E0B !important;border:none !important;}
+.flagship-media{border-bottom:3px solid #C87D28 !important;}
+.flagship-num{background:#C87D28 !important;color:#08090c !important;border:none !important;}
+.flagship-status{background:#242934 !important;color:#C87D28 !important;border:none !important;}
 .flagship-tag{background:#222630 !important;color:#e5e7eb !important;border:none !important;}
 .flagship-btn-primary,.btn-p,.theater-tab.active{
-  background:#F59E0B !important;
+  background:#C87D28 !important;
   color:#08090c !important;
   border:none !important;
   font-weight:800 !important;
@@ -661,11 +661,11 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
   font-weight:700 !important;
 }
 .flagship-btn-sec:hover,.btn-o:hover,.theater-tab:hover,.view-more-btn:hover,.gallery-more-btn:hover{
-  background:#F59E0B !important;
+  background:#C87D28 !important;
   color:#08090c !important;
   border:none !important;
 }
-.metric-cell{background:#15181f !important;border:none !important;border-top:3px solid #F59E0B !important;}
+.metric-cell{background:#15181f !important;border:none !important;border-top:3px solid #C87D28 !important;}
 
 
 /* BOLD SOLID 3-COLOUR MOBILE DRAWER & UNOBSTRUCTED PHONE HERO PHOTO */
@@ -674,7 +674,7 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
   background:#0b0d11 !important;
   padding:16px 20px 24px !important;
   gap:8px !important;
-  border-bottom:3px solid #F59E0B !important;
+  border-bottom:3px solid #C87D28 !important;
 }
 .mob-menu a{
   background:#15181f !important;
@@ -690,10 +690,10 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
 }
 .mob-menu a:hover{
   background:#222630 !important;
-  color:#F59E0B !important;
+  color:#C87D28 !important;
 }
 .mob-menu a.mob-cta{
-  background:#F59E0B !important;
+  background:#C87D28 !important;
   color:#08090c !important;
 }
 @media (max-width: 768px) {
@@ -761,7 +761,7 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
 /* SQUARE ARCHITECTURAL PORTRAIT & DARK CINEMA HOVER-TO-OPEN SYSTEM */
 .studio-about{max-width:960px !important;margin:0 auto 2.5rem !important;padding:0 1.5rem !important;text-align:left !important;}
 .studio-about .eyebrow{justify-content:flex-start !important;margin-bottom:.35rem !important;}
-.studio-about-inner{background:#15181f !important;border-left:4px solid #F59E0B !important;border-radius:2px !important;padding:1.85rem 2rem !important;display:flex !important;align-items:flex-start !important;gap:2rem !important;text-align:left !important;}
+.studio-about-inner{background:#15181f !important;border-left:4px solid #C87D28 !important;border-radius:2px !important;padding:1.85rem 2rem !important;display:flex !important;align-items:flex-start !important;gap:2rem !important;text-align:left !important;}
 .studio-about-photo{position:relative !important;flex-shrink:0 !important;width:168px !important;height:168px !important;border-radius:2px !important;overflow:hidden !important;border:none !important;outline:none !important;box-shadow:none !important;background:#08090c !important;isolation:isolate !important;}
 .studio-about-photo img{width:100% !important;height:100% !important;object-fit:cover !important;object-position:center top !important;border-radius:2px !important;filter:brightness(.86) contrast(1.06) !important;transition:filter .35s ease,transform .4s ease !important;}
 .studio-about-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,9,12,0.08) 0%,rgba(8,9,12,0.48) 100%);transition:opacity .35s ease;}
@@ -769,10 +769,10 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
 .studio-about-photo:hover::after{opacity:.35;}
 .studio-about-role{font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.05rem;line-height:1.35;color:#ffffff;margin-bottom:.55rem;}
 .studio-about-text{font-size:.9rem !important;line-height:1.68 !important;color:#d1d5db !important;margin:0 0 1.15rem !important;}
-.studio-about-text strong{color:#F59E0B !important;}
+.studio-about-text strong{color:#C87D28 !important;}
 .studio-about-btn{background:#222630 !important;color:#ffffff !important;border:none !important;border-radius:2px !important;font-family:'Space Mono',monospace !important;font-size:.66rem !important;font-weight:700 !important;padding:.75rem 1.4rem !important;letter-spacing:.1em !important;text-transform:uppercase !important;}
-.studio-about-btn:hover{background:#F59E0B !important;color:#08090c !important;border:none !important;}
-.flagship-status{background:#15181f !important;color:#ffffff !important;border:none !important;border-left:3px solid #F59E0B !important;}
+.studio-about-btn:hover{background:#C87D28 !important;color:#08090c !important;border:none !important;}
+.flagship-status{background:#15181f !important;color:#ffffff !important;border:none !important;border-left:3px solid #C87D28 !important;}
 @media(max-width:640px){
   .studio-about{padding:0 1rem !important;}
   .studio-about-inner{flex-direction:column !important;align-items:flex-start !important;gap:1.25rem !important;padding:1.35rem 1.25rem !important;}
@@ -809,7 +809,7 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
   z-index:3;
   pointer-events:none;
   opacity:0;
-  background:#F59E0B;
+  background:#C87D28;
   color:#08090c;
   font-family:'Space Mono',monospace;
   font-size:.68rem;
@@ -849,36 +849,49 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
 .no-vignette::before{display:none !important;}
 .no-vignette img{filter:none !important;}
 </style>
+<link rel="stylesheet" href="assets/css/brand-system.css" />
+<style>
+  nav.mo360-site-nav { padding: 0 clamp(16px, 3vw, 36px) !important; height: 72px !important; background: rgba(11, 12, 15, 0.96) !important; border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important; }
+  footer.mo360-site-footer { display: block !important; padding: 52px clamp(20px, 5vw, 64px) 40px !important; background: #0B0C0F !important; border-top: 1px solid rgba(255, 255, 255, 0.08) !important; }
+  @media (max-width: 640px) {
+    .flagship-btn-primary, .flagship-btn-sec, .studio-about-btn, .archive-tab-btn, .crow a, .btn-p, .btn-o, .see-more-btn, .filter-btn {
+      min-height: 44px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+  }
+</style>
 </head>
 <body>
 <div class="studio-scroll-bar" id="studioScrollBar"></div>
 
-<nav aria-label="Primary Navigation">
-  <a href="/" class="nav-logo" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
-    <img src="assets/brand_logos/mo360_emblem_official_clean.png" alt="Mo360 Immersive Studio Logo" style="width:42px;height:42px;object-fit:contain;flex-shrink:0;">
-    <span style="display:flex;flex-direction:column;line-height:1.05;">
-      <span style="display:flex;align-items:center;gap:7px;">
-        <span style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.04em;color:#FFFFFF;">Mo360 Immersive</span>
-        <span style="font-family:'Space Mono',monospace;font-size:.58rem;font-weight:700;letter-spacing:.06em;padding:3px 8px;background:#F59E0B;color:#08090c;border-radius:2px;">Studio</span>
+<nav class="mo360-site-nav" aria-label="Primary Navigation">
+  <a href="/" class="mo360-site-brand">
+    <img src="assets/brand/mo360_emblem_twotone.svg" alt="Mo360 Immersive Studio Emblem" />
+    <span class="mo360-site-brand-stack">
+      <span class="mo360-site-brand-row">
+        <span class="mo360-site-brand-main">MO360 IMMERSIVE</span>
+        <span class="mo360-site-brand-tag">STUDIO</span>
       </span>
-      <span style="font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.08em;color:#9ca3af;margin-top:3px;">Plymouth, UK</span>
+      <span class="mo360-site-brand-sub">Plymouth, Devon, United Kingdom</span>
     </span>
   </a>
-  <ul class="nav-links" style="align-items:center;gap:1.15rem;">
+  <ul class="mo360-site-links">
     <li><a href="/immersive-lab/">Media Lab</a></li>
-    <li><a href="/studio/">Commercial Studio</a></li>
-    <li><a href="/tours/">Mo360 Immersive Tours</a></li>
-    <li><a href="/creative-coding-plymouth/">Creative Coding Plymouth</a></li>
-    <li><a href="/academy/">Mo360 Immersive Academy</a></li>
+    <li><a href="/studio/">Commercial</a></li>
+    <li><a href="/tours/">Tours</a></li>
+    <li><a href="/creative-coding-plymouth/">Creative Coding</a></li>
+    <li><a href="/academy/">Academy</a></li>
     <li><a href="/about/">About</a></li>
-    <!-- Store hidden until stocked -->
-    <li style="display:none;"><a href="https://shop.mo360immersivestudio.co.uk" target="_blank" rel="noopener noreferrer">Store</a></li>
-    <li><a href="#contact" style="background:#F59E0B;color:#06080b;padding:0.35rem 0.85rem;font-weight:700;">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
   </ul>
-  <button class="hamburger" onclick="document.getElementById('mainMobMenu').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button class="mo360-site-ham" type="button" aria-label="Toggle Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
-
-<div class="mob-menu" id="mainMobMenu">
+<div class="mo360-site-drawer" id="mo360SiteDrawer">
+  <a href="/" class="active">Studio Home</a>
   <a href="/immersive-lab/">Media Lab</a>
   <a href="/studio/">Commercial Studio</a>
   <a href="/tours/">Mo360 Immersive Tours</a>
@@ -886,12 +899,10 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
   <a href="/academy/">Mo360 Immersive Academy</a>
   <a href="/about/">About</a>
   <a href="/surveys/">Drone Surveys</a>
-  <!-- Store hidden until stocked -->
-  <a href="https://shop.mo360immersivestudio.co.uk" target="_blank" rel="noopener noreferrer" style="display:none;">Store</a>
-  <a href="#contact" class="mob-cta" onclick="this.closest('.mob-menu').classList.remove('open')">Contact</a>
+  <a href="#contact" class="drawer-cta">Contact Studio</a>
 </div>
 
-<!-- HERO — Plymouth Sound from Smeaton Tower -->
+<!-- HERO - Plymouth Sound from Smeaton Tower -->
 <div class="hero">
   <div class="hero-bg" id="heroShowcase">
     <div class="hero-slide active" data-title="01. Plymouth Chronicles 3D" style="background-image:url('figureheads/ships/windsor-castle.jpg');background-position:center 35%;"></div>
@@ -901,13 +912,6 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
   </div>
   <div class="hero-overlay"></div>
   <div class="hero-content reveal">
-    <!-- Practice-Led Residency & Cultural Credentials Banner -->
-    <div class="patriots-referral-banner" style="display:inline-flex;align-items:center;gap:12px;background:#161920;border:none;border-left:4px solid #F59E0B;padding:12px 18px;border-radius:2px;margin-bottom:20px;flex-wrap:wrap;">
-      <span style="font-size:0.78rem;font-weight:700;letter-spacing:0.4px;color:var(--gb);">Mo360 Immersive Studio, Plymouth, UK</span>
-      <span style="font-size:0.82rem;color:#f1eee8;">Mo Elwakil. Artist, creative technologist and researcher.</span>
-      <a href="#latest-works" style="font-size:0.78rem;font-weight:700;color:var(--gb);text-decoration:underline;margin-left:4px;">See selected works</a>
-    </div>
-
     <div class="hero-project-hud" aria-label="Featured Hero Project Switcher">
       <span class="hero-hud-label" id="heroHudLabel">01. Plymouth Chronicles 3D</span>
       <div class="hero-hud-dots">
@@ -921,7 +925,7 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
     <h1 style="text-transform:none;">Immersive art for <span class="g">people to share.</span></h1>
     <p class="hero-sub">I make 3D heritage projects, virtual tours, fulldome cinema and interactive sensory work in Plymouth and Devon. Current work includes <strong>Plymouth Chronicles 3D</strong>, <strong>Tavistock Heritage VR</strong>, <strong>Death of the Nile</strong> and early explorations for <strong>TAWAF</strong>. I also built the website for Plymouth Patriots Basketball Club at <a href="https://www.plymouthpatriotsbasketball.com" target="_blank" style="color:var(--gb);text-decoration:underline;font-weight:600;">plymouthpatriotsbasketball.com</a>.</p>
     <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:28px;">
-      <a href="figureheads/story.html" class="btn-p" style="background:#F59E0B;color:#08090c;border:none;font-weight:800;padding:14px 24px;border-radius:2px;">Plymouth Chronicles 3D</a>
+      <a href="figureheads/story.html" class="btn-p" style="background:#C87D28;color:#08090c;border:none;font-weight:800;padding:14px 24px;border-radius:2px;">Plymouth Chronicles 3D</a>
       <a href="#early-explorations" class="btn-o" style="background:#222630;color:#ffffff;border:none;font-weight:700;padding:14px 22px;border-radius:2px;">TAWAF early explorations</a>
       <a href="immersive-lab/tavistock-heritage-vr.html" class="btn-o" style="background:#222630;color:#ffffff;border:none;font-weight:700;padding:14px 22px;border-radius:2px;">Tavistock Heritage VR</a>
       <a href="immersive-lab/" class="btn-o" style="background:#222630;color:#ffffff;border:none;font-weight:700;padding:14px 22px;border-radius:2px;">Media Lab</a>
@@ -936,11 +940,11 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
   </div>
 </div>
 
-<!-- ABOUT THIS STUDIO — Real Ideas Residency Bio + Architectural Square Portrait -->
+<!-- ABOUT THIS STUDIO - Real Ideas Residency Bio + Architectural Square Portrait -->
 <div class="studio-about reveal">
   <div class="studio-about-inner">
     <div class="studio-about-photo">
-      <img loading="lazy" src="assets/img/home/home-01.jpg" alt="Mohamed Elwakil — Immersive Media Artist, Creative Technologist, Researcher, and Art Facilitator">
+      <img loading="lazy" src="assets/img/home/home-01.jpg" alt="Mohamed Elwakil - Immersive Media Artist, Creative Technologist, Researcher, and Art Facilitator">
     </div>
     <div class="studio-about-copy">
       <p class="eyebrow" style="text-transform:none;">About Mo, Plymouth, UK</p>
@@ -1061,7 +1065,7 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
   <!-- EARLY EXPLORATIONS AND PROTOTYPES (TAWAF) -->
   <div id="early-explorations" class="reveal" style="margin-top:3.5rem;">
     <p class="eyebrow" style="text-transform:none;">Work in development</p>
-    <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-top:.35rem;text-transform:none;">Early explorations <span style="color:#F59E0B;">and prototypes</span></h2>
+    <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-top:.35rem;text-transform:none;">Early explorations <span style="color:#C87D28;">and prototypes</span></h2>
     <p class="sec-sub">Projects I am developing for future residencies and public sharing. The visuals below are early explorations and prototypes, not finished works.</p>
   </div>
 
@@ -1123,7 +1127,7 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
 <section id="immersive-lab-section" class="reveal" style="margin-top:3.5rem;">
   <div style="margin-bottom:1.4rem;">
     <p class="eyebrow" style="text-transform:none;">Research tools, courses and guided tours</p>
-    <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-top:.35rem;text-transform:none;">Media Lab, <span style="color:#F59E0B;">Academy and Tours</span></h2>
+    <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-top:.35rem;text-transform:none;">Media Lab, <span style="color:#C87D28;">Academy and Tours</span></h2>
   </div>
   <div class="flagship-grid" style="margin-top:0;">
     <article class="flagship-card" id="media-lab-rnd">
@@ -1191,7 +1195,7 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
 <section id="creative-coding-section" class="reveal" style="margin-top:3.5rem;">
   <div style="margin-bottom:1.4rem;">
     <p class="eyebrow" style="text-transform:none;">Community</p>
-    <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-top:.35rem;text-transform:none;">Creative Coding <span style="color:#F59E0B;">Plymouth</span></h2>
+    <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-top:.35rem;text-transform:none;">Creative Coding <span style="color:#C87D28;">Plymouth</span></h2>
   </div>
   <div class="flagship-grid" style="margin-top:0;grid-template-columns:minmax(0,680px);">
     <article class="flagship-card">
@@ -1218,7 +1222,7 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
 <section id="studio-commercial-work" class="reveal" style="margin-top:3.5rem;">
   <div style="margin-bottom:1.4rem;">
     <p class="eyebrow" style="text-transform:none;">Mo360 Immersive Studio</p>
-    <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-top:.35rem;text-transform:none;">Studio commercial <span style="color:#F59E0B;">work</span></h2>
+    <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-top:.35rem;text-transform:none;">Studio commercial <span style="color:#C87D28;">work</span></h2>
     <p class="sec-sub" style="margin-top:.55rem;max-width:680px;">Selected commercial websites, brand identity, aerial drone surveys and digital products built by Mo360 Immersive Studio.</p>
   </div>
   <div class="flagship-grid" style="margin-top:0;">
@@ -1381,14 +1385,14 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
 
   <div class="dome-featured reveal">
     <div class="dome-card-hero">
-      <img loading="lazy" src="assets/img/home/home-06.jpg" alt="TAWAF — live dome projection, sacred geometry pattern">
+      <img loading="lazy" src="assets/img/home/home-06.jpg" alt="TAWAF - live dome projection, sacred geometry pattern">
       <div class="dome-overlay"><div class="dome-tag">Early exploration</div><div class="dome-label">Early visual exploration of Islamic geometric patterns for a dome</div></div>
     </div>
   </div>
 
   <div class="dome-grid reveal" style="grid-template-columns:1fr;margin-top:1rem;">
     <div class="dome-card">
-      <img loading="lazy" src="assets/img/home/home-07.jpg" alt="TAWAF — four therapeutic zones concept diagram">
+      <img loading="lazy" src="assets/img/home/home-07.jpg" alt="TAWAF - four therapeutic zones concept diagram">
       <div class="dome-overlay"><div class="dome-tag">Early concept</div><div class="dome-label">Four planned visual moods: Grounding, Compassion, Clarity and Integration, inspired by chakra colours</div></div>
     </div>
   </div>
@@ -1412,7 +1416,7 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
 
   <div class="dome-featured reveal">
     <div class="dome-card-hero">
-      <img loading="lazy" src="assets/img/home/home-08.jpg" alt="Smart Fab Node — 3D-printed earth-based dome shell, desert night render">
+      <img loading="lazy" src="assets/img/home/home-08.jpg" alt="Smart Fab Node - 3D-printed earth-based dome shell, desert night render">
       <div class="dome-overlay"><div class="dome-tag">Concept render</div><div class="dome-label">Early concept render of a 3D-printed earth shell with evening projection</div></div>
     </div>
   </div>
@@ -1452,7 +1456,7 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
   <div id="moreCommunity" class="gallery-more-content gcard-hidden" style="margin-top:1.5rem;">
   <div class="gcard-grid reveal" style="margin-top:6px;">
     <div class="gcard">
-      <img loading="lazy" src="assets/img/home/home-09.jpg" alt="Creative Coding Plymouth — </cc.pl> logo">
+      <img loading="lazy" src="assets/img/home/home-09.jpg" alt="Creative Coding Plymouth - </cc.pl> logo">
       <div class="gcard-overlay"><div class="gcard-tag">Brand</div><div class="gcard-label">Creative Coding Plymouth logo</div></div>
     </div>
     <div class="gcard">
@@ -1493,27 +1497,27 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
   <style>
     .vt-wrap { max-width: 1180px; margin: 0 auto; }
     .vt-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
-    .vt-kicker { display: inline-block; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: #F59E0B; color: #08090c; padding: 6px 12px; margin-bottom: 12px; }
+    .vt-kicker { display: inline-block; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: #C87D28; color: #08090c; padding: 6px 12px; margin-bottom: 12px; }
     .vt-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 0.96; letter-spacing: 0.03em; margin: 0 0 10px; color: #ffffff; }
     .vt-sub { color: #b4bac6; max-width: 700px; margin: 0; font-size: 1rem; line-height: 1.6; }
     .vt-stage-box { background: #15181f; overflow: hidden; margin-bottom: 18px; }
     #mo360TourViewer { width: 100%; height: 540px; background: #08090c; }
     .vt-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; background: #15181f; }
-    .vt-now { font-family: 'Space Mono', monospace; font-size: 11px; color: #F59E0B; letter-spacing: 0.1em; text-transform: uppercase; }
+    .vt-now { font-family: 'Space Mono', monospace; font-size: 11px; color: #C87D28; letter-spacing: 0.1em; text-transform: uppercase; }
     .vt-now strong { color: #ffffff; margin-left: 8px; }
     .vt-controls { display: flex; flex-wrap: wrap; gap: 8px; }
     .vt-btn { background: #222630; color: #ffffff; border: none; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s ease; }
     .vt-btn:hover { background: #2d3340; }
-    .vt-btn-ochre { background: #F59E0B; color: #08090c; }
+    .vt-btn-ochre { background: #C87D28; color: #08090c; }
     .vt-btn-ochre:hover { background: #d97706; }
     .vt-scenes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .vt-scene-btn { background: #15181f; border: none; padding: 0; cursor: pointer; text-align: left; display: flex; flex-direction: column; overflow: hidden; transition: background 0.2s ease, transform 0.2s ease; }
     .vt-scene-btn:hover { background: #222630; transform: translateY(-2px); }
-    .vt-scene-btn.active { background: #222630; box-shadow: inset 0 -4px 0 #F59E0B; }
+    .vt-scene-btn.active { background: #222630; box-shadow: inset 0 -4px 0 #C87D28; }
     .vt-scene-thumb { width: 100%; aspect-ratio: 16 / 9; background: #08090c; overflow: hidden; }
     .vt-scene-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .vt-scene-meta { padding: 14px; }
-    .vt-scene-idx { font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; color: #F59E0B; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; }
+    .vt-scene-idx { font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; color: #C87D28; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; }
     .vt-scene-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.03em; color: #ffffff; line-height: 1.05; }
     .pnlm-load-box { background: #15181f !important; border-radius: 0 !important; }
     @media (max-width: 960px) {
@@ -1766,10 +1770,10 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
   </div>
   <div class="svc-grid reveal">
     <div class="svc" style="border-top:2px solid var(--gb);background:rgba(212,147,69,0.04);">
-      <div class="svc-num" style="color:#F59E0B;">01</div>
+      <div class="svc-num" style="color:#C87D28;">01</div>
       <h3 style="color:#fff;">Web apps and interactive museum tools</h3>
-      <p>I design and build websites, companion apps and interactive 3D web pages for cultural organisations, local clubs and small businesses, including the <strong>Plymouth Patriots Basketball Club</strong> website (<a href="https://www.plymouthpatriotsbasketball.com" target="_blank" style="color:#F59E0B;text-decoration:underline;">plymouthpatriotsbasketball.com</a>).</p>
-      <span class="svc-tag" style="background:#222630;color:#F59E0B;border:none;border-radius:0;">Web design, companion apps, 3D web</span>
+      <p>I design and build websites, companion apps and interactive 3D web pages for cultural organisations, local clubs and small businesses, including the <strong>Plymouth Patriots Basketball Club</strong> website (<a href="https://www.plymouthpatriotsbasketball.com" target="_blank" style="color:#C87D28;text-decoration:underline;">plymouthpatriotsbasketball.com</a>).</p>
+      <span class="svc-tag" style="background:#222630;color:#C87D28;border:none;border-radius:0;">Web design, companion apps, 3D web</span>
     </div>
 
     <div class="svc" style="border-top:2px solid var(--gb);background:rgba(212,147,69,0.04);">
@@ -1824,31 +1828,31 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
   
   .sr-wrap { max-width: 1180px; margin: 0 auto; }
   .sr-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
-  .sr-kicker { display: inline-block; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: #F59E0B; color: #08090c; padding: 6px 12px; margin-bottom: 12px; }
+  .sr-kicker { display: inline-block; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: #C87D28; color: #08090c; padding: 6px 12px; margin-bottom: 12px; }
   .sr-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 0.96; letter-spacing: 0.03em; margin: 0 0 10px; color: #ffffff; }
   .sr-sub { color: #b4bac6; max-width: 680px; margin: 0; font-size: 1rem; line-height: 1.6; }
   .sr-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
   .sr-filter-btn { background: #15181f; color: #ffffff; border: none; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 16px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
   .sr-filter-btn:hover { background: #222630; }
-  .sr-filter-btn.active { background: #F59E0B; color: #08090c; }
+  .sr-filter-btn.active { background: #C87D28; color: #08090c; }
   .sr-stage { background: #15181f; margin-bottom: 28px; overflow: hidden; }
   .sr-stage-screen { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #08090c; overflow: hidden; }
   .sr-stage-screen video, .sr-stage-screen iframe, .sr-stage-screen img { width: 100%; height: 100%; object-fit: cover; display: block; border: none; }
   .sr-stage-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; background: #15181f; }
-  .sr-stage-meta { font-family: 'Space Mono', monospace; font-size: 11px; color: #F59E0B; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; }
+  .sr-stage-meta { font-family: 'Space Mono', monospace; font-size: 11px; color: #C87D28; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; }
   .sr-stage-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 0.03em; color: #ffffff; margin: 0 0 4px; }
   .sr-stage-note { color: #b4bac6; margin: 0; font-size: 0.95rem; max-width: 720px; }
-  .sr-stage-cta { display: inline-flex; align-items: center; gap: 8px; background: #F59E0B; color: #08090c; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; padding: 12px 18px; border: none; }
+  .sr-stage-cta { display: inline-flex; align-items: center; gap: 8px; background: #C87D28; color: #08090c; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; padding: 12px 18px; border: none; }
   .sr-stage-cta:hover { background: #d97706; }
   .sr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .sr-card { background: #15181f; border: none; cursor: pointer; text-align: left; padding: 0; display: flex; flex-direction: column; transition: transform 0.2s ease, background 0.2s ease; }
   .sr-card:hover { background: #222630; transform: translateY(-2px); }
-  .sr-card.active { background: #222630; box-shadow: inset 0 -4px 0 #F59E0B; }
+  .sr-card.active { background: #222630; box-shadow: inset 0 -4px 0 #C87D28; }
   .sr-card-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #08090c; overflow: hidden; }
   .sr-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .sr-card-play { position: absolute; right: 12px; bottom: 12px; background: #F59E0B; color: #08090c; font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 10px; }
+  .sr-card-play { position: absolute; right: 12px; bottom: 12px; background: #C87D28; color: #08090c; font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 10px; }
   .sr-card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
-  .sr-card-tag { font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; color: #F59E0B; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+  .sr-card-tag { font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; color: #C87D28; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
   .sr-card-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.45rem; letter-spacing: 0.03em; color: #ffffff; margin: 0 0 8px; line-height: 1.05; }
   .sr-card-note { color: #b4bac6; font-size: 0.88rem; line-height: 1.5; margin: 0; }
   .sr-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 26px; padding: 20px 24px; background: #15181f; }
@@ -2030,7 +2034,7 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
     <p class="sec-sub">Brand identity, motion graphics, editorial design and spatial media. Tap any project to view on Behance.</p>
   </div>
 
-  <!-- Basketball Hero — Official Plymouth Patriots Client Platform -->
+  <!-- Basketball Hero - Official Plymouth Patriots Client Platform -->
   <div id="patriots-platform" class="design-hero-wrap reveal" style="border:1px solid rgba(212,147,69,0.35);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.6);margin-bottom:30px;">
     <div class="design-hero-img" style="position:relative;">
       <img src="assets/patriots_landing_cover.jpg" alt="Plymouth Patriots Basketball Club official website landing page" style="width:100%;display:block;filter:brightness(0.88);">
@@ -2187,10 +2191,53 @@ nav{background:#0b0d11 !important;border-bottom:2px solid #1f242d !important;}
   </div>
 </section>
 
-<footer>
-  <span class="footer-logo">Mo360 Immersive Studio</span>
-  <span>Mo Elwakil. Artist, creative technologist and researcher. Based in Plymouth.</span>
-  <span><a href="card/" style="color:var(--grey);text-decoration:underline;">Digital card</a></span>
+<footer class="mo360-site-footer">
+  <div class="mo360-footer-inner">
+    <div>
+      <a href="/" class="mo360-footer-brand">
+        <img src="assets/brand/mo360_emblem_twotone.svg" alt="Mo360 Immersive Studio Emblem" />
+        <span class="mo360-site-brand-stack">
+          <span class="mo360-site-brand-row">
+            <span class="mo360-site-brand-main">MO360 IMMERSIVE</span>
+            <span class="mo360-site-brand-tag">STUDIO</span>
+          </span>
+          <span class="mo360-site-brand-sub">Plymouth, Devon, United Kingdom</span>
+        </span>
+      </a>
+      <p class="mo360-footer-desc">
+        Independent creative technology, fulldome, real-time 3D, 360 virtual tours, and commercial digital production studio led by Mohamed Elwakil.
+      </p>
+      <div class="mo360-footer-direct">
+        <a href="mailto:info@mo360immersivestudio.co.uk">info@mo360immersivestudio.co.uk</a>
+        <a href="tel:+447568668918">+44 7568 668918</a>
+        <a href="https://www.instagram.com/mo360.uk" target="_blank" rel="noopener noreferrer">Instagram @mo360.uk</a>
+      </div>
+    </div>
+    <div class="mo360-footer-col">
+      <h4>Studio Divisions</h4>
+      <ul class="mo360-footer-list">
+        <li><a href="/">Studio Home</a></li>
+        <li><a href="/immersive-lab/">Media Lab</a></li>
+        <li><a href="/studio/">Commercial Studio</a></li>
+        <li><a href="/tours/">Mo360 Immersive Tours</a></li>
+        <li><a href="/academy/">Mo360 Immersive Academy</a></li>
+      </ul>
+    </div>
+    <div class="mo360-footer-col">
+      <h4>Community &amp; Info</h4>
+      <ul class="mo360-footer-list">
+        <li><a href="/creative-coding-plymouth/">Creative Coding Plymouth</a></li>
+        <li><a href="/about/">About &amp; Contact</a></li>
+        <li><a href="/surveys/">CAA Drone Surveys</a></li>
+        <li><a href="/archive/">Artist Archive</a></li>
+        <li><a href="/card/">Digital Card</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mo360-footer-bottom">
+    <span>Mo360 Immersive Studio · Plymouth, Devon, UK</span>
+    <span>Service Area: Plymouth, Devon, Cornwall &amp; UK</span>
+  </div>
 </footer>
 
 <script>
@@ -2381,5 +2428,6 @@ document.querySelectorAll('.theater-tab').forEach(function(tab) {
   </div>
 </div>
 
+<script src="assets/js/site-chrome.js"></script>
 </body>
 </html>

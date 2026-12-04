@@ -55,16 +55,17 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/brand-system.css" />
   <style>
     :root {
-      --bg: #08090c;
-      --surface: #15181f;
-      --surface-alt: #1d212b;
-      --ochre: #F59E0B;
-      --ochre-hover: #d97706;
-      --white: #ffffff;
-      --muted: #b4b9c4;
+      --bg: #0B0C0F;
+      --surface: #13151B;
+      --surface-alt: #1B1E27;
+      --ochre: #C87D28;
+      --ochre-hover: #D4882A;
+      --white: #F5F5F0;
+      --muted: #B4B9C4;
       --subtle: #828998;
       --hairline: rgba(255, 255, 255, 0.08);
     }
@@ -76,6 +77,7 @@
       color: var(--white);
       font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
       line-height: 1.65;
+      padding-top: var(--mo-nav-h);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -352,58 +354,66 @@
   </style>
 </head>
 <body>
-  <nav aria-label="Mo360 Immersive Studio Navigation" class="mo360-nav">
-    <a class="mo360-nav-brand" href="/">
-      <img alt="Mo360 Immersive Studio Emblem" src="../assets/brand_logos/mo360_emblem_official_clean.png" />
-      <span class="mo360-brand-stack">
-        <span class="mo360-brand-row">
-          <span class="mo360-brand-main">MO360 IMMERSIVE</span>
-          <span class="mo360-brand-badge">ACADEMY</span>
+  <nav aria-label="Primary Navigation" class="mo360-site-nav">
+    <a class="mo360-site-brand" href="/">
+      <img alt="Mo360 Immersive Studio Emblem" src="../assets/brand/mo360_emblem_twotone.svg" />
+      <span class="mo360-site-brand-stack">
+        <span class="mo360-site-brand-row">
+          <span class="mo360-site-brand-main">MO360 IMMERSIVE</span>
+          <span class="mo360-site-brand-tag">ACADEMY</span>
         </span>
-        <span class="mo360-brand-sub">Immersive Studio · Plymouth UK</span>
+        <span class="mo360-site-brand-sub">Workshops &amp; Planned Courses · Plymouth UK</span>
       </span>
     </a>
 
-    <ul class="mo360-nav-links">
+    <ul class="mo360-site-links">
       <li><a href="/immersive-lab/">Media Lab</a></li>
-      <li><a href="/studio/">Commercial Studio</a></li>
-      <li><a href="/tours/">Mo360 Immersive Tours</a></li>
-      <li><a href="/creative-coding-plymouth/">Creative Coding Plymouth</a></li>
-      <li><a href="/academy/" class="active">Mo360 Immersive Academy</a></li>
+      <li><a href="/studio/">Commercial</a></li>
+      <li><a href="/tours/">Tours</a></li>
+      <li><a href="/creative-coding-plymouth/">Creative Coding</a></li>
+      <li><a href="/academy/" class="active">Academy</a></li>
       <li><a href="/about/">About</a></li>
+      <li><a href="/about/#contact" class="nav-cta">Contact</a></li>
     </ul>
 
-    <button aria-label="Toggle Menu" class="mo360-ham" onclick="document.getElementById('mo360Drawer').classList.toggle('open')" type="button">
+    <button aria-label="Toggle Menu" aria-expanded="false" class="mo360-site-ham" type="button">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
-  <div class="mo360-drawer" id="mo360Drawer">
-    <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/immersive-lab/">Media Lab</a></li>
-      <li><a href="/studio/">Commercial Studio</a></li>
-      <li><a href="/tours/">Mo360 Immersive Tours</a></li>
-      <li><a href="/creative-coding-plymouth/">Creative Coding Plymouth</a></li>
-      <li><a href="/academy/" class="active">Mo360 Immersive Academy</a></li>
-      <li><a href="/about/">About</a></li>
-      <li><a href="/surveys/">Drone Surveys</a></li>
-      <li><a href="/about/#contact">Contact</a></li>
-    </ul>
+  <div class="mo360-site-drawer" id="mo360SiteDrawer">
+    <a href="/">Studio Home</a>
+    <a href="/immersive-lab/">Media Lab</a>
+    <a href="/studio/">Commercial Studio</a>
+    <a href="/tours/">Mo360 Immersive Tours</a>
+    <a href="/creative-coding-plymouth/">Creative Coding Plymouth</a>
+    <a href="/academy/" class="active">Mo360 Immersive Academy</a>
+    <a href="/about/">About</a>
+    <a href="/surveys/">Drone Surveys</a>
+    <a href="/about/#contact" class="drawer-cta">Contact Studio</a>
   </div>
 
   <main>
     <header class="hero">
-      <div class="container">
-        <span class="eyebrow">Mo360 Immersive Academy</span>
-        <h1>Structured Creative Media Courses &amp; Visiting Workshops</h1>
-        <p>
-          Mo360 Immersive Academy is the dedicated teaching arm of Mo360 Immersive Studio. Led by Mohamed Elwakil, our practical six week courses and visiting masterclasses guide artists, learners, and university cohorts through fulldome cinema, projection mapping, sacred geometry, interactive installations, and spatial audio.
-        </p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#courses">Browse All 5 Courses</a>
-          <a class="btn-secondary" href="../creative-coding-plymouth/">Creative Coding Community</a>
+      <div class="container mo360-hero-split">
+        <div>
+          <span class="eyebrow">Mo360 Immersive Academy · In Development (Planned Online &amp; In-Person Courses)</span>
+          <h1>Structured Creative Media Courses &amp; Visiting Workshops</h1>
+          <p>
+            Mo360 Immersive Academy is the teaching arm of Mo360 Immersive Studio, currently in development in Plymouth. Led by Mohamed Elwakil, our planned six-week online and in-person courses and visiting university workshops cover fulldome cinema, projection mapping, sacred geometry, interactive installations, and spatial audio.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#courses">Browse All 5 Planned Courses</a>
+            <a class="btn-secondary" href="../creative-coding-plymouth/">Creative Coding Community</a>
+          </div>
         </div>
+        <aside class="mo360-hero-frame">
+          <img src="../assets/media_lab/course_01_fulldome_cover.jpg" alt="Fulldome 180-degree spherical projection curriculum preview for Mo360 Immersive Academy" />
+          <div class="mo360-hero-frame-cap">
+            <strong>In Development</strong>
+            <span>Planned Online &amp; In-Person · Plymouth UK</span>
+          </div>
+        </aside>
       </div>
     </header>
 
@@ -602,7 +612,7 @@
           <div>
             <h2>Enquire About Courses or Visiting Lectures</h2>
             <p>
-              Available for individual learners, adult evening courses, university visiting workshops, and bespoke team training across Plymouth, Devon, London, and online.
+              Available for individual learners, adult evening courses, university visiting workshops, and tailored team training across Plymouth, Devon, London, and online.
             </p>
           </div>
           <a class="btn-primary" href="mailto:info@mo360immersivestudio.co.uk?subject=Mo360%20Immersive%20Academy%20Enquiry">Enquire Now</a>
@@ -611,23 +621,55 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
+  <footer class="mo360-site-footer">
+    <div class="mo360-footer-inner">
       <div>
-        <div class="footer-brand">Mo360 Immersive Academy · Mo360 Immersive Studio</div>
-        <div>Plymouth, Devon, United Kingdom</div>
-        <div>Led by Mohamed Elwakil, Visual Artist, Art Educator, and Creative Director.</div>
-      </div>
-      <div class="footer-contact">
-        <div><a href="mailto:info@mo360immersivestudio.co.uk">info@mo360immersivestudio.co.uk</a></div>
-        <div><a href="tel:+447568668918">+44 7568 668918</a></div>
-        <div class="footer-links">
-          <a href="/">Mo360 Immersive Studio</a>
-          <a href="../immersive-lab/">Media Lab</a>
-          <a href="../creative-coding-plymouth/">Creative Coding</a>
+        <a href="/" class="mo360-footer-brand">
+          <img src="../assets/brand/mo360_emblem_twotone.svg" alt="Mo360 Immersive Studio Emblem" />
+          <span class="mo360-site-brand-stack">
+            <span class="mo360-site-brand-row">
+              <span class="mo360-site-brand-main">MO360 IMMERSIVE</span>
+              <span class="mo360-site-brand-tag">STUDIO</span>
+            </span>
+            <span class="mo360-site-brand-sub">Plymouth, Devon, United Kingdom</span>
+          </span>
+        </a>
+        <p class="mo360-footer-desc">
+          Mo360 Immersive Academy is in development in Plymouth, Devon, led by Mohamed Elwakil, Visual Artist, Art Educator, and Creative Director.
+        </p>
+        <div class="mo360-footer-direct">
+          <a href="mailto:info@mo360immersivestudio.co.uk">info@mo360immersivestudio.co.uk</a>
+          <a href="tel:+447568668918">+44 7568 668918</a>
+          <a href="https://www.instagram.com/mo360.uk" target="_blank" rel="noopener noreferrer">Instagram @mo360.uk</a>
         </div>
       </div>
+      <div class="mo360-footer-col">
+        <h4>Studio Divisions</h4>
+        <ul class="mo360-footer-list">
+          <li><a href="/">Studio Home</a></li>
+          <li><a href="/immersive-lab/">Media Lab</a></li>
+          <li><a href="/studio/">Commercial Studio</a></li>
+          <li><a href="/tours/">Mo360 Immersive Tours</a></li>
+          <li><a href="/academy/">Mo360 Immersive Academy</a></li>
+        </ul>
+      </div>
+      <div class="mo360-footer-col">
+        <h4>Community &amp; Info</h4>
+        <ul class="mo360-footer-list">
+          <li><a href="/creative-coding-plymouth/">Creative Coding Plymouth</a></li>
+          <li><a href="/about/">About &amp; Contact</a></li>
+          <li><a href="/surveys/">CAA Drone Surveys</a></li>
+          <li><a href="/archive/">Artist Archive</a></li>
+          <li><a href="/card/">Digital Card</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mo360-footer-bottom">
+      <span>Mo360 Immersive Academy · Part of Mo360 Immersive Studio, Plymouth, UK</span>
+      <span>In Development · Planned Online &amp; In-Person Courses</span>
     </div>
   </footer>
+
+  <script src="../assets/js/site-chrome.js"></script>
 </body>
 </html>
