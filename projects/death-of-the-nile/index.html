@@ -470,6 +470,69 @@
       color: var(--mono-prose);
     }
 
+    /* VISUAL ARCHIVE TIMELINE */
+    .mono-timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 36px;
+    }
+
+    .mono-archive-stage {
+      margin: 0;
+      border-top: 1px solid var(--mono-hairline-strong);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mono-archive-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .mono-archive-year {
+      color: var(--mono-ochre);
+      font-weight: 700;
+    }
+
+    .mono-archive-rights {
+      color: var(--mono-dim);
+      font-size: 9.5px;
+    }
+
+    .mono-archive-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #08090C;
+      border: 1px solid var(--mono-hairline);
+    }
+
+    .mono-archive-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.03em;
+      color: var(--mono-white);
+      margin: 0;
+      line-height: 1.08;
+    }
+
+    .mono-archive-cap {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--mono-muted);
+    }
+
     /* ARCHIVAL BIBLIOGRAPHY */
     .mono-bib-grid {
       display: grid;
@@ -580,7 +643,8 @@
 
     @media (max-width: 680px) {
       .mono-ledger,
-      .mono-bib-grid {
+      .mono-bib-grid,
+      .mono-timeline-grid {
         grid-template-columns: 1fr;
       }
       .mono-colophon-row {
@@ -771,6 +835,56 @@
       <p>
         Half a century later, the completion of the 1902 Aswan Low Dam began taming the seasonal pulse. Between 1960 and 1970, the Aswan High Dam permanently ended the annual inundation, creating Lake Nasser upstream, generating vital national electricity and year-round irrigation, and at the same time submerging ancestral Nubian villages and monuments beneath reservoir waters. <em>Death of the Nile</em> holds this layered memory without nostalgia or caricature: every granite outcrop in the satellite mesh carries both human ingenuity and irreversible ecological loss.
       </p>
+
+      <div class="mono-timeline-grid" aria-label="Historical Archival Timeline of Aswan First Cataract">
+        <figure class="mono-archive-stage">
+          <div class="mono-archive-meta">
+            <span class="mono-archive-year">1857 · Pre-Dam Cataract</span>
+            <span class="mono-archive-rights">Public Domain · Library of Congress</span>
+          </div>
+          <a href="../../assets/death_of_the_nile/archive/01_1857_frith_philae_cataract.jpg" target="_blank" rel="noopener">
+            <img class="mono-archive-img" src="../../assets/death_of_the_nile/archive/01_1857_frith_philae_cataract.jpg" alt="Francis Frith 1857 archival photograph looking north from Philae across the un-dammed First Cataract" loading="lazy" />
+          </a>
+          <h3 class="mono-archive-title">View from Philae, Looking North</h3>
+          <p class="mono-archive-cap">Francis Frith's 1857 glass-plate survey captures the un-dammed granite rapids and free seasonal river channel before modern masonry or concrete regulation.</p>
+        </figure>
+
+        <figure class="mono-archive-stage">
+          <div class="mono-archive-meta">
+            <span class="mono-archive-year">1902 · First Masonry Barrier</span>
+            <span class="mono-archive-rights">Public Domain · Library of Congress</span>
+          </div>
+          <a href="../../assets/death_of_the_nile/archive/02_1902_aswan_low_dam.jpg" target="_blank" rel="noopener">
+            <img class="mono-archive-img" src="../../assets/death_of_the_nile/archive/02_1902_aswan_low_dam.jpg" alt="Archival 1902 photograph of the Aswan Low Dam spanning the Nile First Cataract" loading="lazy" />
+          </a>
+          <h3 class="mono-archive-title">The Aswan Low Dam Across the Nile</h3>
+          <p class="mono-archive-cap">Completed in 1902 and twice heightened (1912, 1933), the masonry dam marked the historical turning point from natural flood pulses to engineered river storage.</p>
+        </figure>
+
+        <figure class="mono-archive-stage">
+          <div class="mono-archive-meta">
+            <span class="mono-archive-year">1900s · Rising Reservoir Waters</span>
+            <span class="mono-archive-rights">Public Domain · Wikimedia Commons</span>
+          </div>
+          <a href="../../assets/death_of_the_nile/archive/03_1900s_philae_flooded_pylon.jpg" target="_blank" rel="noopener">
+            <img class="mono-archive-img" src="../../assets/death_of_the_nile/archive/03_1900s_philae_flooded_pylon.jpg" alt="Early 1900s archival photograph showing reservoir waters flooding the first pylon of the Temple of Isis at Philae" loading="lazy" />
+          </a>
+          <h3 class="mono-archive-title">Flooded Gateway, Temple of Isis, Philae</h3>
+          <p class="mono-archive-cap">Early twentieth-century plate recording rising reservoir water submerging ancient sandstone architecture, directly informing the submerged memory layer of the work.</p>
+        </figure>
+
+        <figure class="mono-archive-stage">
+          <div class="mono-archive-meta">
+            <span class="mono-archive-year">1964 · High Dam Impoundment</span>
+            <span class="mono-archive-rights">Public Domain · Wikimedia Commons</span>
+          </div>
+          <a href="../../assets/death_of_the_nile/archive/04_1964_aswan_high_dam_construction.jpg" target="_blank" rel="noopener">
+            <img class="mono-archive-img" src="../../assets/death_of_the_nile/archive/04_1964_aswan_high_dam_construction.jpg" alt="1964 archival engineering photograph of the Aswan High Dam under construction" loading="lazy" />
+          </a>
+          <h3 class="mono-archive-title">Aswan High Dam Construction, 1964</h3>
+          <p class="mono-archive-cap">Rock-fill earthworks during the 1964 impoundment milestone that formed Lake Nasser, ended the annual Akhet flood, and trapped 97% to 98% of downstream silt.</p>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -874,97 +988,7 @@
     </div>
   </section>
 
-  <!-- CHAPTER 5: IN DIALOGUE WITH CONTEMPORARY PRACTICE -->
-  <section class="mono-spread" id="contemporary-dialogue">
-    <aside class="mono-marginalia">
-      <h2 class="mono-chapter-title">In Dialogue with Contemporary Practice</h2>
-      <p class="mono-marginalia-note">
-        Artists, studios, and architectural precedents that inform the spatial grammar, ecological focus, and panoramic lineage of the work.
-      </p>
-    </aside>
-
-    <div class="mono-prose mono-prose--wide">
-      <div class="mono-prose">
-        <p>
-          <em>Death of the Nile</em> sits within a wider conversation among contemporary British and international studios using real-time simulation, ecological data, and panoramic architecture to make planetary systems legible to the human senses. Rather than treating technology as an end in itself, these works show how restraint, material honesty, and shared physical space can deepen ecological attention.
-        </p>
-      </div>
-
-      <div class="mono-dialogue-list">
-        <article class="mono-dialogue-item">
-          <h3 class="mono-dialogue-artist">
-            Marshmallow Laser Feast
-            <span class="mono-dialogue-work">We Live in an Ocean of Air · The (Regeneration) Lab</span>
-          </h3>
-          <p class="mono-dialogue-note">
-            Translates invisible ecological flows, breath, and vascular landscapes into embodied installation, demonstrating how scientific imaging can become intimate sensory poetry without losing factual grounding.
-          </p>
-        </article>
-
-        <article class="mono-dialogue-item">
-          <h3 class="mono-dialogue-artist">
-            Universal Everything
-            <span class="mono-dialogue-work">Future You</span>
-          </h3>
-          <p class="mono-dialogue-note">
-            Uses responsive procedural form and sculptural digital materiality to mirror human movement, informing how particle behaviour in the dome can feel organic and quietly alive rather than mechanical.
-          </p>
-        </article>
-
-        <article class="mono-dialogue-item">
-          <h3 class="mono-dialogue-artist">
-            onformative
-            <span class="mono-dialogue-work">Meandering River (2018)</span>
-          </h3>
-          <p class="mono-dialogue-note">
-            Examines how river systems carve, drift, and remember terrain over geological time through generative landscape cinema, echoing the slow, unhurried temporal register sought across Aswan's First Cataract.
-          </p>
-        </article>
-
-        <article class="mono-dialogue-item">
-          <h3 class="mono-dialogue-artist">
-            Tega Brain, Julian Oliver &amp; Bengt Sjolen
-            <span class="mono-dialogue-work">Asunder (2019)</span>
-          </h3>
-          <p class="mono-dialogue-note">
-            Uses Earth-system modelling and environmental simulation as critical ecological inquiry, underscoring the tensions between large-scale hydrological intervention and living river systems.
-          </p>
-        </article>
-
-        <article class="mono-dialogue-item">
-          <h3 class="mono-dialogue-artist">
-            Vincent Houze &amp; Dave &amp; Gabe
-            <span class="mono-dialogue-work">Creatures · SAT Montreal</span>
-          </h3>
-          <p class="mono-dialogue-note">
-            Choreographs real-time fluid dynamics and multi-channel spatial sound specifically for hemispherical fulldome architecture, offering a benchmark for zenith composition and audience comfort.
-          </p>
-        </article>
-
-        <article class="mono-dialogue-item">
-          <h3 class="mono-dialogue-artist">
-            Dr. Jane Prophet
-            <span class="mono-dialogue-work">Pocket Penjing</span>
-          </h3>
-          <p class="mono-dialogue-note">
-            Bridges miniature landscape contemplation, botanical preservation, and digital sculpture, resonating directly with the fragile 50-hectare sanctuary scale of Saluga and Ghazal.
-          </p>
-        </article>
-
-        <article class="mono-dialogue-item">
-          <h3 class="mono-dialogue-artist">
-            Robert Barker &amp; Robert Mitchell
-            <span class="mono-dialogue-work">The Rotunda, Leicester Square (1801)</span>
-          </h3>
-          <p class="mono-dialogue-note">
-            The architectural ancestor of British 360 degree panoramic exhibition: a purpose-built circular hall designed to immerse public audiences inside distant geography without frames or visible edges.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 6: ARCHIVAL BIBLIOGRAPHY & DATASETS -->
+  <!-- CHAPTER 5: ARCHIVAL BIBLIOGRAPHY & DATASETS -->
   <section class="mono-spread mono-spread--no-border" id="references">
     <aside class="mono-marginalia">
       <h2 class="mono-chapter-title">Selected Sources &amp; Datasets</h2>
