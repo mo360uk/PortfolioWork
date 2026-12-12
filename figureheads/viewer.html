@@ -1,45 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Figurehead Viewer · Plymouth Chronicles</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>3D Figurehead Viewer · Plymouth Chronicles · Mo360 Immersive Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <script>
     self.ModelViewerElement = self.ModelViewerElement || {};
-    self.ModelViewerElement.meshoptDecoderLocation = 'https://cdn.jsdelivr.net/npm/meshoptimizer@0.20.0/meshopt_decoder.js';
+    self.ModelViewerElement.meshoptDecoderLocation = new URL('meshopt_decoder.js', location.href).href;
   </script>
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
   <style>
     :root {
-      --bg: #06080b;
-      --panel: rgba(12, 16, 23, 0.92);
-      --ochre: #F59E0B;
+      --bg: #08090c;
+      --surface: #15181f;
+      --surface-2: #222630;
+      --panel: rgba(21, 24, 31, 0.96);
+      --ochre: #C87D28;
+      --ochre-bright: #df943f;
+      --ochre-soft: rgba(200, 125, 40, 0.18);
+      --ochre-border: rgba(200, 125, 40, 0.48);
       --white: #ffffff;
-      --muted: #cbd5e1;
-      --border: rgba(245, 158, 11, 0.35);
+      --muted: #b4bac6;
+      --line: rgba(255, 255, 255, 0.16);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; background: radial-gradient(circle at 55% 42%, #141c28 0%, #06080b 70%); color: var(--white); font-family: 'DM Sans', sans-serif; overflow: hidden; }
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      background: radial-gradient(circle at 55% 44%, #1a2230 0%, #08090c 72%);
+      color: var(--white);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+    }
 
     .stage-wrap {
       position: relative;
       width: 100%;
-      height: 100%;
+      height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    @keyframes floatAir {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+      padding-top: 84px;
+      padding-bottom: 64px;
     }
 
     .air-float {
       width: 100%;
       height: 100%;
-      animation: floatAir 5.2s ease-in-out infinite;
     }
 
     model-viewer {
@@ -51,163 +59,241 @@
 
     .topbar {
       position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 20;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 14px 22px;
-      background: linear-gradient(180deg, rgba(6,8,11,0.92) 0%, rgba(6,8,11,0) 100%);
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+      background: linear-gradient(180deg, rgba(8, 9, 12, 0.96) 0%, rgba(8, 9, 12, 0.78) 80%, transparent 100%);
       pointer-events: none;
     }
     .topbar > * { pointer-events: auto; }
 
-    .brand-title { display: flex; flex-direction: column; gap: 3px; }
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .brand-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
     .eyebrow {
       font-family: 'Space Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--ochre);
+      color: var(--ochre-bright);
+    }
+    .status-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      background: var(--ochre-soft);
+      border: 1px solid var(--ochre-border);
+      color: #f3c68a;
+      border-radius: 2px;
     }
     .ship-heading {
-      font-size: clamp(1.25rem, 2.5vw, 1.85rem);
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      line-height: 1;
       color: var(--white);
     }
 
-    .controls-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
       font-family: 'Space Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      padding: 9px 14px;
+      padding: 0 14px;
       border-radius: 2px;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: #0d131c;
+      border: 1px solid var(--line);
+      background: var(--surface);
       color: var(--white);
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
-    .btn:hover { border-color: var(--ochre); color: var(--ochre); }
-    .btn.primary { background: var(--ochre); color: #06080b; border-color: var(--ochre); }
-    .btn.primary:hover { filter: brightness(1.08); color: #06080b; }
+    .btn:hover { border-color: var(--ochre); color: var(--ochre-bright); }
+    .btn.primary { background: var(--ochre); color: #08090c; border-color: var(--ochre); }
+    .btn.primary:hover { background: var(--ochre-bright); color: #08090c; }
+    .mobile-info-btn { display: none; }
 
     .info-card {
       position: fixed;
-      left: 22px;
-      bottom: 72px;
-      z-index: 20;
-      width: min(380px, calc(100vw - 44px));
+      left: 18px;
+      bottom: 76px;
+      z-index: 30;
+      width: min(390px, calc(100vw - 36px));
       background: var(--panel);
-      border: 1px solid var(--border);
+      border: 1px solid var(--ochre-border);
       border-left: 3px solid var(--ochre);
       border-radius: 2px;
       padding: 16px 18px;
       backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+    }
+    .info-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .info-close {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--white);
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      border-radius: 2px;
+      cursor: pointer;
     }
     .info-meta {
       font-family: 'Space Mono', monospace;
-      font-size: 0.64rem;
-      letter-spacing: 0.12em;
-      color: var(--ochre);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--ochre-bright);
       text-transform: uppercase;
-      margin-bottom: 6px;
     }
     .info-desc {
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       line-height: 1.55;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .info-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .switcher-bar {
       position: fixed;
-      left: 0; right: 0; bottom: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 25;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 10px 18px;
-      background: rgba(6, 8, 11, 0.95);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 8px;
+      padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+      background: rgba(8, 9, 12, 0.96);
+      border-top: 1px solid var(--line);
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .pill {
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       font-family: 'Space Mono', monospace;
-      font-size: 0.64rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      padding: 6px 11px;
+      padding: 0 14px;
       border-radius: 2px;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: #0d131c;
-      color: #cbd5e1;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
       text-decoration: none;
       transition: all 0.2s ease;
     }
-    .pill:hover { border-color: var(--ochre); color: var(--ochre); }
-    .pill.active { background: var(--ochre); color: #06080b; border-color: var(--ochre); }
+    .pill:hover { border-color: var(--ochre); color: var(--ochre-bright); }
+    .pill.active { background: var(--ochre); color: #08090c; border-color: var(--ochre); }
 
-    @media (max-width: 720px) {
-      .info-card { display: none; }
-      .topbar { padding: 10px 14px; }
+    @media (max-width: 767px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+      }
+      .controls-top {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        width: 100%;
+      }
+      .controls-top .btn {
+        padding: 0 6px;
+        font-size: 0.64rem;
+      }
+      .controls-top .btn.primary {
+        grid-column: 1 / -1;
+        font-size: 0.72rem;
+      }
+      .mobile-info-btn {
+        display: inline-flex;
+      }
+      .stage-wrap {
+        padding-top: 158px;
+        padding-bottom: 66px;
+      }
+      .info-card {
+        left: 12px;
+        right: 12px;
+        bottom: 68px;
+        width: auto;
+        max-height: 55dvh;
+        overflow-y: auto;
+        transform: translateY(120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+      }
+      .info-card.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .info-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
     }
   </style>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-
-<!-- MO360_SITE_STYLE_OVERRIDE -->
-<style id="mo360-style-sync">
-  :root {
-    --mo-black: #08090c;
-    --mo-grey: #15181f;
-    --mo-grey-2: #222630;
-    --mo-ochre: #F59E0B;
-    --bg: #08090c; --bg-void: #08090c; --canvas: #08090c; --obsidian: #08090c;
-    --surface: #15181f; --surface-1: #15181f; --surface-2: #222630; --panel: #15181f;
-    --bg-dark-1: #15181f; --bg-dark-2: #15181f; --bg-dark-3: #222630;
-    --navy: #08090c; --slate: #15181f; --cream: #08090c; --paper: #ffffff;
-    --ochre: #F59E0B; --ochre-bright: #F59E0B; --gold: #F59E0B; --gold-bright: #F59E0B;
-    --ink: #ffffff; --text-main: #ffffff; --text-primary: #ffffff;
-  }
-  html, body {
-    background-color: #08090c !important;
-    color: #ffffff !important;
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  }
-  h1, h2, .hero-title, .ship-heading, .slide h1 {
-    font-family: 'Bebas Neue', sans-serif !important;
-    letter-spacing: 0.03em !important;
-    color: #ffffff !important;
-  }
-  .eyebrow, .kicker, .badge, .pill, .tag, button, .btn, .filter-btn, .camera-pill {
-    font-family: 'Space Mono', monospace !important;
-    border-radius: 2px !important;
-  }
-  .glass-card, .card, .hero-stage, .panel, .slide, .deck, .link-card, .top-bar {
-    border-radius: 2px !important;
-  }
-</style>
-<!-- /MO360_SITE_STYLE_OVERRIDE -->
-
 </head>
 <body>
   <header class="topbar">
     <div class="brand-title">
-      <div class="eyebrow" id="eyebrowText">THE BOX PLYMOUTH · 3D FIGUREHEAD ARCHIVE</div>
+      <div class="brand-meta">
+        <div class="eyebrow" id="eyebrowText">MO360 IMMERSIVE STUDIO · THE BOX, PLYMOUTH</div>
+        <span class="status-badge">In development (early prototype shown)</span>
+      </div>
       <h1 class="ship-heading" id="shipHeading">Loading Figurehead...</h1>
     </div>
     <div class="controls-top">
-      <button class="btn primary" id="toggleBowBtn" type="button">Mount on 3D Ship Bow</button>
+      <button class="btn primary" id="toggleBowBtn" type="button">View Ship</button>
+      <button class="btn mobile-info-btn" id="infoToggleBtn" type="button" aria-expanded="false" aria-controls="infoCard">Ship Info</button>
       <button class="btn" id="toggleSpinBtn" type="button">Pause Spin</button>
       <a class="btn" href="story.html">3D Story</a>
     </div>
@@ -220,11 +306,12 @@
         alt="3D Ship Figurehead"
         auto-rotate
         auto-rotate-delay="0"
-        rotation-per-second="22deg"
+        rotation-per-second="20deg"
         camera-controls
+        touch-action="pan-y"
         shadow-intensity="0.85"
         shadow-softness="0.9"
-        exposure="1.2"
+        exposure="1.15"
         environment-image="neutral"
         tone-mapping="aces"
         interaction-prompt="none"
@@ -233,23 +320,26 @@
     </div>
   </main>
 
-  <aside class="info-card" id="infoCard">
-    <div class="info-meta" id="infoMeta">ACCESSION · MATERIAL</div>
+  <aside class="info-card" id="infoCard" aria-label="Vessel details">
+    <div class="info-header">
+      <div class="info-meta" id="infoMeta">ACCESSION · MATERIAL</div>
+      <button class="info-close" id="infoCloseBtn" type="button" aria-label="Close ship info">&times;</button>
+    </div>
     <p class="info-desc" id="infoDesc"></p>
     <div class="info-actions">
-      <button class="btn" id="speakBtn" type="button">Play Curator Voice</button>
+      <button class="btn" id="speakBtn" type="button">Curator Voice</button>
       <button class="btn" id="resetCamBtn" type="button">Reset Angle</button>
     </div>
   </aside>
 
   <nav class="switcher-bar" id="switcherBar" aria-label="14 Figureheads Selector"></nav>
 
-  <script src="data.js"></script>
+  <script src="data.js?v=200"></script>
   <script>
     (function () {
       var list = window.COLLECTION || [];
       var params = new URLSearchParams(window.location.search);
-      var reqSlug = (params.get('ship') || 'aurora').toLowerCase();
+      var reqSlug = (params.get('ship') || params.get('id') || 'defiance').toLowerCase();
       var item = list.find(function (x) { return x.id === reqSlug; }) || list[0];
       if (!item) return;
 
@@ -260,6 +350,9 @@
       var infoDesc = document.getElementById('infoDesc');
       var toggleBowBtn = document.getElementById('toggleBowBtn');
       var toggleSpinBtn = document.getElementById('toggleSpinBtn');
+      var infoToggleBtn = document.getElementById('infoToggleBtn');
+      var infoCloseBtn = document.getElementById('infoCloseBtn');
+      var infoCard = document.getElementById('infoCard');
       var speakBtn = document.getElementById('speakBtn');
       var resetCamBtn = document.getElementById('resetCamBtn');
       var switcherBar = document.getElementById('switcherBar');
@@ -267,17 +360,19 @@
       var bowMode = false;
       var spinning = true;
 
-      document.title = item.ship + ' (3D Figurehead) · Mo360 Studio';
-      eyebrow.textContent = 'THE BOX, PLYMOUTH · ' + (item.accession || '') + ' · LAUNCHED ' + (item.launched || '');
+      document.title = item.ship + ' (3D Figurehead) · Mo360 Immersive Studio';
+      eyebrow.textContent = 'MO360 IMMERSIVE STUDIO · ' + (item.accession || '') + ' · LAUNCHED ' + (item.launched || '');
       heading.textContent = item.ship;
       infoMeta.textContent = (item.date || '') + ' · ' + (item.material || '');
       infoDesc.textContent = item.shipStory || item.blurb || '';
 
       function loadModel() {
-        var src = bowMode ? ('ships3d/' + item.id + '.glb?v=solid166') : (item.glb + '?v=solid166');
+        var rawGlb = item.glb.split('?')[0];
+        var shipPath = item.shipGlb ? item.shipGlb : ('ships3d/' + item.id + '.glb');
+        var src = bowMode ? (shipPath + '?v=200') : (rawGlb + '?v=200');
         viewer.setAttribute('src', src);
-        viewer.setAttribute('alt', item.ship + (bowMode ? ' 3D Ship Bow' : ' 3D Figurehead'));
-        toggleBowBtn.textContent = bowMode ? 'View Floating Figurehead' : 'Mount on 3D Ship Bow';
+        viewer.setAttribute('alt', item.ship + (bowMode ? ' 3D Warship' : ' 3D Figurehead'));
+        toggleBowBtn.textContent = bowMode ? 'View Figurehead' : 'View Ship';
       }
 
       loadModel();
@@ -298,6 +393,24 @@
         }
       });
 
+      if (infoToggleBtn && infoCard) {
+        infoToggleBtn.addEventListener('click', function () {
+          var isOpen = infoCard.classList.toggle('open');
+          infoToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          infoToggleBtn.textContent = isOpen ? 'Hide Info' : 'Ship Info';
+        });
+      }
+
+      if (infoCloseBtn && infoCard) {
+        infoCloseBtn.addEventListener('click', function () {
+          infoCard.classList.remove('open');
+          if (infoToggleBtn) {
+            infoToggleBtn.setAttribute('aria-expanded', 'false');
+            infoToggleBtn.textContent = 'Ship Info';
+          }
+        });
+      }
+
       resetCamBtn.addEventListener('click', function () {
         viewer.cameraOrbit = '0deg 78deg auto';
         viewer.fieldOfView = 'auto';
@@ -307,6 +420,7 @@
         if (!('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
         var u = new SpeechSynthesisUtterance(item.narration || item.shipStory || item.blurb || item.ship);
+        u.lang = 'en-GB';
         u.rate = 0.96;
         window.speechSynthesis.speak(u);
       });
@@ -317,6 +431,11 @@
         a.className = 'pill' + (entry.id === item.id ? ' active' : '');
         a.textContent = entry.short || entry.ship;
         switcherBar.appendChild(a);
+        if (entry.id === item.id) {
+          setTimeout(function () {
+            a.scrollIntoView({ behavior: 'instant', inline: 'center', block: 'nearest' });
+          }, 50);
+        }
       });
     })();
   </script>

@@ -1,59 +1,30 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Plymouth Chronicles · The Box, Plymouth</title>
+<title>Plymouth Chronicles 3D · Mo360 Immersive Studio</title>
 <link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="style.css?v=145">
+<link rel="stylesheet" href="style.css?v=200">
 <script>self.ModelViewerElement=self.ModelViewerElement||{};self.ModelViewerElement.meshoptDecoderLocation=new URL('meshopt_decoder.js',location.href).href;</script>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-
-<!-- MO360_SITE_STYLE_OVERRIDE -->
-<style id="mo360-style-sync">
-  :root {
-    --mo-black: #08090c;
-    --mo-grey: #15181f;
-    --mo-grey-2: #222630;
-    --mo-ochre: #F59E0B;
-    --bg: #08090c; --bg-void: #08090c; --canvas: #08090c; --obsidian: #08090c;
-    --surface: #15181f; --surface-1: #15181f; --surface-2: #222630; --panel: #15181f;
-    --bg-dark-1: #15181f; --bg-dark-2: #15181f; --bg-dark-3: #222630;
-    --navy: #08090c; --slate: #15181f; --cream: #08090c; --paper: #ffffff;
-    --ochre: #F59E0B; --ochre-bright: #F59E0B; --gold: #F59E0B; --gold-bright: #F59E0B;
-    --ink: #ffffff; --text-main: #ffffff; --text-primary: #ffffff;
-  }
-  html, body {
-    background-color: #08090c !important;
-    color: #ffffff !important;
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  }
-  h1, h2, .hero-title, .ship-heading, .slide h1 {
-    font-family: 'Bebas Neue', sans-serif !important;
-    letter-spacing: 0.03em !important;
-    color: #ffffff !important;
-  }
-  .eyebrow, .kicker, .badge, .pill, .tag, button, .btn, .filter-btn, .camera-pill {
-    font-family: 'Space Mono', monospace !important;
-    border-radius: 2px !important;
-  }
-  .glass-card, .card, .hero-stage, .panel, .slide, .deck, .link-card, .top-bar {
-    border-radius: 2px !important;
-  }
-</style>
-<!-- /MO360_SITE_STYLE_OVERRIDE -->
-
-</head><body>
+</head>
+<body>
 <header class="top">
   <div class="top-row">
-    <div>
-      <span class="eyebrow">The Box, Plymouth</span>
-      <h1>Plymouth <em>Chronicles</em></h1>
+    <div class="brand-head">
+      <div class="brand-meta-row">
+        <span class="eyebrow">Mo360 Immersive Studio · The Box, Plymouth</span>
+        <span class="status-pill">In development (early prototype shown)</span>
+      </div>
+      <h1>Plymouth <em>Chronicles</em> 3D</h1>
     </div>
     <div class="ai-controls">
-      <a href="story.html" class="camera-pill" style="text-decoration:none;border-color:rgba(230,175,75,0.45);color:#f2ece1;" title="Open Scroll-Driven Cinematic 3D WebGL Storytelling Experience">
-        <span>🎬 3D Scroll Story</span>
+      <a href="story.html" class="camera-pill" title="Open Scroll-Driven 3D WebGL Storytelling Experience">
+        <span>3D Scroll Story</span>
       </a>
-      <button id="gemini-btn" class="gemini-pill" title="Start bidirectional voice & visual chat with Google Gemini Live">
-        <span class="gemini-sparkle">✨</span>
+      <button id="gemini-btn" class="gemini-pill" type="button" title="Start bidirectional voice and visual guide">
         <span id="gemini-btn-label">Live Interactive AR</span>
       </button>
     </div>
@@ -61,19 +32,26 @@
 </header>
 <main>
  <section class="stage" id="stage">
-  <button id="narrator-btn" class="narrator-pill" title="Toggle audio tour guide narration">
-    <div class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></div>
-    <span id="narrator-label">Narrator Ready</span>
-  </button>
-  <button id="intro-btn" class="intro-pill" title="Listen to The Box Curator Introduction (Bloomberg Connects)">
-    <span>🎙️ The Box Intro</span>
-  </button>
-  <div id="audio-prompt-overlay" class="audio-prompt-overlay" role="button" aria-label="Tap to listen">
+  <div class="stage-toolbar" role="toolbar" aria-label="3D viewer controls">
+    <div class="mode" role="group" aria-label="Viewing mode">
+      <button id="m-mesh" type="button" class="on">View Figurehead</button>
+      <button id="m-ship" type="button" title="View figurehead mounted on its 3D warship">View Ship</button>
+    </div>
+    <div class="audio-controls">
+      <button id="narrator-btn" type="button" class="narrator-pill" title="Toggle audio tour guide narration">
+        <div class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span id="narrator-label">Narrator</span>
+      </button>
+      <button id="intro-btn" type="button" class="intro-pill" title="Listen to The Box Curator Introduction">
+        <span>Curator Intro</span>
+      </button>
+    </div>
+  </div>
+  <div id="audio-prompt-overlay" class="audio-prompt-overlay" role="button" tabindex="0" aria-label="Tap to listen to curator introduction">
     <div class="audio-prompt-card">
-      <div class="audio-prompt-icon">🎧</div>
       <div class="audio-prompt-text">
         <strong>Tap to Listen · Curator Intro</strong>
-        <span>Official audio guide from The Box, Plymouth</span>
+        <span>Audio guide from The Box, Plymouth</span>
       </div>
     </div>
   </div>
@@ -83,32 +61,49 @@
     <div class="gemini-hud-header">
       <div class="gemini-status-indicator">
         <span class="gemini-dot"></span>
-        <span id="gemini-status-text">Gemini 3.8 Live</span>
+        <span id="gemini-status-text">Live Guide</span>
       </div>
-      <button id="gemini-close-btn" class="gemini-close-btn" aria-label="Disconnect Gemini Live">&times;</button>
+      <button id="gemini-close-btn" type="button" class="gemini-close-btn" aria-label="Disconnect Live Guide">&times;</button>
     </div>
-    <div id="gemini-transcript" class="gemini-transcript">Tap to speak or show a figurehead to Gemini…</div>
+    <div id="gemini-transcript" class="gemini-transcript">Tap to speak or show a figurehead...</div>
   </div>
-  <model-viewer id="mv" camera-controls touch-action="pan-y" camera-orbit="90deg 75deg auto" auto-rotate rotation-per-second="20deg" auto-rotate-delay="1200" shadow-intensity="1" exposure="1.05" interaction-prompt="none" alt="3D figurehead"></model-viewer>
+  <model-viewer id="mv" camera-controls touch-action="pan-y" camera-orbit="0deg 78deg auto" auto-rotate rotation-per-second="20deg" auto-rotate-delay="1200" shadow-intensity="1" exposure="1.05" environment-image="neutral" tone-mapping="aces" interaction-prompt="none" alt="3D figurehead"></model-viewer>
   <div id="splat" class="splat" hidden></div>
-  <div class="loading" id="loading">Loading object…</div>
-  <div class="mode" role="group" aria-label="Viewing mode">
-   <button id="m-mesh" class="on">Figurehead</button><button id="m-ship" title="View figurehead mounted on its 3D warship bow">⛵ Ship Bow</button>
-  </div>
+  <div class="loading" id="loading">Loading 3D model...</div>
  </section>
- <article class="card" id="card" aria-live="polite">
-  <p class="eyebrow" id="c-acc"></p><h2 id="c-ship"></h2><p class="lede" id="c-blurb"></p>
-  <dl><div><dt>Object</dt><dd id="c-type"></dd></div><div><dt>Date</dt><dd id="c-date"></dd></div>
-  <div><dt>Material</dt><dd id="c-mat"></dd></div><div><dt>Launched</dt><dd id="c-launch"></dd></div></dl>
-  <p class="note" id="c-detail"></p>
-  <p class="draft">Draft interpretation text: pending curatorial review.</p>
-  <div class="ship-archive" id="c-ship-wrap" hidden>
-   <p class="eyebrow">Original Warship · Archival View</p>
-   <img id="c-ship-img" alt="Original Royal Navy ship" loading="lazy">
-   <p class="ship-cap" id="c-ship-cap"></p>
+
+ <article class="card collapsed" id="card" aria-live="polite">
+  <button type="button" class="sheet-toggle" id="sheetToggle" aria-expanded="false" aria-controls="cardBody">
+    <span class="sheet-summary">
+      <span class="eyebrow" id="c-acc"></span>
+      <strong id="c-ship-mini">HMS Defiance</strong>
+    </span>
+    <span class="sheet-toggle-label" id="sheetToggleLabel">Details</span>
+  </button>
+  <div class="card-body" id="cardBody">
+    <h2 id="c-ship"></h2>
+    <p class="lede" id="c-blurb"></p>
+    <dl>
+      <div><dt>Object</dt><dd id="c-type"></dd></div>
+      <div><dt>Date</dt><dd id="c-date"></dd></div>
+      <div><dt>Material</dt><dd id="c-mat"></dd></div>
+      <div><dt>Launched</dt><dd id="c-launch"></dd></div>
+    </dl>
+    <p class="note" id="c-detail"></p>
+    <p class="draft">Draft interpretation text: pending curatorial review. Mo360 Immersive Studio.</p>
+    <div class="ship-archive" id="c-ship-wrap" hidden>
+      <p class="eyebrow">Original Warship · Archival View</p>
+      <img id="c-ship-img" alt="Original Royal Navy ship" loading="lazy">
+      <p class="ship-cap" id="c-ship-cap"></p>
+    </div>
   </div>
  </article>
 </main>
-<nav class="drawer" aria-label="Collection"><div class="handle"></div><ul id="carousel"></ul></nav>
-<script src="data.js?v=145"></script><script src="app.js?v=145"></script>
-</body></html>
+<nav class="drawer" aria-label="14 Royal Navy Figureheads Collection">
+  <div class="handle" aria-hidden="true"></div>
+  <ul id="carousel"></ul>
+</nav>
+<script src="data.js?v=200"></script>
+<script src="app.js?v=200"></script>
+</body>
+</html>

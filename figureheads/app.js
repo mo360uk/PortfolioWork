@@ -579,12 +579,17 @@ function select(i) {
   // Update card data
   $('c-acc').textContent = 'Accession ' + o.accession;
   $('c-ship').textContent = o.ship;
+  if ($('c-ship-mini')) $('c-ship-mini').textContent = o.ship;
   $('c-blurb').textContent = o.blurb;
   $('c-type').textContent = o.type;
   $('c-date').textContent = o.date;
   $('c-mat').textContent = o.material;
   $('c-launch').textContent = o.launched;
   $('c-detail').textContent = o.detail;
+  const activeBtn = document.querySelector('#carousel button[aria-current="true"]');
+  if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+    activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
   const sw = $('c-ship-wrap');
   if (sw && o.shipImage) {
     $('c-ship-img').src = o.shipImage + '?v=127';
@@ -632,11 +637,11 @@ async function setMode(m) {
   s.hidden = m !== 'splat';
   if (m === 'ship' && cur) {
     $('loading').classList.remove('hide');
-    mv.src = 'ships3d/' + cur.id + '.glb?v=131';
-    mv.alt = cur.ship + ' 3D warship bow';
+    mv.src = cur.shipGlb ? (cur.shipGlb + '?v=200') : ('ships3d/' + cur.id + '.glb?v=200');
+    mv.alt = cur.ship + ' 3D warship';
     mv.setAttribute('camera-orbit', '35deg 72deg auto');
     if (typeof mv.jumpCameraToGoal === 'function') mv.jumpCameraToGoal();
-  } else if (m === 'mesh' && cur && mv.src && mv.src.includes('ships3d/')) {
+  } else if (m === 'mesh' && cur && mv.src && (mv.src.includes('ships3d/') || (cur.shipGlb && mv.src.includes(cur.shipGlb)))) {
     $('loading').classList.remove('hide');
     mv.src = cur.glb;
     mv.alt = cur.ship + ' figurehead';
@@ -669,6 +674,18 @@ async function setMode(m) {
 
 $('m-mesh').onclick = () => setMode('mesh');
 if ($('m-splat')) $('m-splat').onclick = () => setMode('splat');
+
+// Collapsible mobile details sheet toggle
+const sheetToggle = $('sheetToggle');
+const cardEl = $('card');
+const sheetLabel = $('sheetToggleLabel');
+if (sheetToggle && cardEl) {
+  sheetToggle.addEventListener('click', () => {
+    const isCollapsed = cardEl.classList.toggle('collapsed');
+    sheetToggle.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+    if (sheetLabel) sheetLabel.textContent = isCollapsed ? 'Details' : 'Close';
+  });
+}
 
 // Initial load: pick hash or default to index 0
 const initialIdx = Math.max(0, C.findIndex(o => '#' + o.id === location.hash));

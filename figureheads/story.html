@@ -189,7 +189,7 @@
     /* 4. Fixed Top Plymouth Chronicles Header */
     .story-header {
       position: fixed;
-      top: 0;
+      top: 64px;
       left: 0;
       right: 0;
       z-index: 30;
@@ -197,11 +197,143 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 28px;
-      background: linear-gradient(180deg, rgba(7, 15, 24, 0.92) 0%, rgba(7, 15, 24, 0.45) 75%, transparent 100%);
+      gap: 10px;
+      padding: 10px 24px;
+      background: linear-gradient(180deg, rgba(8, 9, 12, 0.94) 0%, rgba(8, 9, 12, 0.65) 80%, transparent 100%);
       backdrop-filter: blur(8px);
       pointer-events: auto;
+    }
+
+    .mobile-bar {
+      display: none;
+    }
+
+    .mobile-sheet-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(4px);
+    }
+
+    .mobile-sheet-backdrop.open {
+      display: block;
+    }
+
+    .mobile-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      max-height: 78dvh;
+      overflow-y: auto;
+      background: #15181f;
+      border-top: 2px solid #C87D28;
+      padding: 16px 16px max(20px, env(safe-area-inset-bottom));
+      transform: translateY(110%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: auto;
+    }
+
+    .mobile-sheet.open {
+      transform: translateY(0);
+    }
+
+    .mobile-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mobile-sheet-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    .mobile-sheet-close {
+      min-width: 44px;
+      min-height: 44px;
+      background: #222630;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .mobile-sheet-section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #df943f;
+      margin: 12px 0 8px;
+    }
+
+    .mobile-chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mobile-chapter-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      background: #08090c;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-chapter-btn.active {
+      background: rgba(200, 125, 40, 0.22);
+      border-color: #C87D28;
+      color: #f3c68a;
+    }
+
+    .mobile-sheet-tools {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mobile-sheet-tools .pill-btn {
+      width: 100%;
+      min-height: 44px;
+      justify-content: center;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      background: rgba(200, 125, 40, 0.18);
+      border: 1px solid rgba(200, 125, 40, 0.5);
+      color: #f3c68a;
+    }
+
+    body.cards-hidden .hero-card,
+    body.cards-hidden .chapter-card {
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
 
     .brand-cluster {
@@ -784,30 +916,120 @@
     }
 
     @media (max-width: 960px) {
-      .hero-section,
-      .chapter-section,
-      .epilogue-section {
-        padding: 90px 20px;
-        justify-content: center !important;
-        min-height: 125vh;
-      }
-      .hero-card,
-      .chapter-card {
-        width: min(520px, 92vw);
-      }
       .chapter-rail {
         display: none;
       }
-      .sculpture-controls-dock {
-        left: 50% !important;
-        bottom: 54px;
-      }
+    }
+
+    @media (max-width: 767px) {
       .story-header {
-        padding: 10px 16px;
+        top: 64px;
+        padding: 8px 12px;
+        background: rgba(8, 9, 12, 0.94);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .story-header .brand-cluster,
+      .story-header .header-controls {
+        display: none;
+      }
+      .mobile-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+      }
+      .mobile-bar .pill-btn {
+        min-height: 44px;
+        padding: 0 12px;
+        font-size: 0.7rem;
+        flex: 1 1 0;
+        justify-content: center;
+      }
+      .mobile-bar .pill-btn.ochre-primary {
+        background: #C87D28;
+        border-color: #C87D28;
+        color: #08090c;
+        font-weight: 700;
+      }
+      .hero-section,
+      .chapter-section,
+      .epilogue-section {
+        padding: 128px 12px 120px;
+        justify-content: center !important;
+        align-items: flex-end !important;
+        min-height: 112dvh;
+      }
+      .hero-card,
+      .chapter-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 16px 16px;
+        background: rgba(13, 18, 26, 0.92);
+      }
+      .hero-title {
+        font-size: 1.75rem;
+        margin-bottom: 8px;
+      }
+      .hero-lede,
+      .chapter-lede,
+      .chapter-story {
+        font-size: 0.86rem;
+        line-height: 1.5;
+        margin-bottom: 10px;
+      }
+      .chapter-bow-note,
+      .archival-plate {
+        display: none;
+      }
+      .chapter-actions .chapter-btn {
+        min-height: 44px;
+        padding: 0 12px;
+        font-size: 0.7rem;
+      }
+      .sculpture-controls-dock {
+        left: 12px !important;
+        right: 12px !important;
+        bottom: 48px;
+        transform: none;
+        width: auto;
+        max-width: calc(100vw - 24px);
+        justify-content: space-between;
+        padding: 4px;
+        gap: 4px;
+        border-radius: 2px;
+      }
+      .dock-hint {
+        display: none;
+      }
+      .dock-btn {
+        min-height: 44px;
+        flex: 1 1 0;
+        padding: 0 4px;
+        font-size: 0.66rem;
+        text-align: center;
       }
       .bottom-hud {
-        font-size: 0.68rem;
+        left: 12px;
+        right: 12px;
+        bottom: 6px;
+        transform: none;
+        max-width: calc(100vw - 24px);
+        justify-content: space-between;
+        gap: 8px;
         padding: 6px 12px;
+        font-size: 0.66rem;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .bottom-hud > span:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #hudCameraZ,
+      .hud-sep {
+        display: none;
       }
     }
   </style>
@@ -820,12 +1042,12 @@
     --mo-black: #08090c;
     --mo-grey: #15181f;
     --mo-grey-2: #222630;
-    --mo-ochre: #F59E0B;
+    --mo-ochre: #C87D28;
     --bg: #08090c; --bg-void: #08090c; --canvas: #08090c; --obsidian: #08090c;
     --surface: #15181f; --surface-1: #15181f; --surface-2: #222630; --panel: #15181f;
     --bg-dark-1: #15181f; --bg-dark-2: #15181f; --bg-dark-3: #222630;
     --navy: #08090c; --slate: #15181f; --cream: #08090c; --paper: #ffffff;
-    --ochre: #F59E0B; --ochre-bright: #F59E0B; --gold: #F59E0B; --gold-bright: #F59E0B;
+    --ochre: #C87D28; --ochre-bright: #df943f; --gold: #C87D28; --gold-bright: #df943f;
     --ink: #ffffff; --text-main: #ffffff; --text-primary: #ffffff;
   }
   html, body {
@@ -894,13 +1116,14 @@
 
   <!-- Branded Preloader -->
   <div class="preloader" id="preloader">
-    <div class="preloader-crest">⚓</div>
-    <span class="preloader-eyebrow">The Box, Plymouth · Royal Navy Monumental Flotilla</span>
+    <div class="preloader-crest" aria-hidden="true">3D</div>
+    <span class="preloader-eyebrow">Mo360 Immersive Studio · The Box, Plymouth</span>
     <h1 class="preloader-title">Plymouth <em>Chronicles</em> 3D</h1>
+    <span class="status-chip">In development (early prototype shown)</span>
     <div class="preloader-bar-wrap">
       <div class="preloader-bar-fill" id="preloaderBar"></div>
     </div>
-    <p class="preloader-status" id="preloaderStatus">Initializing Three.js WebGL Corridor &amp; Meshopt 3D Models…</p>
+    <p class="preloader-status" id="preloaderStatus">Initialising Three.js WebGL Corridor &amp; 3D Models...</p>
   </div>
 
   <!-- Live AR Camera Feed (Activated when Live Interactive AR is toggled) -->
@@ -908,59 +1131,85 @@
   <canvas id="viewfinder-canvas" hidden></canvas>
 
   <!-- Fixed 100vw x 100vh Interactive Three.js WebGL Stage -->
-  <div id="webgl-container" title="Drag anywhere on the 3D sculpture to rotate 360°"></div>
+  <div id="webgl-container" title="Drag anywhere on the 3D sculpture to rotate 360 degrees"></div>
   <div class="cinematic-vignette"></div>
 
   <!-- Fixed Top Header -->
   <header class="story-header">
     <a href="#top" class="brand-cluster">
       <div>
-        <span class="brand-eyebrow">The Box, Plymouth · 3D Scroll Story</span>
-        <div class="brand-h1">Plymouth <em>Chronicles</em></div>
+        <span class="brand-eyebrow">The Box, Plymouth · In development (early prototype shown)</span>
+        <div class="brand-h1">Plymouth <em>Chronicles</em> 3D</div>
       </div>
     </a>
 
     <div class="header-controls">
-      <button type="button" class="pill-btn" id="shipBowModeBtn" title="Switch all 14 sculptures between Figurehead and Mounted on 3D Warship Bow">
-        <span>⛵ 3D Ship Bow Mode</span>
+      <button type="button" class="pill-btn" id="shipBowModeBtn" title="Switch between Figurehead and 3D Warship">
+        <span>View Ship</span>
       </button>
 
       <button type="button" class="pill-btn" id="autoNarrateBtn" title="Automatically play curator voice narration as you scroll into each chapter">
-        <span>🎙️ Auto-Voice on Scroll</span>
+        <span>Auto-Voice on Scroll</span>
       </button>
 
-      <button type="button" class="pill-btn gemini-pill" id="geminiLiveBtn" title="Start bidirectional voice & camera chat with Google Gemini 3.8 Live">
-        <span>✨</span>
+      <button type="button" class="pill-btn gemini-pill" id="geminiLiveBtn" title="Start bidirectional voice and camera guide">
         <span id="geminiBtnLabel">Live Interactive AR</span>
       </button>
 
-      <a href="atrium-splat.html" class="pill-btn" title="Explore real-world 444,110-splat 3D Gaussian Splat scan of The Box Atrium">
-        <span>🌌 Real 3D Splat Atrium</span>
+      <a href="atrium-splat.html" class="pill-btn" title="Explore 3D Gaussian Splat scan of The Box Atrium">
+        <span>3D Splat Atrium</span>
       </a>
 
-      <a href="index.html?v=158" class="pill-btn" title="Open classic 3D & WebXR AR Figurehead Stage">
-        <span>🏛️ Interactive 3D Stage</span>
+      <a href="index.html?v=200#defiance" class="pill-btn" title="Open Interactive 3D and AR Figurehead Stage">
+        <span>3D Stage</span>
       </a>
     </div>
+
+    <div class="mobile-bar" aria-label="Mobile 3D controls">
+      <button type="button" class="pill-btn ochre-primary" id="mobileShipToggleBtn">View Ship</button>
+      <button type="button" class="pill-btn" id="mobileCardToggleBtn">Hide Card</button>
+      <button type="button" class="pill-btn" id="mobileSheetOpenBtn">Ships (14)</button>
+    </div>
   </header>
+
+  <!-- Collapsible Mobile Chapters & Controls Bottom Sheet -->
+  <div class="mobile-sheet-backdrop" id="mobileSheetBackdrop"></div>
+  <aside class="mobile-sheet" id="mobileSheet" aria-label="Chapters and viewer controls" aria-hidden="true">
+    <div class="mobile-sheet-head">
+      <div>
+        <div class="status-chip" style="margin-bottom:4px;">In development (early prototype shown)</div>
+        <div class="mobile-sheet-title">Plymouth Chronicles 3D</div>
+      </div>
+      <button type="button" class="mobile-sheet-close" id="mobileSheetCloseBtn" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="mobile-sheet-section-label">Jump to Royal Navy Ship (14)</div>
+    <div class="mobile-chapter-grid" id="mobileChapterGrid"></div>
+    <div class="mobile-sheet-section-label">Viewer Controls</div>
+    <div class="mobile-sheet-tools">
+      <button type="button" class="pill-btn" id="mobileAutoNarrateBtn">Auto-Voice on Scroll</button>
+      <button type="button" class="pill-btn" id="mobileArBtn">Live Interactive AR</button>
+      <a href="index.html?v=200#defiance" class="pill-btn">Open Interactive 3D Stage</a>
+      <a href="atrium-splat.html" class="pill-btn">Open 3D Splat Atrium</a>
+    </div>
+  </aside>
 
   <!-- Right-Hand Chapter Progress Rail (01 - 14) -->
   <nav class="chapter-rail" id="chapterRail" aria-label="Figurehead Chapters"></nav>
 
   <!-- Interactive 3D Sculpture Control Bar (Automatically sits beneath the active 3D Figurehead side) -->
   <div class="sculpture-controls-dock side-right" id="sculptureControlsDock">
-    <span class="dock-hint">🖱️ Drag 3D Model to Rotate 360°</span>
-    <button type="button" class="dock-btn" id="btnRotateLeft" title="Rotate 3D Sculpture Left">⟲ Left</button>
-    <button type="button" class="dock-btn" id="btnRotateRight" title="Rotate 3D Sculpture Right">⟳ Right</button>
-    <button type="button" class="dock-btn" id="btnZoomIn" title="Zoom Closer to 3D Sculpture">➕ Zoom</button>
-    <button type="button" class="dock-btn" id="btnZoomOut" title="Zoom Out from 3D Sculpture">➖ Zoom</button>
-    <button type="button" class="dock-btn" id="btnResetModel" title="Reset 3D Sculpture Angle & Zoom">🎯 Reset</button>
+    <span class="dock-hint">Drag 3D Model to Rotate</span>
+    <button type="button" class="dock-btn" id="btnRotateLeft" title="Rotate 3D Sculpture Left">Left</button>
+    <button type="button" class="dock-btn" id="btnRotateRight" title="Rotate 3D Sculpture Right">Right</button>
+    <button type="button" class="dock-btn" id="btnZoomIn" title="Zoom Closer to 3D Sculpture">Zoom +</button>
+    <button type="button" class="dock-btn" id="btnZoomOut" title="Zoom Out from 3D Sculpture">Zoom -</button>
+    <button type="button" class="dock-btn" id="btnResetModel" title="Reset 3D Sculpture Angle & Zoom">Reset</button>
   </div>
 
   <!-- Bottom Telemetry & Active Chapter HUD -->
   <div class="bottom-hud" id="bottomHud">
-    <span>ACTIVE CHAPTER: <strong id="hudActiveShip">Prologue · Queen Victoria (HMS Windsor Castle)</strong></span>
-    <span>·</span>
+    <span><strong id="hudActiveShip">Prologue · Queen Victoria (HMS Windsor Castle)</strong></span>
+    <span class="hud-sep">·</span>
     <span id="hudCameraZ">3D Corridor Z: +5.6m</span>
   </div>
 
@@ -969,17 +1218,20 @@
     <!-- Hero Prologue (Left Column Card + Queen Victoria Statue Unobstructed on Right Column) -->
     <section class="hero-section" id="prologueSection">
       <div class="hero-card" id="prologueCard">
-        <div class="hero-eyebrow">The Box, Plymouth · 14 Monumental Carved Ships' Figureheads</div>
+        <div class="hero-eyebrow">Mo360 Immersive Studio · In development (early prototype shown)</div>
         <h2 class="hero-title">Carved in Oak, Pine &amp; Teak.<br/><em>Sailing Through Time.</em></h2>
         <div class="hero-statue-tag">
-          <span>👑 Featured Right: Queen Victoria · <em>HMS Windsor Castle</em> (1858)</span>
+          <span>Featured: Queen Victoria · <em>HMS Windsor Castle</em> (1858)</span>
         </div>
         <p class="hero-lede">
-          Scroll downward to push your 3D camera through the mist-shrouded maritime gallery of Plymouth. Drag any 3D figurehead directly with your mouse or finger to rotate it 360° while scrolling through all fourteen Royal Navy warships.
+          Scroll downward to move through the maritime gallery of Plymouth. Drag any 3D figurehead directly with your mouse or finger to rotate it 360 degrees, or jump straight to HMS Defiance to inspect the reconstructed figurehead and warship.
         </p>
+        <div class="chapter-actions" style="margin-bottom:12px;">
+          <button type="button" class="chapter-btn" id="jumpDefianceBtn" style="background:#C87D28;color:#08090c;border-color:#C87D28;font-weight:700;">Jump to HMS Defiance</button>
+        </div>
         <div class="scroll-cue">
           <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
-          <span>Scroll Down · Drag Any 3D Statue to Rotate 360°</span>
+          <span>Scroll Down · Drag 3D Model to Rotate</span>
         </div>
       </div>
     </section>
@@ -996,15 +1248,15 @@
           Every figurehead in this 3D corridor has been reconstructed from conservation archives and archival ship draughts for WebGL, WebXR Augmented Reality, and live voice interaction.
         </p>
         <div style="display:flex; flex-wrap:wrap; justify-content:flex-start; gap:12px; margin-top:16px;">
-          <button type="button" class="pill-btn active" id="backToTopBtn">↑ Fly Back to Chapter 01</button>
-          <a href="index.html?v=155#sphinx" class="pill-btn">🏛️ Open Interactive 3D &amp; AR Viewer</a>
+          <button type="button" class="pill-btn active" id="backToTopBtn">Back to Chapter 01</button>
+          <a href="index.html?v=200#defiance" class="pill-btn">Open Interactive 3D &amp; AR Viewer</a>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Load Official Plymouth Chronicles Figurehead Catalogue -->
-  <script src="data.js?v=155"></script>
+  <script src="data.js?v=200"></script>
 
   <script type="module">
     import * as THREE from 'three';
@@ -1043,12 +1295,45 @@
     const btnZoomIn = document.getElementById('btnZoomIn');
     const btnZoomOut = document.getElementById('btnZoomOut');
     const btnResetModel = document.getElementById('btnResetModel');
+    const mobileSheet = document.getElementById('mobileSheet');
+    const mobileSheetBackdrop = document.getElementById('mobileSheetBackdrop');
+    const mobileSheetOpenBtn = document.getElementById('mobileSheetOpenBtn');
+    const mobileSheetCloseBtn = document.getElementById('mobileSheetCloseBtn');
+    const mobileChapterGrid = document.getElementById('mobileChapterGrid');
+    const mobileShipToggleBtn = document.getElementById('mobileShipToggleBtn');
+    const mobileCardToggleBtn = document.getElementById('mobileCardToggleBtn');
+    const mobileAutoNarrateBtn = document.getElementById('mobileAutoNarrateBtn');
+    const mobileArBtn = document.getElementById('mobileArBtn');
+    const jumpDefianceBtn = document.getElementById('jumpDefianceBtn');
+
+    function isMobileViewport() {
+      return window.innerWidth < 768;
+    }
+
+    function setMobileSheetOpen(open) {
+      if (!mobileSheet || !mobileSheetBackdrop) return;
+      mobileSheet.classList.toggle('open', open);
+      mobileSheetBackdrop.classList.toggle('open', open);
+      mobileSheet.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+
+    if (mobileSheetOpenBtn) mobileSheetOpenBtn.addEventListener('click', () => setMobileSheetOpen(true));
+    if (mobileSheetCloseBtn) mobileSheetCloseBtn.addEventListener('click', () => setMobileSheetOpen(false));
+    if (mobileSheetBackdrop) mobileSheetBackdrop.addEventListener('click', () => setMobileSheetOpen(false));
+
+    if (mobileCardToggleBtn) {
+      mobileCardToggleBtn.addEventListener('click', () => {
+        const hidden = document.body.classList.toggle('cards-hidden');
+        mobileCardToggleBtn.textContent = hidden ? 'Show Card' : 'Hide Card';
+      });
+    }
 
     // -------------------------------------------------------------------------
     // 1. Build HTML Narrative Chapters & Right-Hand Progress Rail
     // -------------------------------------------------------------------------
     const chapterSections = [];
     const chapterCards = [];
+    const mobileChapterBtns = [];
 
     COLLECTION.forEach((item, idx) => {
       const chapNum = String(idx + 1).padStart(2, '0');
@@ -1080,14 +1365,17 @@
             <strong>Bow Stem Mounting:</strong> ${item.bowMount || item.detail}
           </div>
           <div class="chapter-actions">
+            <button type="button" class="chapter-btn btn-toggle-ship" data-idx="${idx}" style="background:#C87D28;color:#08090c;border-color:#C87D28;font-weight:700;">
+              <span>View Ship</span>
+            </button>
             <button type="button" class="chapter-btn btn-play-audio" data-idx="${idx}" data-audio="${audioFile}">
-              <span>🎙️ Listen to Curator</span>
+              <span>Curator Voice</span>
             </button>
             <button type="button" class="chapter-btn btn-spin-model" data-idx="${idx}">
-              <span>🔄 360° Spin Sculpture</span>
+              <span>360 Spin</span>
             </button>
-            <a href="index.html?v=155#${item.id}" class="chapter-btn">
-              <span>🏛️ Open in AR Stage</span>
+            <a href="viewer.html?ship=${item.id}" class="chapter-btn">
+              <span>Full Viewer</span>
             </a>
           </div>
           <div class="archival-plate">
@@ -1107,7 +1395,30 @@
       dot.dataset.ship = `${chapNum} · ${item.ship}`;
       dot.textContent = chapNum;
       chapterRail.appendChild(dot);
+
+      if (mobileChapterGrid) {
+        const mBtn = document.createElement('button');
+        mBtn.type = 'button';
+        mBtn.className = 'mobile-chapter-btn';
+        mBtn.dataset.idx = String(idx);
+        mBtn.textContent = `${chapNum} · ${item.short || item.ship}`;
+        mBtn.addEventListener('click', () => {
+          setMobileSheetOpen(false);
+          lenis.scrollTo(sec, { offset: 0, duration: 1.1 });
+        });
+        mobileChapterGrid.appendChild(mBtn);
+        mobileChapterBtns.push(mBtn);
+      }
     });
+
+    if (jumpDefianceBtn) {
+      jumpDefianceBtn.addEventListener('click', () => {
+        const defIdx = COLLECTION.findIndex((c) => c.id === 'defiance');
+        if (defIdx >= 0 && chapterSections[defIdx]) {
+          lenis.scrollTo(chapterSections[defIdx], { offset: 0, duration: 1.2 });
+        }
+      });
+    }
 
     const railDots = Array.from(document.querySelectorAll('.rail-dot'));
 
@@ -1264,7 +1575,9 @@
       const zoneX = (idx % 2 === 0) ? FIGUREHEAD_X_OFFSET : -FIGUREHEAD_X_OFFSET;
 
       const chapterGroup = new THREE.Group();
-      chapterGroup.position.set(zoneX, 0, zoneZ);
+      const startX = isMobileViewport() ? 0 : zoneX;
+      const startY = isMobileViewport() ? 0.55 : 0;
+      chapterGroup.position.set(startX, startY, zoneZ);
       scene.add(chapterGroup);
 
       // Golden Museum Pedestal Halo Ring beneath each figurehead
@@ -1359,10 +1672,11 @@
 
     function getNormalizedGlbUrl(item, useShipBow = false) {
       if (useShipBow) {
-        return `ships3d/${item.id}.glb?v=160`;
+        const shipPath = item.shipGlb ? item.shipGlb.split('?')[0] : `ships3d/${item.id}.glb`;
+        return `${shipPath}?v=200`;
       }
       const raw = item.glb.split('?')[0];
-      return `${raw.toLowerCase()}?v=160`;
+      return `${raw}?v=200`;
     }
 
     async function loadChapterModel(node, useShipBow = false) {
@@ -1431,17 +1745,41 @@
 
     bootPreloadModels();
 
-    shipBowModeBtn.addEventListener('click', async () => {
+    async function toggleShipBowMode() {
       isShipBowMode = !isShipBowMode;
+      const labelText = isShipBowMode ? 'View Figurehead' : 'View Ship';
       shipBowModeBtn.classList.toggle('active', isShipBowMode);
-      shipBowModeBtn.querySelector('span').textContent = isShipBowMode
-        ? '⛵ Showing 3D Ship Bows'
-        : '⛵ 3D Ship Bow Mode';
+      shipBowModeBtn.querySelector('span').textContent = labelText;
+      if (mobileShipToggleBtn) {
+        mobileShipToggleBtn.textContent = labelText;
+      }
+      Array.from(document.querySelectorAll('.btn-toggle-ship span')).forEach((el) => {
+        el.textContent = labelText;
+      });
 
       for (const node of chapterNodes) {
         await loadChapterModel(node, isShipBowMode);
       }
+    }
+
+    shipBowModeBtn.addEventListener('click', toggleShipBowMode);
+    if (mobileShipToggleBtn) mobileShipToggleBtn.addEventListener('click', toggleShipBowMode);
+    Array.from(document.querySelectorAll('.btn-toggle-ship')).forEach((btn) => {
+      btn.addEventListener('click', toggleShipBowMode);
     });
+    if (mobileAutoNarrateBtn) {
+      mobileAutoNarrateBtn.addEventListener('click', () => {
+        autoNarrateBtn.click();
+        mobileAutoNarrateBtn.classList.toggle('active', autoNarrateOnScroll);
+      });
+    }
+    if (mobileArBtn) {
+      mobileArBtn.addEventListener('click', () => {
+        setMobileSheetOpen(false);
+        const liveBtn = document.getElementById('geminiLiveBtn');
+        if (liveBtn) liveBtn.click();
+      });
+    }
 
     // 360 Spin Button on each Chapter Card
     Array.from(document.querySelectorAll('.btn-spin-model')).forEach((btn) => {
@@ -1613,6 +1951,7 @@
       activeChapterIndex = stateKey;
 
       railDots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      mobileChapterBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
 
       if (isPrologue) {
         hudActiveShip.textContent = 'Prologue · Queen Victoria (HMS Windsor Castle, 1858)';
@@ -1685,7 +2024,25 @@
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
       composer.setSize(window.innerWidth, window.innerHeight);
+      const mob = isMobileViewport();
+      chapterNodes.forEach((n) => {
+        n.chapterGroup.position.x = mob ? 0 : n.zoneX;
+        n.chapterGroup.position.y = mob ? 0.55 : 0;
+      });
     });
+
+    // Support direct #defiance or ?ship=defiance deep links
+    (function handleInitialHash() {
+      const params = new URLSearchParams(window.location.search);
+      const targetId = (params.get('ship') || window.location.hash.replace('#', '')).toLowerCase();
+      if (!targetId) return;
+      const idx = COLLECTION.findIndex((c) => c.id === targetId);
+      if (idx >= 0 && chapterSections[idx]) {
+        setTimeout(() => {
+          lenis.scrollTo(chapterSections[idx], { offset: 0, immediate: true });
+        }, 350);
+      }
+    })();
 
     const clock = new THREE.Clock();
     let smoothChapterFloat = 0.0;
