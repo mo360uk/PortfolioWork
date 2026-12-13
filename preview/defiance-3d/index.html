@@ -65,9 +65,14 @@
   <div class="stage">
     <model-viewer
       id="mv"
-      src="./HMS_Defiance_With_Real_Box_Figurehead.glb?v=300"
+      src="./HMS_Defiance_With_Real_Box_Figurehead.glb?v=306"
       alt="H.M.S. Defiance 3D Model with Full Armoured Figurehead"
       camera-controls
+      enable-pan
+      min-camera-orbit="auto auto 5%"
+      max-camera-orbit="auto auto 350%"
+      min-field-of-view="6deg"
+      interaction-prompt="none"
       auto-rotate
       auto-rotate-delay="1000"
       rotation-per-second="18deg"
@@ -90,12 +95,12 @@
 
     const MODELS = {
       ship: {
-        src: './HMS_Defiance_With_Real_Box_Figurehead.glb?v=300',
+        src: './HMS_Defiance_With_Real_Box_Figurehead.glb?v=306',
         title: 'H.M.S. Defiance — Full 3D Ship & Armoured Figurehead',
         caption: '<strong>Drag to rotate · Pinch to zoom.</strong> H.M.S. Defiance (1861 / 1884–1931 Saltash Torpedo School hulk) with the real scanned head from The Box, Plymouth joined to the reconstructed antique-gold scaled Roman armour torso &amp; white pleated tunic. Design demonstration (not a conservation record).'
       },
       figurehead: {
-        src: './HMS_Defiance_Full_Figurehead_Reconstructed.glb?v=300',
+        src: './HMS_Defiance_Full_Figurehead_Reconstructed.glb?v=306',
         title: 'H.M.S. Defiance — Standalone Full Armoured Figurehead',
         caption: '<strong>Drag to rotate · Pinch to zoom.</strong> Real scanned bearded warrior head from The Box, Plymouth fused with the reconstructed gold scaled Roman armour breastplate, armoured shoulders, white pleated tunic &amp; carved stem scroll.'
       }
@@ -104,6 +109,9 @@
     function loadModel(key) {
       const m = MODELS[key];
       mv.src = m.src;
+      mv.setAttribute('min-camera-orbit', 'auto auto 5%');
+      mv.setAttribute('max-camera-orbit', 'auto auto 350%');
+      mv.setAttribute('min-field-of-view', '6deg');
       titleEl.textContent = m.title;
       capEl.innerHTML = m.caption;
       btnShip.classList.toggle('active', key === 'ship');

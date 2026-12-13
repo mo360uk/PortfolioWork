@@ -11,7 +11,7 @@ audioPlayer.preload = 'auto';
 $('carousel').innerHTML = C.map((o, i) => `
   <li>
     <button data-i="${i}">
-      <div class="thumb"><img src="thumbs/${o.id}.png?v=118" alt="${o.short}"></div>
+      <div class="thumb"><img src="thumbs/${o.id}.png?v=306" alt="${o.short}"></div>
       <span>${o.short}</span>
       <small>${o.sog ? 'Mesh · Splat' : 'Mesh'}</small>
     </button>
@@ -614,10 +614,19 @@ function select(i) {
 // When 3D model finishes loading into WebGL
 mv.addEventListener('load', () => {
   $('loading').classList.add('hide');
+  mv.setAttribute('min-camera-orbit', 'auto auto 5%');
+  mv.setAttribute('max-camera-orbit', 'auto auto 350%');
+  mv.setAttribute('min-field-of-view', '6deg');
   if (typeof mv.resetTurntableRotation === 'function') {
     mv.resetTurntableRotation();
   }
-  if (cur?.orbit) {
+  const isShipMode = $('m-ship') && $('m-ship').classList.contains('on');
+  if (isShipMode) {
+    mv.setAttribute('camera-orbit', '35deg 72deg auto');
+    if (typeof mv.jumpCameraToGoal === 'function') {
+      mv.jumpCameraToGoal();
+    }
+  } else if (cur?.orbit) {
     mv.setAttribute('camera-orbit', cur.orbit);
     if (typeof mv.jumpCameraToGoal === 'function') {
       mv.jumpCameraToGoal();
@@ -637,14 +646,21 @@ async function setMode(m) {
   s.hidden = m !== 'splat';
   if (m === 'ship' && cur) {
     $('loading').classList.remove('hide');
-    mv.src = cur.shipGlb ? (cur.shipGlb + '?v=200') : ('ships3d/' + cur.id + '.glb?v=200');
+    const rawShipGlb = cur.shipGlb ? cur.shipGlb.split('?')[0] : ('ships3d/' + cur.id + '.glb');
+    mv.src = rawShipGlb + '?v=306';
     mv.alt = cur.ship + ' 3D warship';
+    mv.setAttribute('min-camera-orbit', 'auto auto 5%');
+    mv.setAttribute('max-camera-orbit', 'auto auto 350%');
+    mv.setAttribute('min-field-of-view', '6deg');
     mv.setAttribute('camera-orbit', '35deg 72deg auto');
     if (typeof mv.jumpCameraToGoal === 'function') mv.jumpCameraToGoal();
-  } else if (m === 'mesh' && cur && mv.src && (mv.src.includes('ships3d/') || (cur.shipGlb && mv.src.includes(cur.shipGlb)))) {
+  } else if (m === 'mesh' && cur && mv.src && (mv.src.includes('ships3d/') || (cur.shipGlb && mv.src.includes(cur.shipGlb.split('?')[0])))) {
     $('loading').classList.remove('hide');
     mv.src = cur.glb;
     mv.alt = cur.ship + ' figurehead';
+    mv.setAttribute('min-camera-orbit', 'auto auto 5%');
+    mv.setAttribute('max-camera-orbit', 'auto auto 350%');
+    mv.setAttribute('min-field-of-view', '6deg');
     if (cur.orbit) mv.setAttribute('camera-orbit', cur.orbit);
     if (typeof mv.jumpCameraToGoal === 'function') mv.jumpCameraToGoal();
   }

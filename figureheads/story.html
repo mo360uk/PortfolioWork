@@ -26,17 +26,20 @@
 
   <style>
     :root {
-      --abyss: #070f18;
-      --ink: #0d1b2a;
-      --ink-glass: rgba(13, 27, 42, 0.84);
-      --ink-deep: rgba(7, 15, 24, 0.94);
-      --paper: #f2ece1;
-      --muted: #98a4b3;
-      --gold: #b08d4a;
-      --gold-bright: #e6af4b;
-      --gold-soft: rgba(230, 175, 75, 0.18);
-      --gold-border: rgba(176, 141, 74, 0.42);
-      --accent: #c8a45d;
+      --abyss: #060E1B;
+      --ink: #0B192E;
+      --navy-elevated: #122643;
+      --navy-card: #0E1F38;
+      --ink-glass: rgba(11, 25, 46, 0.88);
+      --ink-deep: rgba(6, 14, 27, 0.95);
+      --paper: #f4f7fb;
+      --muted: #a8bdd6;
+      --line: rgba(120, 170, 235, 0.24);
+      --gold: #C87D28;
+      --gold-bright: #D4943A;
+      --gold-soft: rgba(200, 125, 40, 0.22);
+      --gold-border: rgba(212, 148, 58, 0.5);
+      --accent: #D4943A;
       --font-serif: 'Cinzel', Georgia, 'Times New Roman', serif;
       --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
     }
@@ -199,7 +202,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 24px;
-      background: linear-gradient(180deg, rgba(8, 9, 12, 0.94) 0%, rgba(8, 9, 12, 0.65) 80%, transparent 100%);
+      background: linear-gradient(180deg, rgba(6, 14, 27, 0.94) 0%, rgba(11, 25, 46, 0.68) 80%, transparent 100%);
       backdrop-filter: blur(8px);
       pointer-events: auto;
     }
@@ -213,7 +216,7 @@
       position: fixed;
       inset: 0;
       z-index: 55;
-      background: rgba(0, 0, 0, 0.62);
+      background: rgba(3, 9, 18, 0.68);
       backdrop-filter: blur(4px);
     }
 
@@ -229,8 +232,8 @@
       z-index: 60;
       max-height: 78dvh;
       overflow-y: auto;
-      background: #15181f;
-      border-top: 2px solid #C87D28;
+      background: #0B192E;
+      border-top: 2px solid #D4943A;
       padding: 16px 16px max(20px, env(safe-area-inset-bottom));
       transform: translateY(110%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -253,15 +256,15 @@
       font-family: 'Bebas Neue', sans-serif;
       font-size: 1.5rem;
       letter-spacing: 0.04em;
-      color: #ffffff;
+      color: #f4f7fb;
     }
 
     .mobile-sheet-close {
       min-width: 44px;
       min-height: 44px;
-      background: #222630;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #ffffff;
+      background: #122643;
+      border: 1px solid rgba(120, 170, 235, 0.28);
+      color: #f4f7fb;
       font-size: 1.2rem;
       cursor: pointer;
     }
@@ -272,7 +275,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #df943f;
+      color: #D4943A;
       margin: 12px 0 8px;
     }
 
@@ -285,9 +288,9 @@
     .mobile-chapter-btn {
       min-height: 44px;
       padding: 8px 10px;
-      background: #08090c;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      background: #0E1F38;
+      border: 1px solid rgba(120, 170, 235, 0.24);
+      color: #f4f7fb;
       font-family: 'Space Mono', monospace;
       font-size: 0.68rem;
       text-align: left;
@@ -298,9 +301,9 @@
     }
 
     .mobile-chapter-btn.active {
-      background: rgba(200, 125, 40, 0.22);
-      border-color: #C87D28;
-      color: #f3c68a;
+      background: rgba(200, 125, 40, 0.24);
+      border-color: #D4943A;
+      color: #f5d29a;
     }
 
     .mobile-sheet-tools {
@@ -925,8 +928,8 @@
       .story-header {
         top: 64px;
         padding: 8px 12px;
-        background: rgba(8, 9, 12, 0.94);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(6, 14, 27, 0.95);
+        border-bottom: 1px solid rgba(120, 170, 235, 0.24);
       }
       .story-header .brand-cluster,
       .story-header .header-controls {
@@ -948,44 +951,74 @@
       }
       .mobile-bar .pill-btn.ochre-primary {
         background: #C87D28;
-        border-color: #C87D28;
-        color: #08090c;
+        border-color: #D4943A;
+        color: #060E1B;
         font-weight: 700;
       }
       .hero-section,
       .chapter-section,
       .epilogue-section {
-        padding: 128px 12px 120px;
+        padding: 120px 10px 102px;
         justify-content: center !important;
         align-items: flex-end !important;
-        min-height: 112dvh;
+        min-height: 100dvh;
       }
       .hero-card,
       .chapter-card {
         width: 100%;
         max-width: 100%;
-        padding: 16px 16px;
-        background: rgba(13, 18, 26, 0.92);
+        max-height: 33dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 12px 14px;
+        background: linear-gradient(180deg, rgba(11, 25, 46, 0.92) 0%, rgba(6, 14, 27, 0.96) 100%);
+        border: 1px solid rgba(120, 170, 235, 0.28);
+        border-top: 2px solid #D4943A;
       }
-      .hero-title {
-        font-size: 1.75rem;
-        margin-bottom: 8px;
+      .chapter-meta-top {
+        margin-bottom: 4px;
+      }
+      .chapter-accession,
+      .hero-statue-tag,
+      .scroll-cue {
+        display: none;
+      }
+      .hero-eyebrow {
+        font-size: 0.62rem;
+        margin-bottom: 4px;
+      }
+      .hero-title,
+      .chapter-title {
+        font-size: 1.45rem;
+        line-height: 1.08;
+        margin-bottom: 6px;
       }
       .hero-lede,
-      .chapter-lede,
-      .chapter-story {
-        font-size: 0.86rem;
-        line-height: 1.5;
-        margin-bottom: 10px;
+      .chapter-lede {
+        font-size: 0.82rem;
+        line-height: 1.42;
+        margin-bottom: 8px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
       }
+      .chapter-specs,
+      .chapter-story,
       .chapter-bow-note,
       .archival-plate {
         display: none;
       }
+      .chapter-actions {
+        gap: 6px;
+        margin-bottom: 0 !important;
+      }
       .chapter-actions .chapter-btn {
         min-height: 44px;
-        padding: 0 12px;
-        font-size: 0.7rem;
+        padding: 0 10px;
+        font-size: 0.68rem;
+        flex: 1 1 auto;
+        justify-content: center;
       }
       .sculpture-controls-dock {
         left: 12px !important;
@@ -1039,26 +1072,34 @@
 <!-- MO360_SITE_STYLE_OVERRIDE -->
 <style id="mo360-style-sync">
   :root {
-    --mo-black: #08090c;
-    --mo-grey: #15181f;
-    --mo-grey-2: #222630;
+    --mo-black: #060E1B;
+    --mo-grey: #0B192E;
+    --mo-grey-2: #122643;
     --mo-ochre: #C87D28;
-    --bg: #08090c; --bg-void: #08090c; --canvas: #08090c; --obsidian: #08090c;
-    --surface: #15181f; --surface-1: #15181f; --surface-2: #222630; --panel: #15181f;
-    --bg-dark-1: #15181f; --bg-dark-2: #15181f; --bg-dark-3: #222630;
-    --navy: #08090c; --slate: #15181f; --cream: #08090c; --paper: #ffffff;
-    --ochre: #C87D28; --ochre-bright: #df943f; --gold: #C87D28; --gold-bright: #df943f;
-    --ink: #ffffff; --text-main: #ffffff; --text-primary: #ffffff;
+    --bg: #060E1B; --bg-void: #060E1B; --canvas: #060E1B; --obsidian: #060E1B;
+    --surface: #0B192E; --surface-1: #0B192E; --surface-2: #122643; --panel: #0B192E;
+    --bg-dark-1: #0B192E; --bg-dark-2: #0E1F38; --bg-dark-3: #122643;
+    --navy: #0B192E; --slate: #122643; --cream: #060E1B; --paper: #f4f7fb;
+    --ochre: #C87D28; --ochre-bright: #D4943A; --gold: #C87D28; --gold-bright: #D4943A;
+    --ink: #0B192E; --text-main: #f4f7fb; --text-primary: #f4f7fb;
   }
   html, body {
-    background-color: #08090c !important;
-    color: #ffffff !important;
+    background-color: #060E1B !important;
+    color: #f4f7fb !important;
     font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+  .mo360-nav {
+    background: rgba(6, 14, 27, 0.96) !important;
+    border-bottom: 1px solid rgba(120, 170, 235, 0.24) !important;
+  }
+  .mo360-drawer {
+    background: #0B192E !important;
+    border-top: 1px solid rgba(120, 170, 235, 0.24) !important;
   }
   h1, h2, .hero-title, .ship-heading, .slide h1 {
     font-family: 'Bebas Neue', sans-serif !important;
     letter-spacing: 0.03em !important;
-    color: #ffffff !important;
+    color: #f4f7fb !important;
   }
   .eyebrow, .kicker, .badge, .pill, .tag, button, .btn, .filter-btn, .camera-pill {
     font-family: 'Space Mono', monospace !important;
@@ -1160,7 +1201,7 @@
         <span>3D Splat Atrium</span>
       </a>
 
-      <a href="index.html?v=200#defiance" class="pill-btn" title="Open Interactive 3D and AR Figurehead Stage">
+      <a href="index.html?v=306#defiance" class="pill-btn" title="Open Interactive 3D and AR Figurehead Stage">
         <span>3D Stage</span>
       </a>
     </div>
@@ -1188,7 +1229,7 @@
     <div class="mobile-sheet-tools">
       <button type="button" class="pill-btn" id="mobileAutoNarrateBtn">Auto-Voice on Scroll</button>
       <button type="button" class="pill-btn" id="mobileArBtn">Live Interactive AR</button>
-      <a href="index.html?v=200#defiance" class="pill-btn">Open Interactive 3D Stage</a>
+      <a href="index.html?v=306#defiance" class="pill-btn">Open Interactive 3D Stage</a>
       <a href="atrium-splat.html" class="pill-btn">Open 3D Splat Atrium</a>
     </div>
   </aside>
@@ -1227,7 +1268,7 @@
           Scroll downward to move through the maritime gallery of Plymouth. Drag any 3D figurehead directly with your mouse or finger to rotate it 360 degrees, or jump straight to HMS Defiance to inspect the reconstructed figurehead and warship.
         </p>
         <div class="chapter-actions" style="margin-bottom:12px;">
-          <button type="button" class="chapter-btn" id="jumpDefianceBtn" style="background:#C87D28;color:#08090c;border-color:#C87D28;font-weight:700;">Jump to HMS Defiance</button>
+          <button type="button" class="chapter-btn" id="jumpDefianceBtn" style="background:#C87D28;color:#060E1B;border-color:#D4943A;font-weight:700;">Jump to HMS Defiance</button>
         </div>
         <div class="scroll-cue">
           <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
@@ -1249,14 +1290,14 @@
         </p>
         <div style="display:flex; flex-wrap:wrap; justify-content:flex-start; gap:12px; margin-top:16px;">
           <button type="button" class="pill-btn active" id="backToTopBtn">Back to Chapter 01</button>
-          <a href="index.html?v=200#defiance" class="pill-btn">Open Interactive 3D &amp; AR Viewer</a>
+          <a href="index.html?v=306#defiance" class="pill-btn">Open Interactive 3D &amp; AR Viewer</a>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Load Official Plymouth Chronicles Figurehead Catalogue -->
-  <script src="data.js?v=200"></script>
+  <script src="data.js?v=306"></script>
 
   <script type="module">
     import * as THREE from 'three';
@@ -1365,7 +1406,7 @@
             <strong>Bow Stem Mounting:</strong> ${item.bowMount || item.detail}
           </div>
           <div class="chapter-actions">
-            <button type="button" class="chapter-btn btn-toggle-ship" data-idx="${idx}" style="background:#C87D28;color:#08090c;border-color:#C87D28;font-weight:700;">
+            <button type="button" class="chapter-btn btn-toggle-ship" data-idx="${idx}" style="background:#C87D28;color:#060E1B;border-color:#D4943A;font-weight:700;">
               <span>View Ship</span>
             </button>
             <button type="button" class="chapter-btn btn-play-audio" data-idx="${idx}" data-audio="${audioFile}">
@@ -1458,10 +1499,10 @@
     // 3. Three.js 3D Corridor Scene, Fog, Lighting & Post-Processing
     // -------------------------------------------------------------------------
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x070f18);
-    scene.fog = new THREE.FogExp2(0x070f18, 0.025);
+    scene.background = new THREE.Color(0x060e1b);
+    scene.fog = new THREE.FogExp2(0x060e1b, 0.025);
 
-    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 140);
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.02, 140);
     camera.position.set(0, 1.55, CAMERA_INSPECT_DIST + 0.5);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -1576,7 +1617,7 @@
 
       const chapterGroup = new THREE.Group();
       const startX = isMobileViewport() ? 0 : zoneX;
-      const startY = isMobileViewport() ? 0.55 : 0;
+      const startY = isMobileViewport() ? 0.92 : 0;
       chapterGroup.position.set(startX, startY, zoneZ);
       scene.add(chapterGroup);
 
@@ -1628,7 +1669,7 @@
         userRotX: 0,
         velRotY: 0,
         velRotX: 0,
-        userZoom: 0, // -1.6m (closer) to +1.4m (wider)
+        userZoom: 0, // down to 0.45m from model center (deep close-up) up to +2.6m wider
         figureheadScene: null,
         shipBowScene: null,
         loadedFigurehead: false,
@@ -1673,10 +1714,10 @@
     function getNormalizedGlbUrl(item, useShipBow = false) {
       if (useShipBow) {
         const shipPath = item.shipGlb ? item.shipGlb.split('?')[0] : `ships3d/${item.id}.glb`;
-        return `${shipPath}?v=200`;
+        return `${shipPath}?v=306`;
       }
       const raw = item.glb.split('?')[0];
-      return `${raw}?v=200`;
+      return `${raw}?v=306`;
     }
 
     async function loadChapterModel(node, useShipBow = false) {
@@ -1855,7 +1896,8 @@
     btnZoomIn.addEventListener('click', () => {
       const node = getActiveNode();
       if (node) {
-        const nextZoom = Math.max(-1.6, node.userZoom - 0.55);
+        const minZoom = -(CAMERA_INSPECT_DIST + (isMobileViewport() ? 1.45 : 0.0) - 0.45);
+        const nextZoom = Math.max(minZoom, node.userZoom - 0.65);
         gsap.to(node, { userZoom: nextZoom, duration: 0.45, ease: 'power2.out' });
       }
     });
@@ -1863,7 +1905,7 @@
     btnZoomOut.addEventListener('click', () => {
       const node = getActiveNode();
       if (node) {
-        const nextZoom = Math.min(1.4, node.userZoom + 0.55);
+        const nextZoom = Math.min(2.6, node.userZoom + 0.65);
         gsap.to(node, { userZoom: nextZoom, duration: 0.45, ease: 'power2.out' });
       }
     });
@@ -2027,7 +2069,7 @@
       const mob = isMobileViewport();
       chapterNodes.forEach((n) => {
         n.chapterGroup.position.x = mob ? 0 : n.zoneX;
-        n.chapterGroup.position.y = mob ? 0.55 : 0;
+        n.chapterGroup.position.y = mob ? 0.92 : 0;
       });
     });
 
@@ -2095,20 +2137,24 @@
       const activeNode = chapterNodes[nearestIdx];
       const userZoomOffset = activeNode ? activeNode.userZoom : 0.0;
       const prologueBackoff = (1.0 - smoothPrologueRatio) * 0.45;
-      const targetCamZ = -smoothChapterFloat * CHAPTER_SPACING_Z + CAMERA_INSPECT_DIST + prologueBackoff + userZoomOffset;
+      const mobileBackoff = isMobileViewport() ? 1.45 : 0.0;
+      const targetCamZ = -smoothChapterFloat * CHAPTER_SPACING_Z + CAMERA_INSPECT_DIST + prologueBackoff + mobileBackoff + userZoomOffset;
 
-      // Keep camera centered along X = 0 so Left (-1.75m) and Right (+1.75m) figureheads stay cleanly in their dedicated screen halves!
+      // Keep camera centered along X = 0 at default zoom; track smoothly toward the active model on deep close-up zoom!
+      const activeSideX = isMobileViewport() ? 0 : (activeNode ? activeNode.zoneX : FIGUREHEAD_X_OFFSET);
+      const zoomDepthRatio = THREE.MathUtils.clamp(-userZoomOffset / (CAMERA_INSPECT_DIST - 0.45), 0, 1);
+      const zoomFocusX = activeSideX * zoomDepthRatio * 0.92;
       smoothCamZ += (targetCamZ - smoothCamZ) * 0.24;
-      smoothCamX += (mouse.x * 0.14 - smoothCamX) * 0.08;
+      smoothCamX += (zoomFocusX + mouse.x * 0.14 - smoothCamX) * 0.08;
       smoothCamY += (1.50 + mouse.y * 0.12 - smoothCamY) * 0.08;
 
       camera.position.set(smoothCamX, smoothCamY, smoothCamZ);
-      camera.lookAt(smoothCamX * 0.35, 1.48 + mouse.y * 0.08, smoothCamZ - CAMERA_INSPECT_DIST);
+      const lookTargetZ = smoothCamZ - Math.max(0.45, CAMERA_INSPECT_DIST + userZoomOffset);
+      camera.lookAt(zoomFocusX + (smoothCamX - zoomFocusX) * 0.35, 1.48 + mouse.y * 0.08, lookTargetZ);
 
       hudCameraZ.textContent = `3D Corridor Z: ${smoothCamZ >= 0 ? '+' : ''}${smoothCamZ.toFixed(1)}m`;
 
       // 5. Move dynamic spotlight & golden rim light to illuminate the active figurehead side
-      const activeSideX = activeNode ? activeNode.zoneX : FIGUREHEAD_X_OFFSET;
       activeSpotLight.position.set(activeSideX * 0.6, 5.6, smoothCamZ + 2.2);
       activeSpotLight.target.position.set(activeSideX, 1.48, smoothCamZ - CAMERA_INSPECT_DIST);
       activeSpotLight.target.updateMatrixWorld();

@@ -12,23 +12,24 @@
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
   <style>
     :root {
-      --bg: #08090c;
-      --surface: #15181f;
-      --surface-2: #222630;
-      --panel: rgba(21, 24, 31, 0.96);
+      --bg: #060E1B;
+      --surface: #0B192E;
+      --surface-2: #122643;
+      --card-navy: #0E1F38;
+      --panel: rgba(11, 25, 46, 0.94);
       --ochre: #C87D28;
-      --ochre-bright: #df943f;
-      --ochre-soft: rgba(200, 125, 40, 0.18);
-      --ochre-border: rgba(200, 125, 40, 0.48);
-      --white: #ffffff;
-      --muted: #b4bac6;
-      --line: rgba(255, 255, 255, 0.16);
+      --ochre-bright: #D4943A;
+      --ochre-soft: rgba(200, 125, 40, 0.22);
+      --ochre-border: rgba(212, 148, 58, 0.52);
+      --white: #f4f7fb;
+      --muted: #a8bdd6;
+      --line: rgba(120, 170, 235, 0.24);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       height: 100dvh;
-      background: radial-gradient(circle at 55% 44%, #1a2230 0%, #08090c 72%);
+      background: radial-gradient(circle at 55% 42%, #193458 0%, #0B192E 52%, #060E1B 100%);
       color: var(--white);
       font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
@@ -69,7 +70,7 @@
       flex-wrap: wrap;
       gap: 10px;
       padding: max(12px, env(safe-area-inset-top)) 16px 12px;
-      background: linear-gradient(180deg, rgba(8, 9, 12, 0.96) 0%, rgba(8, 9, 12, 0.78) 80%, transparent 100%);
+      background: linear-gradient(180deg, rgba(6, 14, 27, 0.95) 0%, rgba(6, 14, 27, 0.72) 80%, transparent 100%);
       pointer-events: none;
     }
     .topbar > * { pointer-events: auto; }
@@ -134,15 +135,15 @@
       padding: 0 14px;
       border-radius: 2px;
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: rgba(14, 31, 56, 0.92);
       color: var(--white);
       cursor: pointer;
       text-decoration: none;
       transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
-    .btn:hover { border-color: var(--ochre); color: var(--ochre-bright); }
-    .btn.primary { background: var(--ochre); color: #08090c; border-color: var(--ochre); }
-    .btn.primary:hover { background: var(--ochre-bright); color: #08090c; }
+    .btn:hover { border-color: var(--ochre-bright); background: var(--surface-2); color: var(--ochre-bright); }
+    .btn.primary { background: var(--ochre); color: #060E1B; border-color: var(--ochre-bright); }
+    .btn.primary:hover { background: var(--ochre-bright); color: #060E1B; }
     .mobile-info-btn { display: none; }
 
     .info-card {
@@ -203,7 +204,7 @@
       align-items: center;
       gap: 8px;
       padding: 8px 12px max(8px, env(safe-area-inset-bottom));
-      background: rgba(8, 9, 12, 0.96);
+      background: rgba(6, 14, 27, 0.96);
       border-top: 1px solid var(--line);
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
@@ -221,13 +222,13 @@
       padding: 0 14px;
       border-radius: 2px;
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: var(--card-navy);
       color: var(--muted);
       text-decoration: none;
       transition: all 0.2s ease;
     }
-    .pill:hover { border-color: var(--ochre); color: var(--ochre-bright); }
-    .pill.active { background: var(--ochre); color: #08090c; border-color: var(--ochre); }
+    .pill:hover { border-color: var(--ochre-bright); background: var(--surface-2); color: var(--ochre-bright); }
+    .pill.active { background: var(--ochre); color: #060E1B; border-color: var(--ochre-bright); box-shadow: 0 0 12px rgba(212, 148, 58, 0.32); }
 
     @media (max-width: 767px) {
       .topbar {
@@ -308,6 +309,7 @@
         auto-rotate-delay="0"
         rotation-per-second="20deg"
         camera-controls
+        enable-pan
         touch-action="pan-y"
         shadow-intensity="0.85"
         shadow-softness="0.9"
@@ -316,6 +318,9 @@
         tone-mapping="aces"
         interaction-prompt="none"
         camera-orbit="0deg 78deg auto"
+        min-camera-orbit="auto auto 5%"
+        max-camera-orbit="auto auto 350%"
+        min-field-of-view="6deg"
       ></model-viewer>
     </div>
   </main>
@@ -334,7 +339,7 @@
 
   <nav class="switcher-bar" id="switcherBar" aria-label="14 Figureheads Selector"></nav>
 
-  <script src="data.js?v=200"></script>
+  <script src="data.js?v=306"></script>
   <script>
     (function () {
       var list = window.COLLECTION || [];
@@ -368,10 +373,13 @@
 
       function loadModel() {
         var rawGlb = item.glb.split('?')[0];
-        var shipPath = item.shipGlb ? item.shipGlb : ('ships3d/' + item.id + '.glb');
-        var src = bowMode ? (shipPath + '?v=200') : (rawGlb + '?v=200');
+        var shipPath = item.shipGlb ? item.shipGlb.split('?')[0] : ('ships3d/' + item.id + '.glb');
+        var src = bowMode ? (shipPath + '?v=306') : (rawGlb + '?v=306');
         viewer.setAttribute('src', src);
         viewer.setAttribute('alt', item.ship + (bowMode ? ' 3D Warship' : ' 3D Figurehead'));
+        viewer.setAttribute('min-camera-orbit', 'auto auto 5%');
+        viewer.setAttribute('max-camera-orbit', 'auto auto 350%');
+        viewer.setAttribute('min-field-of-view', '6deg');
         toggleBowBtn.textContent = bowMode ? 'View Figurehead' : 'View Ship';
       }
 

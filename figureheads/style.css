@@ -1,14 +1,16 @@
 :root {
-  --bg: #08090c;
-  --surface: #15181f;
-  --surface-2: #222630;
+  --bg: #060E1B;
+  --surface: #0B192E;
+  --surface-2: #122643;
+  --card-navy: #0E1F38;
+  --thumb-well: #142A4A;
   --ochre: #C87D28;
-  --ochre-bright: #df943f;
-  --ochre-soft: rgba(200, 125, 40, 0.18);
-  --ochre-border: rgba(200, 125, 40, 0.45);
-  --white: #ffffff;
-  --muted: #b4bac6;
-  --line: rgba(255, 255, 255, 0.14);
+  --ochre-bright: #D4943A;
+  --ochre-soft: rgba(200, 125, 40, 0.22);
+  --ochre-border: rgba(212, 148, 58, 0.5);
+  --white: #f4f7fb;
+  --muted: #a8bdd6;
+  --line: rgba(120, 170, 235, 0.24);
 }
 
 * {
@@ -42,7 +44,8 @@ body {
 
 .top {
   padding: max(12px, env(safe-area-inset-top)) 16px 10px;
-  background: rgba(8, 9, 12, 0.96);
+  background: rgba(6, 14, 27, 0.95);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
   position: relative;
   z-index: 10;
@@ -111,7 +114,7 @@ h1 em {
   gap: 6px;
   min-height: 44px;
   padding: 0 14px;
-  background: var(--surface);
+  background: var(--card-navy);
   border: 1px solid var(--ochre-border);
   border-radius: 2px;
   color: var(--white);
@@ -134,8 +137,8 @@ h1 em {
 
 .gemini-pill.connected {
   background: var(--ochre);
-  border-color: var(--ochre);
-  color: #08090c;
+  border-color: var(--ochre-bright);
+  color: #060E1B;
 }
 
 main {
@@ -150,7 +153,7 @@ main {
   position: relative;
   height: 54dvh;
   min-height: 360px;
-  background: radial-gradient(ellipse at 50% 45%, #1c2432 0%, #08090c 72%);
+  background: radial-gradient(ellipse at 50% 42%, #193458 0%, #0B192E 52%, #060E1B 100%);
   display: flex;
   flex-direction: column;
 }
@@ -164,7 +167,7 @@ main {
   justify-content: space-between;
   gap: 8px;
   padding: 10px 12px;
-  background: linear-gradient(180deg, rgba(8, 9, 12, 0.92) 0%, rgba(8, 9, 12, 0.4) 100%);
+  background: linear-gradient(180deg, rgba(6, 14, 27, 0.9) 0%, rgba(6, 14, 27, 0.28) 100%);
 }
 
 .mode {
@@ -172,7 +175,7 @@ main {
   border: 1px solid var(--ochre-border);
   border-radius: 2px;
   overflow: hidden;
-  background: var(--surface);
+  background: rgba(11, 25, 46, 0.92);
 }
 
 .mode button {
@@ -192,7 +195,7 @@ main {
 
 .mode button.on {
   background: var(--ochre);
-  color: #08090c;
+  color: #060E1B;
 }
 
 .mode button:disabled {
@@ -214,7 +217,7 @@ main {
   gap: 7px;
   min-height: 44px;
   padding: 0 12px;
-  background: rgba(21, 24, 31, 0.9);
+  background: rgba(14, 31, 56, 0.92);
   border: 1px solid var(--line);
   border-radius: 2px;
   color: var(--white);
@@ -229,7 +232,8 @@ main {
 
 .narrator-pill:hover,
 .intro-pill:hover {
-  border-color: var(--ochre);
+  border-color: var(--ochre-bright);
+  background: var(--surface-2);
 }
 
 .narrator-pill.speaking,
@@ -300,7 +304,7 @@ model-viewer,
   font-family: 'Space Mono', monospace;
   font-size: 0.75rem;
   color: var(--muted);
-  background: rgba(8, 9, 12, 0.84);
+  background: rgba(6, 14, 27, 0.88);
   padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 2px;
@@ -327,10 +331,10 @@ model-viewer,
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  background: rgba(21, 24, 31, 0.94);
-  border: 1px solid var(--ochre);
+  background: rgba(11, 25, 46, 0.95);
+  border: 1px solid var(--ochre-bright);
   border-radius: 2px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 8px 28px rgba(2, 8, 18, 0.68);
   color: var(--white);
 }
 
@@ -439,7 +443,7 @@ model-viewer,
 .lede {
   font-size: 0.98rem;
   line-height: 1.55;
-  color: #e2e6ee;
+  color: #dce6f2;
 }
 
 dl {
@@ -476,7 +480,7 @@ dd {
   margin-top: 12px;
   font-family: 'Space Mono', monospace;
   font-size: 0.68rem;
-  color: #8f98a8;
+  color: #8ba3c2;
 }
 
 .ship-archive {
@@ -507,8 +511,9 @@ dd {
   right: 0;
   bottom: 0;
   z-index: 20;
-  background: rgba(8, 9, 12, 0.97);
-  border-top: 1px solid var(--ochre-border);
+  background: rgba(6, 14, 27, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
   padding: 8px 0 max(10px, env(safe-area-inset-bottom));
 }
 
@@ -516,7 +521,7 @@ dd {
   width: 36px;
   height: 3px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(120, 170, 235, 0.36);
   margin: 0 auto 8px;
 }
 
@@ -539,25 +544,32 @@ dd {
   width: 100%;
   min-height: 44px;
   text-align: left;
-  background: var(--surface);
+  background: var(--card-navy);
   border: 1px solid var(--line);
   color: var(--white);
   border-radius: 2px;
   padding: 6px;
   cursor: pointer;
   font-family: 'DM Sans', sans-serif;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+#carousel button:hover {
+  border-color: rgba(212, 148, 58, 0.65);
+  background: var(--surface-2);
 }
 
 #carousel button[aria-current="true"] {
-  border-color: var(--ochre);
-  background: var(--ochre-soft);
+  border-color: var(--ochre-bright);
+  background: linear-gradient(180deg, rgba(200, 125, 40, 0.24) 0%, #122643 100%);
+  box-shadow: 0 0 14px rgba(212, 148, 58, 0.34), inset 0 0 0 1px rgba(212, 148, 58, 0.32);
 }
 
 .thumb {
   height: 58px;
   border-radius: 2px;
-  background: #0d121a;
+  background: radial-gradient(circle at 50% 45%, #1B375F 0%, var(--thumb-well) 100%);
+  border: 1px solid rgba(120, 170, 235, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
