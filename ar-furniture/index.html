@@ -1,0 +1,389 @@
+﻿<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garden Furniture Fit Check | 2D, 3D and AR Planner | Mo360 Immersive Studio</title>
+  <meta name="description" content="Prototype by Mo360 Immersive Studio. Check if garden furniture will fit your patio and through your side gate in 2D, 3D and true-scale AR before you buy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-mark">IX</div>
+      <div>
+        <div class="brand-title">Mo360 Immersive Studio</div>
+      </div>
+      <span class="brand-sub">FitCheck | Garden AR | Prototype</span>
+    </div>
+
+    <nav class="mode-tabs" aria-label="View mode">
+      <button class="mode-tab active" data-mode="2d">2D Patio Plan</button>
+      <button class="mode-tab" data-mode="3d">3D Sun &amp; Shade</button>
+      <button class="mode-tab" data-mode="ar">1:1 AR &amp; Fit</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="btn" id="btnAddCustom">+ Custom item</button>
+      <button class="btn" id="btnQrCard">QR Shelf Card</button>
+      <button class="btn btn-primary" id="btnExportLayoutAr">Full Layout AR</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT PANEL: 10-Second Patio & Gate Setup + UK Multi-Retailer Database -->
+    <aside class="panel panel-left">
+      <section class="section-block">
+        <div class="section-label">1. Your Patio &amp; Gate (10-Sec Setup)</div>
+        <div class="preset-row">
+          <button class="preset-pill" data-preset="3,3">3x3m Terrace</button>
+          <button class="preset-pill" data-preset="4,3">4x3m Semi</button>
+          <button class="preset-pill active" data-preset="6,4.5">6x4.5m Family</button>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="patioW">Patio Width (m)</label>
+            <input type="number" id="patioW" min="2" max="15" step="0.1" value="6.0" />
+          </div>
+          <div class="field">
+            <label for="patioD">Patio Depth (m)</label>
+            <input type="number" id="patioD" min="2" max="12" step="0.1" value="4.5" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="surfaceSelect">Ground Surface</label>
+            <select id="surfaceSelect">
+              <option value="yorkstone">Yorkstone Paving</option>
+              <option value="decking">Composite Decking</option>
+              <option value="lawn">Natural Lawn</option>
+              <option value="gravel">Gravel Terrace</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gateWidth">Side Gate / Hall (cm)</label>
+            <input type="number" id="gateWidth" min="50" max="150" step="2" value="80" />
+          </div>
+        </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="toggleOnlyFits" />
+          <span>Only show items that fit my patio &amp; gate</span>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="toggleDoorSwing" checked />
+          <span>Show 1.6m back-door swing clearance</span>
+        </label>
+      </section>
+
+      <section class="section-block" style="flex:1; min-height:0;">
+        <div class="section-label">2. Garden Furniture by Shop (<span id="dbCount">0</span>)</div>
+        <div style="font-size:0.72rem;color:var(--muted);line-height:1.4;">Typical UK sizes for each type of item. Found one you like? Use + Custom item to enter its exact size.</div>
+        <input type="search" id="catalogSearch" class="search-input" placeholder="Search sofa, pergola, egg chair, bench..." />
+        <div class="retailer-pills" id="retailerPills"></div>
+        <div class="field">
+          <select id="categoryFilter">
+            <option value="ALL">All Categories</option>
+          </select>
+        </div>
+        <div class="catalog-list" id="catalogList"></div>
+      </section>
+    </aside>
+
+    <!-- CENTER STAGE: 2D Plan | 3D Sun Study | 1:1 WebAR -->
+    <section class="stage-wrap">
+      <!-- 2D PLAN PANE -->
+      <div class="view-pane active" id="pane2d">
+        <div class="stage-toolbar">
+          <div class="stage-chip">
+            <span class="status-dot" id="planStatusDot"></span>
+            <span id="planStatusText">All placed items clear patio &amp; back door</span>
+          </div>
+          <div class="stage-chip">
+            <span>Drag items | 0.5m grid | Green dashed = 60cm walkway</span>
+          </div>
+        </div>
+        <canvas id="canvas2d"></canvas>
+      </div>
+
+      <!-- 3D WALKTHROUGH & SUN STUDY PANE -->
+      <div class="view-pane" id="pane3d">
+        <div class="stage-toolbar">
+          <div class="stage-chip">
+            <span>Left drag: Orbit | Scroll: Zoom | Click piece to select</span>
+          </div>
+          <div class="stage-chip" style="gap:8px;">
+            <label class="toggle-row" style="margin:0;">
+              <input type="checkbox" id="toggle3dDims" checked />
+              <span>3D Bounding Box</span>
+            </label>
+          </div>
+        </div>
+        <div id="stage3d"></div>
+        <div class="sun-bar">
+          <div class="slider-row">
+            <span class="mono" style="font-size:0.7rem;color:var(--ochre-bright);">UK SUN &amp; SHADE STUDY</span>
+            <span class="mono" id="sunTimeLabel" style="font-size:0.74rem;font-weight:700;">13:30 (Midday)</span>
+          </div>
+          <input type="range" id="sunSlider" min="8" max="21" step="0.5" value="13.5" />
+        </div>
+      </div>
+
+      <!-- 1:1 TRUE-SCALE AR & LIVE FIT CHECK PANE -->
+      <div class="view-pane" id="paneAr">
+        <div class="ar-layout">
+          <div class="ar-viewer-col">
+            <div class="stage-toolbar">
+              <div class="stage-chip">
+                <span id="arModelBadge">1:1 True-Scale Locked (ar-scale="fixed")</span>
+              </div>
+            </div>
+            <model-viewer
+              id="arModelViewer"
+              src="assets/models/rattan_corner_sofa.glb"
+              ios-src="assets/models/rattan_corner_sofa.usdz"
+              alt="True-scale UK garden furniture 3D model"
+              ar
+              ar-modes="webxr scene-viewer quick-look"
+              ar-scale="fixed"
+              ar-placement="floor"
+              camera-controls
+              shadow-intensity="1.1"
+              environment-image="neutral"
+              exposure="1.05"
+              touch-action="pan-y"
+            >
+              <button slot="ar-button" class="ar-cta-btn">View in Your Garden (1:1 AR)</button>
+            </model-viewer>
+          </div>
+
+          <div class="ar-info-col">
+            <div>
+              <div class="section-label" id="arRetailerLabel">Loading</div><h2 id="arProductTitle" style="font-size:1.25rem;margin-top:4px;line-height:1.2;">Rattan Corner Sofa Set (5 to 6 seat)</h2>
+              <div class="mono" id="arPriceDims" style="color:var(--ochre-bright);font-size:0.86rem;margin-top:6px;">£599 | 240 x 180 x 78 cm</div>
+              <p id="arProductDesc" style="font-size:0.84rem;color:var(--muted);margin-top:8px;line-height:1.5;"></p>
+            </div>
+
+            <div class="fit-verdict" id="arFitVerdict"></div>
+
+            <div class="section-block" style="padding-top:10px;border-top:1px solid var(--border);">
+              <div class="section-label">Live "Will It Fit?" &amp; Measurement Check</div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="checkSpaceW">Measured Patio W (cm)</label>
+                  <input type="number" id="checkSpaceW" value="600" min="100" max="2000" step="5" />
+                </div>
+                <div class="field">
+                  <label for="checkSpaceD">Measured Patio D (cm)</label>
+                  <input type="number" id="checkSpaceD" value="450" min="100" max="2000" step="5" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="checkGateCm">Narrowest Side Gate / Hallway (cm)</label>
+                <input type="number" id="checkGateCm" value="80" min="45" max="150" step="2" />
+              </div>
+              <div class="stat-grid">
+                <div class="stat-box">
+                  <div class="stat-k">Metric Size</div>
+                  <div class="stat-v" id="arMetricStat">240x180x78cm</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-k">Imperial Size</div>
+                  <div class="stat-v" id="arImperialStat">7'10" x 5'11"</div>
+                </div>
+              </div>
+              <button class="btn" id="btnWebXrMeasure" style="width:100%;">Launch Android WebXR Tape Measure Check</button>
+              <div id="webxrStatus" style="font-size:0.74rem;color:var(--muted);line-height:1.4;"></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <a id="arBuyLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration:none;padding:11px;">Visit shop</a>
+              <button class="btn" id="btnDownloadGlb" style="display:none;">Download Combined Layout (.glb)</button>
+            </div>
+
+            <p style="font-size:0.7rem;color:var(--muted);line-height:1.45;">
+              Items are size templates showing typical UK sizes, not exact products. Shop links open the retailer's own website. Check the exact size and price there before you buy. Mo360 Immersive Studio is not linked to these retailers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: Selected Item Inspector + Patio Quote & Shopping List -->
+    <aside class="panel panel-right">
+      <section class="section-block">
+        <div class="section-label">Selected Furniture</div>
+        <div id="inspectorEmpty" style="font-size:0.8rem;color:var(--muted);line-height:1.45;">
+          Click any item on the 2D patio plan or 3D scene to rotate, inspect gate clearance, or open it in 1:1 AR.
+        </div>
+        <div id="inspectorBody" style="display:none;flex-direction:column;gap:10px;">
+          <div>
+            <div class="mono" id="inspRetailer" style="font-size:0.66rem;color:var(--ochre-bright);text-transform:uppercase;"></div>
+            <div id="inspName" style="font-size:0.9rem;font-weight:700;margin-top:2px;"></div>
+            <div class="mono" id="inspDims" style="font-size:0.72rem;color:var(--muted);margin-top:2px;"></div>
+          </div>
+          <div id="inspGateBadge"></div>
+          <div class="field-row">
+            <button class="btn btn-sm" id="btnRotLeft">Rotate -15 deg</button>
+            <button class="btn btn-sm" id="btnRotRight">Rotate +15 deg</button>
+          </div>
+          <div class="field-row">
+            <button class="btn btn-sm" id="btnDuplicate">Duplicate</button>
+            <button class="btn btn-sm btn-danger" id="btnDelete">Remove</button>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btnInspectAr">Test Selected in 1:1 AR</button>
+          <a id="inspStoreLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="text-decoration:none;">Buy Online at Retailer</a>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-label">Patio Fit Summary</div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-k">Patio Area</div>
+            <div class="stat-v" id="statPatioArea">27.0 m2</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">Free Walkway</div>
+            <div class="stat-v" id="statFreeWalk">72%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">Gate Access</div>
+            <div class="stat-v" id="statGateOk">PASS</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">Items Placed</div>
+            <div class="stat-v" id="statItemCount">5</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" style="flex:1;min-height:0;">
+        <div class="section-label">Your Garden Shopping List</div>
+        <div class="quote-list" id="quoteList"></div>
+        <div class="total-row">
+          <span class="mono" style="font-size:0.72rem;color:var(--muted);">ESTIMATED TOTAL</span>
+          <span class="total-price" id="totalPrice">£0</span>
+        </div>
+        <div class="field-row">
+          <button class="btn btn-sm" id="btnCopyQuote">Copy List</button>
+          <button class="btn btn-sm" id="btnSaveJson">Save JSON</button>
+        </div>
+        <button class="btn btn-sm btn-danger" id="btnResetPlan">Reset Demo Layout</button>
+      </section>
+    </aside>
+  </main>
+
+  <!-- QR SHELF CARD MODAL -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="qr-card-modal">
+      <div class="qr-card-header">
+        <div>
+          <div class="mono" style="font-size:0.65rem;color:#c87d28;font-weight:700;letter-spacing:0.08em;">MO360 IMMERSIVE STUDIO</div>
+          <div style="font-size:1.05rem;font-weight:800;">Showroom 1:1 AR Shelf Tag</div>
+        </div>
+        <button class="btn btn-sm no-print" id="btnCloseQr" style="background:#111;color:#fff;">Close</button>
+      </div>
+      <div>
+        <div id="qrProdRetailer" class="mono" style="font-size:0.72rem;color:#6b7280;text-transform:uppercase;"></div>
+        <div id="qrProdTitle" style="font-size:1.1rem;font-weight:700;margin-top:2px;"></div>
+        <div id="qrProdMeta" class="mono" style="font-size:0.8rem;color:#c87d28;font-weight:700;margin-top:4px;"></div>
+      </div>
+      <div class="qr-svg-wrap" id="qrSvgWrap"></div>
+      <div style="font-size:0.78rem;color:#374151;line-height:1.45;text-align:center;">
+        Scan with iPhone or Android camera to drop this furniture into your garden at true 1:1 centimetre scale. Zero app download required.
+      </div>
+      <div class="no-print" style="display:flex;gap:8px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="window.print()">Print Shelf Card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD CUSTOM RETAILER PRODUCT MODAL -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="qr-card-modal" style="background:var(--surface);color:var(--text);border:1px solid var(--border-strong);">
+      <div class="qr-card-header" style="border-color:var(--ochre);">
+        <div>
+          <div class="mono" style="font-size:0.66rem;color:var(--ochre-bright);">ADD ANY UK SHOP ITEM</div>
+          <div style="font-size:1.02rem;font-weight:700;">Check an exact product in 1:1 AR</div>
+        </div>
+        <button class="btn btn-sm" id="btnCloseCustom">Close</button>
+      </div>
+      <form id="customForm" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="field">
+          <label for="custName">Product Name</label>
+          <input type="text" id="custName" required placeholder="e.g. The Range 4-Seater Rattan Set" class="search-input" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="custRetailer">Retailer</label>
+            <input type="text" id="custRetailer" value="The Range" required class="search-input" />
+          </div>
+          <div class="field">
+            <label for="custShape">3D Silhouette</label>
+            <select id="custShape">
+              <option value="l-sofa">Corner Sofa</option>
+              <option value="dining">Dining Table Set</option>
+              <option value="pergola">Garden Pergola</option>
+              <option value="firepit">Firepit Table</option>
+              <option value="egg">Hanging Egg Chair</option>
+              <option value="bench">Garden Bench</option>
+              <option value="lounger">Sun Lounger</option>
+              <option value="planter">Planter Box</option>
+              <option value="shed">Garden Shed</option>
+              <option value="hottub">Hot Tub (hard shell)</option>
+              <option value="hottub-round">Hot Tub (inflatable)</option>
+              <option value="parasol">Cantilever Parasol</option>
+              <option value="bistro">Bistro Set</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row" style="grid-template-columns:1fr 1fr 1fr;">
+          <div class="field">
+            <label for="custW">Width (cm)</label>
+            <input type="number" id="custW" value="220" min="30" max="600" required />
+          </div>
+          <div class="field">
+            <label for="custD">Depth (cm)</label>
+            <input type="number" id="custD" value="160" min="30" max="600" required />
+          </div>
+          <div class="field">
+            <label for="custH">Height (cm)</label>
+            <input type="number" id="custH" value="80" min="20" max="350" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="custGate">Min Gate Pass (cm)</label>
+            <input type="number" id="custGate" value="75" min="30" max="150" required />
+          </div>
+          <div class="field">
+            <label for="custPrice">Price (£ GBP)</label>
+            <input type="number" id="custPrice" value="499" min="1" max="20000" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="custUrl">Retailer Product URL (Optional)</label>
+          <input type="url" id="custUrl" placeholder="https://www.therange.co.uk/..." class="search-input" />
+        </div>
+        <button type="submit" class="btn btn-primary">Add and place on patio</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
