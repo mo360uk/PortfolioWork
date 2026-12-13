@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generative Chamber Sound Engine | Mo360 Immersive Studio</title>
+  <meta name="description" content="Interactive non-repeating generative Western chamber sound engine with raised cosine neural phase modulation and neurodivergent safe register controls by Mo360 Immersive Studio in Plymouth, UK." />
+  <link rel="canonical" href="https://mo360immersivestudio.co.uk/sound/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta property="og:site_name" content="Mo360 Immersive Studio" />
+  <meta property="og:title" content="Generative Chamber Sound Engine | Mo360 Immersive Studio" />
+  <meta property="og:description" content="Authored Western chamber seeds arranged continuously in the browser with raised cosine modulation, neurodivergent safe registers, and spatial orbit controls." />
+  <meta property="og:url" content="https://mo360immersivestudio.co.uk/sound/" />
+  <meta property="og:image" content="https://mo360immersivestudio.co.uk/assets/media_lab/tawaf_generative_sound_cover.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/brand-system.css" />
+  <style>
+    :root {
+      --bg: #0B0C0F;
+      --surface: #13151B;
+      --surface-alt: #1B1E27;
+      --border: rgba(200, 125, 40, 0.26);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text: #F5F5F0;
+      --muted: #B4B9C4;
+      --ochre: #C87D28;
+      --ochre-soft: rgba(200, 125, 40, 0.16);
+      --ochre-bright: #DDA052;
+      --radius: 12px;
+    }
+
+    body.nd-safe {
+      --bg: #12100E;
+      --surface: #1A1714;
+      --surface-alt: #221E1A;
+      --border: rgba(168, 124, 79, 0.30);
+      --text: #E2DBD1;
+      --muted: #9E958A;
+      --ochre: #A87C4F;
+      --ochre-soft: rgba(168, 124, 79, 0.18);
+      --ochre-bright: #C2996E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      line-height: 1.55;
+      padding-top: var(--mo-nav-h, 72px);
+      overflow-x: hidden;
+      transition: background 0.7s ease, color 0.7s ease;
+    }
+
+    .app-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(24px, 4vw, 48px) 1.5rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ochre-bright);
+      font-weight: 700;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 6px;
+      max-width: 66ch;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-toggle {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-subtle);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.22s ease;
+    }
+
+    .pill-toggle.active {
+      background: var(--ochre-soft);
+      border-color: var(--ochre);
+      color: var(--ochre-bright);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .pill-toggle.active .dot {
+      background: var(--ochre-bright);
+      box-shadow: 0 0 8px var(--ochre);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 920px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--ochre);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .orbit-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 0.8;
+      max-height: 300px;
+      background: radial-gradient(circle at 50% 50%, rgba(200, 125, 40, 0.07), rgba(8, 10, 14, 0.94) 72%);
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    canvas#orbitCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .transport-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .play-btn {
+      background: var(--ochre);
+      color: #0B0C0F;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .timer-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--ochre-soft);
+      color: var(--ochre-bright);
+      border-color: var(--ochre);
+    }
+
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .telemetry { grid-template-columns: 1fr; }
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat-title { font-size: 0.72rem; color: var(--muted); }
+    .stat-val {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .zone-grid { grid-template-columns: 1fr; }
+    }
+
+    .zone-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .zone-card.active {
+      border-color: var(--ochre);
+      background: var(--ochre-soft);
+    }
+
+    .zone-name { font-size: 0.92rem; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
+    .zone-hz { font-family: 'Space Mono', monospace; font-size: 0.76rem; color: var(--ochre-bright); }
+    .zone-desc { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .controls-row { grid-template-columns: 1fr; }
+    }
+
+    .slider-block { display: flex; flex-direction: column; gap: 6px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--ochre); cursor: pointer; }
+
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .layers-grid { grid-template-columns: 1fr; }
+    }
+
+    .layer-row {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .layer-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 500; }
+    .layer-role { font-size: 0.68rem; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); color: var(--muted); }
+    .layer-role.am { background: var(--ochre-soft); color: var(--ochre-bright); }
+
+    .tech-note {
+      background: var(--surface);
+      border-left: 3px solid var(--ochre);
+      padding: 14px 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tech-note a {
+      color: var(--ochre-bright);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Primary Navigation" class="mo360-site-nav">
+    <a class="mo360-site-brand" href="/">
+      <img alt="Mo360 Immersive Studio Emblem" src="/assets/brand/mo360_emblem_twotone.svg" />
+      <span class="mo360-site-brand-stack">
+        <span class="mo360-site-brand-row">
+          <span class="mo360-site-brand-main">MO360 IMMERSIVE</span>
+          <span class="mo360-site-brand-tag">MEDIA LAB</span>
+        </span>
+        <span class="mo360-site-brand-sub">Spatial R&amp;D · Generative Audio</span>
+      </span>
+    </a>
+
+    <ul class="mo360-site-links">
+      <li><a href="/immersive-lab/" class="active">Media Lab</a></li>
+      <li><a href="/studio/">Commercial</a></li>
+      <li><a href="/tours/">Tours</a></li>
+      <li><a href="/creative-coding-plymouth/">Creative Coding</a></li>
+      <li><a href="/academy/">Academy</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/about/#contact" class="nav-cta">Contact</a></li>
+    </ul>
+
+    <button aria-label="Toggle Menu" aria-expanded="false" class="mo360-site-ham" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <div class="mo360-site-drawer" id="mo360SiteDrawer">
+    <a href="/">Studio Home</a>
+    <a href="/immersive-lab/" class="active">Media Lab</a>
+    <a href="/studio/">Commercial Studio</a>
+    <a href="/tours/">Mo360 Immersive Tours</a>
+    <a href="/creative-coding-plymouth/">Creative Coding Plymouth</a>
+    <a href="/academy/">Mo360 Immersive Academy</a>
+    <a href="/about/">About</a>
+    <a href="/surveys/">Drone Surveys</a>
+    <a href="/about/#contact" class="drawer-cta">Contact Studio</a>
+  </div>
+
+  <main class="app-wrap">
+    <header class="app-header">
+      <div>
+        <div class="kicker">Mo360 Immersive Media Lab · Early Explorations &amp; Prototypes</div>
+        <h1>Generative Chamber Sound Engine</h1>
+        <p class="subtitle">
+          Authored Western chamber seeds arranged continuously in real time with raised cosine neural phase modulation on background beds, unmodulated acoustic foreground voices, and a neurodivergent safe register mode. Zero pre recorded loops.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button id="ndToggle" class="pill-toggle" type="button">
+          <span class="dot"></span>
+          <span id="ndLabel">Neurodivergent Safe Palette: Off</span>
+        </button>
+        <button id="hapticToggle" class="pill-toggle active" type="button">
+          <span class="dot"></span>
+          <span>Sub 80 Hz Haptic Bus</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <section class="card">
+        <div class="section-label">
+          <span>01 · Motionless Zenith Sanctuary &amp; Spatial Orbit</span>
+          <span id="clockReadout">00:00</span>
+        </div>
+
+        <div class="orbit-stage">
+          <canvas id="orbitCanvas" width="560" height="440"></canvas>
+        </div>
+
+        <div class="transport-bar">
+          <button id="playBtn" class="play-btn" type="button">Start Session</button>
+          <div class="timer-group">
+            <button class="chip-btn" data-mins="15" type="button">15m</button>
+            <button class="chip-btn active" data-mins="30" type="button">30m</button>
+            <button class="chip-btn" data-mins="60" type="button">60m</button>
+            <button class="chip-btn" data-mins="0" type="button">Open</button>
+          </div>
+        </div>
+
+        <div class="telemetry">
+          <div class="stat-box">
+            <div class="stat-title">Root Pitch</div>
+            <div class="stat-val" id="rootStat">136.10 Hz</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title">Phase Lock Rate</div>
+            <div class="stat-val" id="amStat">14.0 Hz AM</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title">Active Event</div>
+            <div class="stat-val" id="voiceStat">Standby</div>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="slider-block">
+            <div class="slider-head"><span>Master Volume</span><span id="volVal">75%</span></div>
+            <input id="masterVol" type="range" min="0" max="100" value="75" />
+          </div>
+          <div class="slider-block">
+            <div class="slider-head"><span>Modulation Depth</span><span id="depthVal">22%</span></div>
+            <input id="amDepth" type="range" min="0" max="40" value="22" />
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-label">
+          <span>02 · Cognitive &amp; Sensory Zone</span>
+          <span id="modeBadge">Primary Register</span>
+        </div>
+
+        <div class="zone-grid">
+          <button class="zone-card active" data-zone="0" type="button">
+            <div class="zone-name"><span>01 · Focus &amp; Grounding</span><span class="zone-hz">14.0 Hz</span></div>
+            <div class="zone-desc">Steady low beta clarity · Root 136.10 Hz (Alt 194.18 Hz)</div>
+          </button>
+          <button class="zone-card" data-zone="1" type="button">
+            <div class="zone-name"><span>02 · Calm &amp; Flow</span><span class="zone-hz">8.5 Hz</span></div>
+            <div class="zone-desc">Relaxed alpha attention · Root 216.00 Hz (Alt 192.00 Hz)</div>
+          </button>
+          <button class="zone-card" data-zone="2" type="button">
+            <div class="zone-name"><span>03 · Deep Sanctuary</span><span class="zone-hz">6.0 Hz</span></div>
+            <div class="zone-desc">Theta sensory decompression · Root 264.00 Hz (Alt 185.25 Hz)</div>
+          </button>
+          <button class="zone-card" data-zone="3" type="button">
+            <div class="zone-name"><span>04 · Rest &amp; Return</span><span class="zone-hz">4.5 Hz</span></div>
+            <div class="zone-desc">Slow settling cadence · Root 213.00 Hz (Alt 224.00 Hz)</div>
+          </button>
+        </div>
+
+        <div class="controls-row">
+          <div>
+            <div class="section-label" style="margin-bottom:8px;"><span>Chord Character</span></div>
+            <div class="timer-group" id="chordGroup">
+              <button class="chip-btn active" data-chord="sus4" type="button">sus4</button>
+              <button class="chip-btn" data-chord="m9" type="button">m9</button>
+              <button class="chip-btn" data-chord="maj9" type="button">maj9</button>
+            </div>
+          </div>
+          <div>
+            <div class="section-label" style="margin-bottom:8px;"><span>Output Delivery</span></div>
+            <div class="timer-group" id="modModeGroup">
+              <button class="chip-btn active" data-mod="am" type="button">In Phase AM</button>
+              <button class="chip-btn" data-mod="binaural" type="button">VR Binaural</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="slider-block">
+            <div class="slider-head"><span>Arrangement Density</span><span id="densVal">55%</span></div>
+            <input id="genDensity" type="range" min="15" max="95" value="55" />
+          </div>
+          <div class="slider-block">
+            <div class="slider-head"><span>Aperiodic Variation</span><span id="varVal">68%</span></div>
+            <input id="genVariation" type="range" min="20" max="100" value="68" />
+          </div>
+        </div>
+
+        <div class="section-label">
+          <span>03 · Six Authored Chamber Seeds (Perceptual Segregation)</span>
+        </div>
+
+        <div class="layers-grid">
+          <div class="layer-row">
+            <div class="layer-top"><span>Solo Bowed Cello</span><span class="layer-role am">AM Bed</span></div>
+            <input class="layer-slider" data-layer="cello" type="range" min="0" max="100" value="78" />
+          </div>
+          <div class="layer-row">
+            <div class="layer-top"><span>Muted Strings (con sordino)</span><span class="layer-role am">AM Bed</span></div>
+            <input class="layer-slider" data-layer="strings" type="range" min="0" max="100" value="72" />
+          </div>
+          <div class="layer-row">
+            <div class="layer-top"><span>Una Corda Felt Piano</span><span class="layer-role">Pure Voice</span></div>
+            <input class="layer-slider" data-layer="piano" type="range" min="0" max="100" value="70" />
+          </div>
+          <div class="layer-row">
+            <div class="layer-top"><span>Concert Harp</span><span class="layer-role">Pure Voice</span></div>
+            <input class="layer-slider" data-layer="harp" type="range" min="0" max="100" value="62" />
+          </div>
+          <div class="layer-row">
+            <div class="layer-top"><span>Alto Flute</span><span class="layer-role">Pure Voice</span></div>
+            <input class="layer-slider" data-layer="flute" type="range" min="0" max="100" value="54" />
+          </div>
+          <div class="layer-row">
+            <div class="layer-top"><span>Suede Singing Bowls</span><span class="layer-role">Pure Voice</span></div>
+            <input class="layer-slider" data-layer="bowls" type="range" min="0" max="100" value="58" />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="tech-note">
+      <span>TAWAF Spatial Sound Study (Early explorations and prototypes) · Spectral warmth roll off above 850 Hz · Minimum 45 ms cushioned attacks · Counterclockwise spatial orbit (0.011 to 0.022 Hz)</span>
+      <a href="/immersive-lab/">Back to Mo360 Immersive Media Lab</a>
+    </div>
+  </main>
+
+  <footer class="mo360-site-footer">
+    <div class="mo360-footer-inner">
+      <div>
+        <a href="/" class="mo360-footer-brand">
+          <img src="/assets/brand/mo360_emblem_twotone.svg" alt="Mo360 Immersive Studio Emblem" />
+          <span class="mo360-site-brand-stack">
+            <span class="mo360-site-brand-row">
+              <span class="mo360-site-brand-main">MO360 IMMERSIVE</span>
+              <span class="mo360-site-brand-tag">STUDIO</span>
+            </span>
+            <span class="mo360-site-brand-sub">Plymouth, Devon, United Kingdom</span>
+          </span>
+        </a>
+        <p class="mo360-footer-desc">
+          Mo360 Immersive Media Lab is the active R&amp;D division of Mo360 Immersive Studio in Plymouth, Devon, founded by Mohamed Elwakil.
+        </p>
+        <div class="mo360-footer-direct">
+          <a href="mailto:info@mo360immersivestudio.co.uk">info@mo360immersivestudio.co.uk</a>
+          <a href="tel:+447568668918">+44 7568 668918</a>
+        </div>
+      </div>
+      <div class="mo360-footer-col">
+        <h4>Studio Divisions</h4>
+        <ul class="mo360-footer-list">
+          <li><a href="/">Studio Home</a></li>
+          <li><a href="/immersive-lab/">Media Lab</a></li>
+          <li><a href="/studio/">Commercial Studio</a></li>
+          <li><a href="/tours/">Mo360 Immersive Tours</a></li>
+          <li><a href="/academy/">Mo360 Immersive Academy</a></li>
+        </ul>
+      </div>
+      <div class="mo360-footer-col">
+        <h4>Community &amp; Info</h4>
+        <ul class="mo360-footer-list">
+          <li><a href="/creative-coding-plymouth/">Creative Coding Plymouth</a></li>
+          <li><a href="/about/">About &amp; Contact</a></li>
+          <li><a href="/surveys/">CAA Drone Surveys</a></li>
+          <li><a href="/archive/">Artist Archive</a></li>
+          <li><a href="/card/">Digital Card</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mo360-footer-bottom">
+      <span>Mo360 Immersive Media Lab · Part of Mo360 Immersive Studio, Plymouth, UK</span>
+      <span>Generative Chamber Sound Engine · Early Explorations &amp; Prototypes</span>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site-chrome.js"></script>
+  <script>
+    (function () {
+      const ZONES = [
+        { name: "Focus & Grounding", primaryHz: 136.10, ndHz: 194.18, amHz: 14.0, orbitHz: 0.022 },
+        { name: "Calm & Flow",       primaryHz: 216.00, ndHz: 192.00, amHz: 8.5,  orbitHz: 0.018 },
+        { name: "Deep Sanctuary",    primaryHz: 264.00, ndHz: 185.25, amHz: 6.0,  orbitHz: 0.014 },
+        { name: "Rest & Return",     primaryHz: 213.00, ndHz: 224.00, amHz: 4.5,  orbitHz: 0.011 }
+      ];
+      const CHORDS = {
+        sus4: [1.0, 4/3, 3/2, 9/8, 2.0, 8/3],
+        m9:   [1.0, 6/5, 3/2, 9/5, 9/4, 2.0],
+        maj9: [1.0, 5/4, 3/2, 15/8, 9/4, 2.0]
+      };
+      const state = {
+        playing: false, zoneIdx: 0, ndSafe: false, hapticOn: true, chord: "sus4", modMode: "am",
+        masterVol: 0.75, amDepth: 0.22, density: 0.55, variation: 0.68, sessionMins: 30, elapsedSec: 0,
+        lastVoice: "", lastRatioIdx: -1, phiPhase: 0.381966, activeRipples: [],
+        layers: { cello: 0.78, strings: 0.72, piano: 0.70, harp: 0.62, flute: 0.54, bowls: 0.58 }
+      };
+
+      let ctx, masterGain, bedBus, amGainNode, amOsc, amDepthGain, voiceBus, spatialPanner, hapticOsc, hapticGain, binauralRightOsc, binauralGain, droneNodes, schedulerTimer, clockTimer;
+
+      function currentRootHz() {
+        const z = ZONES[state.zoneIdx];
+        let r = state.ndSafe ? z.ndHz : z.primaryHz;
+        while (r > 240) r *= 0.5;
+        return r;
+      }
+
+      function updateTelemetryUI() {
+        const z = ZONES[state.zoneIdx];
+        document.getElementById("rootStat").textContent = currentRootHz().toFixed(2) + " Hz";
+        document.getElementById("amStat").textContent = z.amHz.toFixed(1) + (state.modMode === "am" ? " Hz AM" : " Hz Bin");
+        document.getElementById("modeBadge").textContent = state.ndSafe ? "ND Safe Mineral Register" : "Primary Register";
+        document.getElementById("ndLabel").textContent = "Neurodivergent Safe Palette: " + (state.ndSafe ? "On" : "Off");
+        document.body.classList.toggle("nd-safe", state.ndSafe);
+        document.getElementById("ndToggle").classList.toggle("active", state.ndSafe);
+        document.getElementById("hapticToggle").classList.toggle("active", state.hapticOn);
+      }
+
+      function createPinkNoiseBuffer(audioCtx) {
+        const len = audioCtx.sampleRate * 6;
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const out = buf.getChannelData(0);
+        let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + w * 0.0555179;
+          b1 = 0.99332 * b1 + w * 0.0750759;
+          b2 = 0.96900 * b2 + w * 0.1538520;
+          b3 = 0.86650 * b3 + w * 0.3104856;
+          b4 = 0.55000 * b4 + w * 0.5329522;
+          b5 = -0.7616 * b5 - w * 0.0168980;
+          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.035;
+          b6 = w * 0.115926;
+        }
+        return buf;
+      }
+
+      function buildAudioGraph() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+        masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+
+        const tiltShelf = ctx.createBiquadFilter();
+        tiltShelf.type = "highshelf"; tiltShelf.frequency.value = 850; tiltShelf.gain.value = -6.5;
+        const warmLP = ctx.createBiquadFilter();
+        warmLP.type = "lowpass"; warmLP.frequency.value = 2200; warmLP.Q.value = 0.55;
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 3.5;
+
+        spatialPanner = ctx.createStereoPanner();
+        bedBus = ctx.createGain(); bedBus.gain.value = 0.85;
+        amGainNode = ctx.createGain(); amGainNode.gain.value = 1.0 - state.amDepth * 0.5;
+        amOsc = ctx.createOscillator(); amOsc.frequency.value = ZONES[state.zoneIdx].amHz;
+        amDepthGain = ctx.createGain(); amDepthGain.gain.value = state.modMode === "am" ? (state.amDepth * 0.5) : 0.0;
+        amOsc.connect(amDepthGain); amDepthGain.connect(amGainNode.gain); amOsc.start();
+        bedBus.connect(amGainNode); amGainNode.connect(spatialPanner);
+
+        voiceBus = ctx.createGain(); voiceBus.gain.value = 0.9;
+        voiceBus.connect(spatialPanner);
+
+        spatialPanner.connect(tiltShelf); tiltShelf.connect(warmLP); warmLP.connect(comp); comp.connect(masterGain); masterGain.connect(ctx.destination);
+
+        hapticOsc = ctx.createOscillator(); hapticOsc.frequency.value = 54.0;
+        const hapticLP = ctx.createBiquadFilter(); hapticLP.type = "lowpass"; hapticLP.frequency.value = 78.0;
+        hapticGain = ctx.createGain(); hapticGain.gain.value = state.hapticOn ? 0.08 : 0.0;
+        hapticOsc.connect(hapticLP); hapticLP.connect(hapticGain); hapticGain.connect(comp); hapticOsc.start();
+
+        const merger = ctx.createChannelMerger(2);
+        const leftOsc = ctx.createOscillator(); binauralRightOsc = ctx.createOscillator();
+        const rHz = currentRootHz();
+        leftOsc.frequency.value = rHz; binauralRightOsc.frequency.value = rHz + ZONES[state.zoneIdx].amHz;
+        binauralGain = ctx.createGain(); binauralGain.gain.value = state.modMode === "binaural" ? 0.09 : 0.0;
+        leftOsc.connect(merger, 0, 0); binauralRightOsc.connect(merger, 0, 1); merger.connect(binauralGain); binauralGain.connect(comp);
+        leftOsc.start(); binauralRightOsc.start();
+
+        const now = ctx.currentTime, ratios = CHORDS[state.chord];
+        const celloGain = ctx.createGain(); celloGain.gain.value = state.layers.cello * 0.22;
+        const celloLP = ctx.createBiquadFilter(); celloLP.type = "lowpass"; celloLP.frequency.value = 540;
+        const cOsc1 = ctx.createOscillator(); const cOsc2 = ctx.createOscillator();
+        cOsc1.type = "sawtooth"; cOsc2.type = "triangle";
+        cOsc1.frequency.setValueAtTime(rHz * 0.5, now); cOsc2.frequency.setValueAtTime(rHz * 0.501, now);
+        cOsc1.connect(celloLP); cOsc2.connect(celloLP); celloLP.connect(celloGain); celloGain.connect(bedBus);
+        cOsc1.start(); cOsc2.start();
+
+        const strGain = ctx.createGain(); strGain.gain.value = state.layers.strings * 0.16;
+        const strLP = ctx.createBiquadFilter(); strLP.type = "lowpass"; strLP.frequency.value = 680;
+        const strOscs = [0, 1, 2].map((idx) => {
+          const o = ctx.createOscillator();
+          o.type = idx === 1 ? "sawtooth" : "triangle";
+          o.detune.value = (idx - 1) * 4.5;
+          o.frequency.setValueAtTime(rHz * ratios[idx], now);
+          o.connect(strLP); o.start();
+          return o;
+        });
+        strLP.connect(strGain); strGain.connect(bedBus);
+
+        const pinkSrc = ctx.createBufferSource(); pinkSrc.buffer = createPinkNoiseBuffer(ctx); pinkSrc.loop = true;
+        const pinkLP = ctx.createBiquadFilter(); pinkLP.type = "lowpass"; pinkLP.frequency.value = 390;
+        const pinkGain = ctx.createGain(); pinkGain.gain.value = 0.14;
+        pinkSrc.connect(pinkLP); pinkLP.connect(pinkGain); pinkGain.connect(bedBus); pinkSrc.start();
+
+        droneNodes = { celloGain, cOsc1, cOsc2, strGain, strOscs, binauralLeftRef: leftOsc };
+      }
+
+      function retuneContinuousBeds() {
+        if (!ctx || !droneNodes) return;
+        const now = ctx.currentTime, root = currentRootHz(), z = ZONES[state.zoneIdx], ratios = CHORDS[state.chord];
+        droneNodes.cOsc1.frequency.setTargetAtTime(root * 0.5, now, 1.2);
+        droneNodes.cOsc2.frequency.setTargetAtTime(root * 0.501, now, 1.2);
+        droneNodes.strOscs.forEach((o, idx) => o.frequency.setTargetAtTime(root * ratios[idx], now, 1.4));
+        droneNodes.celloGain.gain.setTargetAtTime(state.layers.cello * 0.22, now, 0.25);
+        droneNodes.strGain.gain.setTargetAtTime(state.layers.strings * 0.16, now, 0.25);
+        amOsc.frequency.setTargetAtTime(z.amHz, now, 0.8);
+        const effDepth = state.modMode === "am" ? state.amDepth : 0.0;
+        amGainNode.gain.setTargetAtTime(1.0 - effDepth * 0.5, now, 0.3);
+        amDepthGain.gain.setTargetAtTime(effDepth * 0.5, now, 0.3);
+        droneNodes.binauralLeftRef.frequency.setTargetAtTime(root, now, 1.0);
+        binauralRightOsc.frequency.setTargetAtTime(root + z.amHz, now, 1.0);
+        binauralGain.gain.setTargetAtTime(state.modMode === "binaural" ? 0.09 : 0.0, now, 0.4);
+        hapticGain.gain.setTargetAtTime(state.hapticOn ? 0.08 : 0.0, now, 0.3);
+      }
+
+      function triggerForegroundVoice(voiceName, freq) {
+        if (!ctx || !state.playing) return;
+        const level = state.layers[voiceName] || 0;
+        if (level <= 0.02) return;
+        const now = ctx.currentTime;
+        const env = ctx.createGain(); env.gain.setValueAtTime(0.0001, now);
+        const vp = ctx.createStereoPanner(); vp.pan.value = Math.sin(state.phiPhase * Math.PI * 2) * 0.55;
+        env.connect(vp); vp.connect(voiceBus);
+
+        if (voiceName === "piano") {
+          const lp = ctx.createBiquadFilter(); lp.type = "lowpass";
+          lp.frequency.setValueAtTime(920, now); lp.frequency.exponentialRampToValueAtTime(340, now + 3.8);
+          const o1 = ctx.createOscillator(); o1.type = "triangle"; o1.frequency.value = freq;
+          o1.connect(lp); lp.connect(env);
+          env.gain.linearRampToValueAtTime(level * 0.18, now + 0.068);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
+          o1.start(now); o1.stop(now + 4.5);
+        } else if (voiceName === "harp") {
+          const lp = ctx.createBiquadFilter(); lp.type = "lowpass";
+          lp.frequency.setValueAtTime(1150, now); lp.frequency.exponentialRampToValueAtTime(420, now + 3.2);
+          const o1 = ctx.createOscillator(); o1.type = "triangle"; o1.frequency.value = freq;
+          o1.connect(lp); lp.connect(env);
+          env.gain.linearRampToValueAtTime(level * 0.15, now + 0.052);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + 3.6);
+          o1.start(now); o1.stop(now + 3.7);
+        } else if (voiceName === "flute") {
+          const o1 = ctx.createOscillator(); o1.type = "sine"; o1.frequency.value = freq;
+          o1.connect(env);
+          env.gain.linearRampToValueAtTime(level * 0.13, now + 0.42);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
+          o1.start(now); o1.stop(now + 3.9);
+        } else {
+          const o1 = ctx.createOscillator(); o1.type = "sine"; o1.frequency.value = freq;
+          const o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.value = Math.min(freq * 2.71, 1200);
+          const g2 = ctx.createGain(); g2.gain.value = 0.08;
+          o1.connect(env); o2.connect(g2); g2.connect(env);
+          env.gain.linearRampToValueAtTime(level * 0.14, now + 0.22);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + 6.8);
+          o1.start(now); o2.start(now); o1.stop(now + 7.0); o2.stop(now + 7.0);
+        }
+
+        const labels = { piano: "Felt Piano", harp: "Concert Harp", flute: "Alto Flute", bowls: "Singing Bowl" };
+        document.getElementById("voiceStat").textContent = labels[voiceName] + " · " + Math.round(freq) + " Hz";
+        state.activeRipples.push({ r: 0.26, alpha: 0.68 });
+      }
+
+      function scheduleNextChamberEvent() {
+        if (!state.playing) return;
+        state.phiPhase = (state.phiPhase + 0.61803398875) % 1.0;
+        const candidates = ["piano", "harp", "flute", "bowls"].filter((v) => state.layers[v] > 0.03);
+        if (candidates.length > 0) {
+          let pool = candidates.filter((v) => v !== state.lastVoice);
+          if (!pool.length) pool = candidates;
+          const chosen = pool[Math.floor(((state.phiPhase * 7.13 + Math.random() * state.variation) % 1.0) * pool.length)];
+          state.lastVoice = chosen;
+          const ratios = CHORDS[state.chord];
+          let rIdx = Math.floor(((state.phiPhase * 11.37 + Math.random() * state.variation) % 1.0) * ratios.length);
+          if (rIdx === state.lastRatioIdx) rIdx = (rIdx + 1) % ratios.length;
+          state.lastRatioIdx = rIdx;
+          triggerForegroundVoice(chosen, currentRootHz() * ratios[rIdx]);
+        }
+        const nextMs = Math.max(1350, (6400 - state.density * 4600) + (state.phiPhase - 0.5) * 1800 * state.variation);
+        schedulerTimer = setTimeout(scheduleNextChamberEvent, nextMs);
+      }
+
+      function toggleSession() {
+        const btn = document.getElementById("playBtn");
+        if (!state.playing) {
+          if (!ctx) buildAudioGraph();
+          if (ctx.state === "suspended") ctx.resume();
+          state.playing = true;
+          btn.textContent = "Pause Session";
+          masterGain.gain.setTargetAtTime(state.masterVol, ctx.currentTime, 0.65);
+          retuneContinuousBeds();
+          scheduleNextChamberEvent();
+          clockTimer = setInterval(() => {
+            state.elapsedSec++;
+            document.getElementById("clockReadout").textContent =
+              String(Math.floor(state.elapsedSec / 60)).padStart(2, "0") + ":" + String(state.elapsedSec % 60).padStart(2, "0");
+            if (state.sessionMins > 0 && state.elapsedSec >= state.sessionMins * 60) toggleSession();
+          }, 1000);
+        } else {
+          state.playing = false;
+          btn.textContent = "Resume Session";
+          clearTimeout(schedulerTimer); clearInterval(clockTimer);
+          if (ctx && masterGain) masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.55);
+          document.getElementById("voiceStat").textContent = "Paused";
+        }
+      }
+
+      document.getElementById("playBtn").addEventListener("click", toggleSession);
+      document.getElementById("ndToggle").addEventListener("click", () => { state.ndSafe = !state.ndSafe; updateTelemetryUI(); retuneContinuousBeds(); });
+      document.getElementById("hapticToggle").addEventListener("click", () => { state.hapticOn = !state.hapticOn; updateTelemetryUI(); retuneContinuousBeds(); });
+      document.querySelectorAll(".zone-card").forEach((c) => c.addEventListener("click", () => {
+        document.querySelectorAll(".zone-card").forEach((x) => x.classList.remove("active"));
+        c.classList.add("active"); state.zoneIdx = Number(c.dataset.zone); updateTelemetryUI(); retuneContinuousBeds();
+      }));
+      document.querySelectorAll("#chordGroup .chip-btn").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("#chordGroup .chip-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); state.chord = b.dataset.chord; retuneContinuousBeds();
+      }));
+      document.querySelectorAll("#modModeGroup .chip-btn").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("#modModeGroup .chip-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); state.modMode = b.dataset.mod; updateTelemetryUI(); retuneContinuousBeds();
+      }));
+      document.querySelectorAll(".timer-group [data-mins]").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll(".timer-group [data-mins]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); state.sessionMins = Number(b.dataset.mins);
+      }));
+      document.getElementById("masterVol").addEventListener("input", (e) => {
+        state.masterVol = Number(e.target.value) / 100; document.getElementById("volVal").textContent = e.target.value + "%";
+        if (ctx && masterGain && state.playing) masterGain.gain.setTargetAtTime(state.masterVol, ctx.currentTime, 0.15);
+      });
+      document.getElementById("amDepth").addEventListener("input", (e) => {
+        state.amDepth = Number(e.target.value) / 100; document.getElementById("depthVal").textContent = e.target.value + "%"; retuneContinuousBeds();
+      });
+      document.getElementById("genDensity").addEventListener("input", (e) => {
+        state.density = Number(e.target.value) / 100; document.getElementById("densVal").textContent = e.target.value + "%";
+      });
+      document.getElementById("genVariation").addEventListener("input", (e) => {
+        state.variation = Number(e.target.value) / 100; document.getElementById("varVal").textContent = e.target.value + "%";
+      });
+      document.querySelectorAll(".layer-slider").forEach((sl) => sl.addEventListener("input", (e) => {
+        state.layers[sl.dataset.layer] = Number(e.target.value) / 100; retuneContinuousBeds();
+      }));
+
+      const canvas = document.getElementById("orbitCanvas");
+      const g = canvas.getContext("2d");
+      let angleCCW = 0, lastTs = performance.now();
+      function renderOrbit(ts) {
+        const dt = Math.min(0.1, (ts - lastTs) / 1000); lastTs = ts;
+        const rateHz = state.playing ? ZONES[state.zoneIdx].orbitHz : 0.005;
+        angleCCW -= dt * Math.PI * 2 * rateHz;
+        if (ctx && spatialPanner && state.playing) spatialPanner.pan.value = Math.sin(angleCCW) * 0.48;
+
+        const W = canvas.width, H = canvas.height, cx = W * 0.5, cy = H * 0.5, maxR = Math.min(W, H) * 0.44;
+        g.clearRect(0, 0, W, H);
+        const sanctuaryR = maxR * 0.26;
+        g.beginPath(); g.arc(cx, cy, sanctuaryR, 0, Math.PI * 2);
+        g.strokeStyle = state.ndSafe ? "rgba(168, 124, 79, 0.36)" : "rgba(200, 125, 40, 0.40)";
+        g.lineWidth = 1.5; g.stroke();
+        g.beginPath(); g.arc(cx, cy, 3.5, 0, Math.PI * 2);
+        g.fillStyle = state.ndSafe ? "rgba(194, 153, 110, 0.65)" : "rgba(221, 160, 82, 0.70)";
+        g.fill();
+
+        const folds = state.zoneIdx === 0 ? 6 : state.zoneIdx === 1 ? 8 : 12;
+        for (let shell = 1; shell <= 4; shell++) {
+          const r = sanctuaryR + (maxR - sanctuaryR) * (shell / 4);
+          const shellPhase = angleCCW * (0.7 + shell * 0.12);
+          g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2);
+          g.strokeStyle = "rgba(140, 160, 195, 0.11)"; g.lineWidth = 1; g.stroke();
+          for (let k = 0; k < folds; k++) {
+            const a = shellPhase + (k / folds) * Math.PI * 2;
+            g.beginPath(); g.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 5.2 - shell * 0.85, 0, Math.PI * 2);
+            g.fillStyle = shell <= 2 ? (state.ndSafe ? "rgba(186, 142, 94, 0.58)" : "rgba(218, 156, 76, 0.64)") : "rgba(92, 134, 208, 0.52)";
+            g.fill();
+          }
+        }
+        for (let i = state.activeRipples.length - 1; i >= 0; i--) {
+          const rp = state.activeRipples[i];
+          rp.r += dt * 0.18; rp.alpha -= dt * 0.16;
+          if (rp.alpha <= 0 || rp.r >= 1.0) { state.activeRipples.splice(i, 1); continue; }
+          g.beginPath(); g.arc(cx, cy, rp.r * maxR, 0, Math.PI * 2);
+          g.strokeStyle = `rgba(218, 160, 84, ${rp.alpha.toFixed(3)})`; g.lineWidth = 1.4; g.stroke();
+        }
+        requestAnimationFrame(renderOrbit);
+      }
+      updateTelemetryUI();
+      requestAnimationFrame(renderOrbit);
+    })();
+  </script>
+</body>
+</html>
