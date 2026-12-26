@@ -1302,6 +1302,7 @@
   <script type="module">
     import * as THREE from 'three';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -1597,6 +1598,10 @@
     // -------------------------------------------------------------------------
     const gltfLoader = new GLTFLoader();
     gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+    // HMS Defiance (figurehead and full ship) is Draco compressed and cannot load without this
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+    gltfLoader.setDRACOLoader(dracoLoader);
 
     const chapterNodes = [];
     let isShipBowMode = false;
@@ -1798,8 +1803,13 @@
         el.textContent = labelText;
       });
 
-      for (const node of chapterNodes) {
-        await loadChapterModel(node, isShipBowMode);
+      // Load the ship on screen first, then its neighbours outwards
+      const here = Math.round(smoothChapterFloat);
+      const mode = isShipBowMode;
+      const order = [...chapterNodes].sort((a, b) => Math.abs(a.idx - here) - Math.abs(b.idx - here));
+      for (const node of order) {
+        if (isShipBowMode !== mode) return;
+        await loadChapterModel(node, mode);
       }
     }
 
