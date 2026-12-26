@@ -1622,7 +1622,7 @@
 
       const chapterGroup = new THREE.Group();
       const startX = isMobileViewport() ? 0 : zoneX;
-      const startY = isMobileViewport() ? 0.92 : 0;
+      const startY = 0;
       chapterGroup.position.set(startX, startY, zoneZ);
       scene.add(chapterGroup);
 
@@ -1678,9 +1678,340 @@
         figureheadScene: null,
         shipBowScene: null,
         loadedFigurehead: false,
-        loadedShipBow: false
+        loadedShipBow: false,
+        mobileFitCacheKey: '',
+        mobileFitCache: null
       });
     });
+
+    function extractModelMetrics(wrapper) {
+      wrapper.updateMatrixWorld(true);
+      const tightBox = new THREE.Box3().setFromObject(wrapper);
+      const size = new THREE.Vector3();
+      tightBox.getSize(size);
+
+      const minY = tightBox.min.y;
+      const maxY = tightBox.max.y;
+      const height = Math.max(0.01, maxY - minY);
+      const lowerYCutoff = minY + height * 0.42;
+
+      const AZ_BINS = 36;
+      const Y_BINS = 12;
+      const ringGridCount = AZ_BINS * Y_BINS;
+      const gridMaxR2 = new Float64Array(ringGridCount).fill(-1);
+      const gridPts = new Float32Array(ringGridCount * 3);
+
+      const azMaxY = new Float64Array(AZ_BINS).fill(-Infinity);
+      const azMaxYPts = new Float32Array(AZ_BINS * 3);
+      const azMinY = new Float64Array(AZ_BINS).fill(Infinity);
+      const azMinYPts = new Float32Array(AZ_BINS * 3);
+
+      const extremeDirs = [
+        [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1],
+        [1, 1, 1], [1, 1, -1], [1, -1, 1], [1, -1, -1],
+        [-1, 1, 1], [-1, 1, -1], [-1, -1, 1], [-1, -1, -1]
+      ];
+      const extremeDots = new Float64Array(extremeDirs.length).fill(-Infinity);
+      const extremePts = new Float32Array(extremeDirs.length * 3);
+
+      const v = new THREE.Vector3();
+      let maxR2 = 0;
+      let lowerMaxR2 = 0;
+      let foundVertices = false;
+
+      wrapper.traverse((child) => {
+        if (!child.isMesh || !child.geometry || !child.geometry.attributes || !child.geometry.attributes.position) {
+          return;
+        }
+        const pos = child.geometry.attributes.position;
+        const m = child.matrixWorld;
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(m);
+          const x = v.x;
+          const y = v.y;
+          const z = v.z;
+          if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) continue;
+          foundVertices = true;
+
+          const r2 = x * x + z * z;
+          if (r2 > maxR2) maxR2 = r2;
+          if (y <= lowerYCutoff && r2 > lowerMaxR2) lowerMaxR2 = r2;
+
+          let az = Math.floor(((Math.atan2(x, z) + Math.PI) / (Math.PI * 2)) * AZ_BINS);
+          if (az < 0) az = 0;
+          else if (az >= AZ_BINS) az = AZ_BINS - 1;
+
+          let yb = Math.floor(((y - minY) / height) * Y_BINS);
+          if (yb < 0) yb = 0;
+          else if (yb >= Y_BINS) yb = Y_BINS - 1;
+
+          const gIdx = az * Y_BINS + yb;
+          if (r2 > gridMaxR2[gIdx]) {
+            gridMaxR2[gIdx] = r2;
+            const o = gIdx * 3;
+            gridPts[o] = x;
+            gridPts[o + 1] = y;
+            gridPts[o + 2] = z;
+          }
+
+          if (y > azMaxY[az]) {
+            azMaxY[az] = y;
+            const o = az * 3;
+            azMaxYPts[o] = x;
+            azMaxYPts[o + 1] = y;
+            azMaxYPts[o + 2] = z;
+          }
+
+          if (y < azMinY[az]) {
+            azMinY[az] = y;
+            const o = az * 3;
+            azMinYPts[o] = x;
+            azMinYPts[o + 1] = y;
+            azMinYPts[o + 2] = z;
+          }
+
+          for (let d = 0; d < extremeDirs.length; d++) {
+            const dir = extremeDirs[d];
+            const dot = x * dir[0] + y * dir[1] + z * dir[2];
+            if (dot > extremeDots[d]) {
+              extremeDots[d] = dot;
+              const o = d * 3;
+              extremePts[o] = x;
+              extremePts[o + 1] = y;
+              extremePts[o + 2] = z;
+            }
+          }
+        }
+      });
+
+      const pts = [];
+      if (foundVertices) {
+        for (let i = 0; i < ringGridCount; i++) {
+          if (gridMaxR2[i] >= 0) {
+            const o = i * 3;
+            pts.push(gridPts[o], gridPts[o + 1], gridPts[o + 2]);
+          }
+        }
+        for (let a = 0; a < AZ_BINS; a++) {
+          if (azMaxY[a] > -Infinity) {
+            const o = a * 3;
+            pts.push(azMaxYPts[o], azMaxYPts[o + 1], azMaxYPts[o + 2]);
+          }
+          if (azMinY[a] < Infinity) {
+            const o = a * 3;
+            pts.push(azMinYPts[o], azMinYPts[o + 1], azMinYPts[o + 2]);
+          }
+        }
+        for (let d = 0; d < extremeDirs.length; d++) {
+          if (extremeDots[d] > -Infinity) {
+            const o = d * 3;
+            pts.push(extremePts[o], extremePts[o + 1], extremePts[o + 2]);
+          }
+        }
+      } else {
+        const xs = [tightBox.min.x, tightBox.max.x];
+        const ys = [tightBox.min.y, tightBox.max.y];
+        const zs = [tightBox.min.z, tightBox.max.z];
+        for (const x of xs) {
+          for (const y of ys) {
+            for (const z of zs) {
+              pts.push(x, y, z);
+              const r2 = x * x + z * z;
+              if (r2 > maxR2) maxR2 = r2;
+              if (y <= lowerYCutoff && r2 > lowerMaxR2) lowerMaxR2 = r2;
+            }
+          }
+        }
+      }
+
+      const maxRadiusXZ = Math.sqrt(Math.max(maxR2, 0.01));
+      const lowerRadiusXZ = Math.sqrt(Math.max(lowerMaxR2, maxR2 * 0.25, 0.01));
+      return {
+        minY,
+        maxY,
+        height,
+        size,
+        maxRadiusXZ,
+        lowerRadiusXZ,
+        hullPoints: new Float32Array(pts)
+      };
+    }
+
+    function getMobileRingLayout(metrics, useShipBow) {
+      const height = metrics ? metrics.height : 3.38;
+      const minY = metrics ? metrics.minY : (1.48 - 1.69);
+      const maxR = metrics ? metrics.maxRadiusXZ : 1.0;
+      const lowerR = metrics ? metrics.lowerRadiusXZ : maxR;
+      const gap = Math.max(0.10, height * 0.045);
+      const ringY = minY - 0.04 - gap;
+      const rawR = useShipBow
+        ? Math.max(lowerR * 0.58, maxR * 0.52)
+        : Math.max(lowerR * 0.92, maxR * 0.66);
+      const outerR = THREE.MathUtils.clamp(rawR, 0.50, 1.22);
+      const scale = outerR / 1.18;
+      return { ringY, outerR, scale };
+    }
+
+    function measureMobileClearArea(chapterFloat, prologueRatio) {
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      let clearTop = 0;
+      const nav = document.querySelector('.mo360-nav');
+      const header = document.querySelector('.story-header');
+      if (nav) {
+        const r = nav.getBoundingClientRect();
+        if (r.height > 0) clearTop = Math.max(clearTop, r.bottom);
+      }
+      if (header) {
+        const r = header.getBoundingClientRect();
+        if (r.height > 0) clearTop = Math.max(clearTop, r.bottom);
+      }
+
+      let clearBottom = H;
+      const hud = document.getElementById('bottomHud');
+      if (sculptureControlsDock) {
+        const r = sculptureControlsDock.getBoundingClientRect();
+        if (r.height > 0 && r.top > clearTop) clearBottom = Math.min(clearBottom, r.top);
+      }
+      if (hud) {
+        const r = hud.getBoundingClientRect();
+        if (r.height > 0 && r.top > clearTop) clearBottom = Math.min(clearBottom, r.top);
+      }
+
+      if (!document.body.classList.contains('cards-hidden')) {
+        const candidateCards = [];
+        if (prologueRatio < 0.48) {
+          if (prologueCard) candidateCards.push(prologueCard);
+        } else {
+          const idx = Math.max(0, Math.min(chapterCards.length - 1, Math.round(chapterFloat)));
+          if (chapterCards[idx]) candidateCards.push(chapterCards[idx]);
+          const epilogueCard = document.getElementById('epilogueCard');
+          if (epilogueCard && idx === chapterCards.length - 1) candidateCards.push(epilogueCard);
+        }
+        for (const card of candidateCards) {
+          const r = card.getBoundingClientRect();
+          if (r.height > 0 && r.top < clearBottom && r.bottom > clearTop + 40) {
+            clearBottom = Math.min(clearBottom, Math.max(clearTop + 100, r.top));
+          }
+        }
+      }
+
+      if (clearBottom - clearTop < 100) {
+        clearTop = Math.min(clearTop, H * 0.22);
+        clearBottom = Math.max(clearBottom, H * 0.72);
+      }
+      return { W, H, clearTop, clearBottom };
+    }
+
+    function getNodeMobileFit(node, useShipBow, clearArea) {
+      const activeModel = node ? (useShipBow ? node.shipBowScene : node.figureheadScene) : null;
+      const metrics = activeModel && activeModel.userData ? activeModel.userData.metrics : null;
+      const ringLayout = getMobileRingLayout(metrics, useShipBow);
+
+      const W = clearArea.W;
+      const H = clearArea.H;
+      const clearTop = clearArea.clearTop;
+      const clearBottom = clearArea.clearBottom;
+      const clearH = Math.max(100, clearBottom - clearTop);
+
+      const marginFrac = 0.055;
+      const uMax = 1.0 - 2.0 * marginFrac;
+      const safeTop = clearTop + clearH * marginFrac;
+      const safeBottom = clearBottom - clearH * marginFrac;
+      const clearCenterY = (safeTop + safeBottom) * 0.5;
+      const viewOffsetY = H * 0.5 - clearCenterY;
+      const vHalf = Math.max(0.05, (safeBottom - safeTop) / H);
+
+      const cacheKey = `${useShipBow ? 1 : 0}|${metrics ? 1 : 0}|${W}|${H}|${Math.round(clearTop)}|${Math.round(clearBottom)}`;
+      if (node && node.mobileFitCache && node.mobileFitCacheKey === cacheKey) {
+        return node.mobileFitCache;
+      }
+
+      const ty = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+      const tx = ty * (W / Math.max(1, H));
+      const ux = uMax * tx;
+      const vy = vHalf * ty;
+
+      if (!metrics || !metrics.hullPoints || metrics.hullPoints.length === 0) {
+        const fallbackDist = Math.max(2.0 / ux, 2.0 / vy, 6.8);
+        return { dist: fallbackDist, shiftX: 0, shiftY: 0, viewOffsetY, ringLayout };
+      }
+
+      const shipBowYaw = (node.idx % 2 === 0) ? -0.62 : 0.62;
+      const activeBaseYaw = useShipBow ? shipBowYaw : node.baseYaw;
+      const SWAY_MAX = 0.11;
+      const SWAY_SAMPLES = 7;
+      const BOB_MAX = 0.04;
+      const pts = metrics.hullPoints;
+
+      let maxXPlus = -Infinity;
+      let minXMinus = Infinity;
+      let maxYPlus = -Infinity;
+      let minYMinus = Infinity;
+      let maxZ = -Infinity;
+
+      for (let sIdx = 0; sIdx < SWAY_SAMPLES; sIdx++) {
+        const frac = (sIdx / (SWAY_SAMPLES - 1)) * 2 - 1;
+        const yaw = activeBaseYaw + frac * SWAY_MAX;
+        const cosY = Math.cos(yaw);
+        const sinY = Math.sin(yaw);
+
+        for (let i = 0; i < pts.length; i += 3) {
+          const x0 = pts[i];
+          const y0 = pts[i + 1] - 1.48;
+          const z0 = pts[i + 2];
+          const x = x0 * cosY + z0 * sinY;
+          const z = -x0 * sinY + z0 * cosY;
+
+          const xp = x + ux * z;
+          const xm = x - ux * z;
+          if (xp > maxXPlus) maxXPlus = xp;
+          if (xm < minXMinus) minXMinus = xm;
+
+          const yp = (y0 + BOB_MAX) + vy * z;
+          const ym = (y0 - BOB_MAX) - vy * z;
+          if (yp > maxYPlus) maxYPlus = yp;
+          if (ym < minYMinus) minYMinus = ym;
+
+          if (z > maxZ) maxZ = z;
+        }
+      }
+
+      // Include the gold pedestal ring perimeter (with max pulse scale 1.12) so it sits cleanly inside the clear area
+      const ringFitR = ringLayout.outerR * 1.12;
+      const ringY0 = ringLayout.ringY - 1.48;
+      const RING_SAMPLES = 16;
+      for (let rIdx = 0; rIdx < RING_SAMPLES; rIdx++) {
+        const ang = (rIdx / RING_SAMPLES) * Math.PI * 2;
+        const x = Math.cos(ang) * ringFitR;
+        const z = Math.sin(ang) * ringFitR;
+
+        const xp = x + ux * z;
+        const xm = x - ux * z;
+        if (xp > maxXPlus) maxXPlus = xp;
+        if (xm < minXMinus) minXMinus = xm;
+
+        const yp = ringY0 + vy * z;
+        const ym = ringY0 - vy * z;
+        if (yp > maxYPlus) maxYPlus = yp;
+        if (ym < minYMinus) minYMinus = ym;
+
+        if (z > maxZ) maxZ = z;
+      }
+
+      const distH = (maxXPlus - minXMinus) / (2 * ux);
+      const distV = (maxYPlus - minYMinus) / (2 * vy);
+      const dist = Math.max(distH, distV, maxZ + 0.8);
+      const shiftX = (maxXPlus + minXMinus) * 0.5;
+      const shiftY = (maxYPlus + minYMinus) * 0.5;
+
+      const fit = { dist, shiftX, shiftY, viewOffsetY, ringLayout };
+      if (node) {
+        node.mobileFitCacheKey = cacheKey;
+        node.mobileFitCache = fit;
+      }
+      return fit;
+    }
 
     function normalizeAndCenterModel(rootScene, targetHeight = 3.35) {
       const box = new THREE.Box3().setFromObject(rootScene);
@@ -1713,6 +2044,7 @@
 
       const wrapper = new THREE.Group();
       wrapper.add(rootScene);
+      wrapper.userData.metrics = extractModelMetrics(wrapper);
       return wrapper;
     }
 
@@ -1750,6 +2082,7 @@
               node.figureheadScene = normalized;
               node.loadedFigurehead = true;
             }
+            node.mobileFitCacheKey = '';
             if (useShipBow === isShipBowMode) {
               node.modelHolder.clear();
               node.modelHolder.add(normalized);
@@ -1906,8 +2239,13 @@
     btnZoomIn.addEventListener('click', () => {
       const node = getActiveNode();
       if (node) {
-        const minZoom = -(CAMERA_INSPECT_DIST + (isMobileViewport() ? 1.45 : 0.0) - 0.45);
-        const nextZoom = Math.max(minZoom, node.userZoom - 0.65);
+        const mob = isMobileViewport();
+        const baseDist = mob
+          ? getNodeMobileFit(node, isShipBowMode, measureMobileClearArea(smoothChapterFloat, smoothPrologueRatio)).dist
+          : CAMERA_INSPECT_DIST;
+        const minZoom = -(baseDist - 0.45);
+        const step = mob ? Math.max(0.65, baseDist * 0.14) : 0.65;
+        const nextZoom = Math.max(minZoom, node.userZoom - step);
         gsap.to(node, { userZoom: nextZoom, duration: 0.45, ease: 'power2.out' });
       }
     });
@@ -1915,7 +2253,13 @@
     btnZoomOut.addEventListener('click', () => {
       const node = getActiveNode();
       if (node) {
-        const nextZoom = Math.min(2.6, node.userZoom + 0.65);
+        const mob = isMobileViewport();
+        const baseDist = mob
+          ? getNodeMobileFit(node, isShipBowMode, measureMobileClearArea(smoothChapterFloat, smoothPrologueRatio)).dist
+          : CAMERA_INSPECT_DIST;
+        const maxZoom = mob ? Math.max(2.6, baseDist * 0.55) : 2.6;
+        const step = mob ? Math.max(0.65, baseDist * 0.14) : 0.65;
+        const nextZoom = Math.min(maxZoom, node.userZoom + step);
         gsap.to(node, { userZoom: nextZoom, duration: 0.45, ease: 'power2.out' });
       }
     });
@@ -2073,13 +2417,17 @@
 
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
+      if (!isMobileViewport() && camera.view && camera.view.enabled) {
+        camera.clearViewOffset();
+      }
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
       composer.setSize(window.innerWidth, window.innerHeight);
       const mob = isMobileViewport();
       chapterNodes.forEach((n) => {
         n.chapterGroup.position.x = mob ? 0 : n.zoneX;
-        n.chapterGroup.position.y = mob ? 0.92 : 0;
+        n.chapterGroup.position.y = 0;
+        n.mobileFitCacheKey = '';
       });
     });
 
@@ -2097,20 +2445,28 @@
     })();
 
     const clock = new THREE.Clock();
+    let prevElapsed = 0.0;
     let smoothChapterFloat = 0.0;
     let smoothPrologueRatio = 0.0;
     let smoothCamX = 0.0;
     let smoothCamY = 1.52;
     let smoothCamZ = CAMERA_INSPECT_DIST + 0.5;
+    let smoothViewOffsetY = 0.0;
+    let mobileCamInitialized = false;
 
     function animate() {
       requestAnimationFrame(animate);
       const elapsed = clock.getElapsedTime();
+      const dt = Math.min(0.1, Math.max(0.001, elapsed - prevElapsed));
+      prevElapsed = elapsed;
+      const mob = isMobileViewport();
+      const mobLerp = Math.max(0.24, 1.0 - Math.exp(-12.0 * dt));
 
       // 1. Read exact DOM section alignment
       const domState = computeDOMScrollState();
-      smoothChapterFloat += (domState.chapterFloat - smoothChapterFloat) * 0.22;
-      smoothPrologueRatio += (domState.prologueRatio - smoothPrologueRatio) * 0.22;
+      const scrollLerp = mob ? mobLerp : 0.22;
+      smoothChapterFloat += (domState.chapterFloat - smoothChapterFloat) * scrollLerp;
+      smoothPrologueRatio += (domState.prologueRatio - smoothPrologueRatio) * scrollLerp;
 
       const nearestIdx = Math.max(0, Math.min(COLLECTION.length - 1, Math.round(smoothChapterFloat)));
       const isPrologue = smoothPrologueRatio < 0.48;
@@ -2146,30 +2502,81 @@
       // 4. Camera Z path locked 1:1 to smoothChapterFloat + active node zoom
       const activeNode = chapterNodes[nearestIdx];
       const userZoomOffset = activeNode ? activeNode.userZoom : 0.0;
-      const prologueBackoff = (1.0 - smoothPrologueRatio) * 0.45;
-      const mobileBackoff = isMobileViewport() ? 1.45 : 0.0;
-      const targetCamZ = -smoothChapterFloat * CHAPTER_SPACING_Z + CAMERA_INSPECT_DIST + prologueBackoff + mobileBackoff + userZoomOffset;
+      const activeNodeZ = -smoothChapterFloat * CHAPTER_SPACING_Z;
 
-      // Keep camera centered along X = 0 at default zoom; track smoothly toward the active model on deep close-up zoom!
-      const activeSideX = isMobileViewport() ? 0 : (activeNode ? activeNode.zoneX : FIGUREHEAD_X_OFFSET);
-      const zoomDepthRatio = THREE.MathUtils.clamp(-userZoomOffset / (CAMERA_INSPECT_DIST - 0.45), 0, 1);
-      const zoomFocusX = activeSideX * zoomDepthRatio * 0.92;
-      smoothCamZ += (targetCamZ - smoothCamZ) * 0.24;
-      smoothCamX += (zoomFocusX + mouse.x * 0.14 - smoothCamX) * 0.08;
-      smoothCamY += (1.50 + mouse.y * 0.12 - smoothCamY) * 0.08;
+      let activeSideX = activeNode ? activeNode.zoneX : FIGUREHEAD_X_OFFSET;
+      let activeMobileClearArea = null;
 
-      camera.position.set(smoothCamX, smoothCamY, smoothCamZ);
-      const lookTargetZ = smoothCamZ - Math.max(0.45, CAMERA_INSPECT_DIST + userZoomOffset);
-      camera.lookAt(zoomFocusX + (smoothCamX - zoomFocusX) * 0.35, 1.48 + mouse.y * 0.08, lookTargetZ);
+      if (mob) {
+        activeSideX = 0;
+        activeMobileClearArea = measureMobileClearArea(smoothChapterFloat, smoothPrologueRatio);
+        const fit = getNodeMobileFit(activeNode, isShipBowMode, activeMobileClearArea);
+        const zoomDepthRatio = THREE.MathUtils.clamp(-userZoomOffset / Math.max(0.5, fit.dist - 0.45), 0, 1);
+        const targetCamX = fit.shiftX * (1.0 - zoomDepthRatio);
+        const targetCamY = 1.48 + fit.shiftY * (1.0 - zoomDepthRatio);
+        const targetCamZ = activeNodeZ + Math.max(0.45, fit.dist + userZoomOffset);
+
+        if (!mobileCamInitialized) {
+          smoothCamX = targetCamX;
+          smoothCamY = targetCamY;
+          smoothCamZ = targetCamZ;
+          smoothViewOffsetY = fit.viewOffsetY;
+          mobileCamInitialized = true;
+        } else {
+          smoothCamX += (targetCamX - smoothCamX) * mobLerp;
+          smoothCamY += (targetCamY - smoothCamY) * mobLerp;
+          smoothCamZ += (targetCamZ - smoothCamZ) * mobLerp;
+          smoothViewOffsetY += (fit.viewOffsetY - smoothViewOffsetY) * mobLerp;
+        }
+
+        camera.setViewOffset(
+          activeMobileClearArea.W,
+          activeMobileClearArea.H,
+          0,
+          smoothViewOffsetY,
+          activeMobileClearArea.W,
+          activeMobileClearArea.H
+        );
+        camera.position.set(smoothCamX, smoothCamY, smoothCamZ);
+        camera.lookAt(smoothCamX, smoothCamY, smoothCamZ - 1.0);
+        scene.fog.density = Math.min(0.025, 0.16 / Math.max(6.4, fit.dist));
+      } else {
+        mobileCamInitialized = false;
+        if (camera.view && camera.view.enabled) {
+          camera.clearViewOffset();
+          camera.updateProjectionMatrix();
+        }
+        scene.fog.density = 0.025;
+
+        const prologueBackoff = (1.0 - smoothPrologueRatio) * 0.45;
+        const targetCamZ = activeNodeZ + CAMERA_INSPECT_DIST + prologueBackoff + userZoomOffset;
+
+        // Keep camera centered along X = 0 at default zoom; track smoothly toward the active model on deep close-up zoom!
+        const zoomDepthRatio = THREE.MathUtils.clamp(-userZoomOffset / (CAMERA_INSPECT_DIST - 0.45), 0, 1);
+        const zoomFocusX = activeSideX * zoomDepthRatio * 0.92;
+        smoothCamZ += (targetCamZ - smoothCamZ) * 0.24;
+        smoothCamX += (zoomFocusX + mouse.x * 0.14 - smoothCamX) * 0.08;
+        smoothCamY += (1.50 + mouse.y * 0.12 - smoothCamY) * 0.08;
+
+        camera.position.set(smoothCamX, smoothCamY, smoothCamZ);
+        const lookTargetZ = smoothCamZ - Math.max(0.45, CAMERA_INSPECT_DIST + userZoomOffset);
+        camera.lookAt(zoomFocusX + (smoothCamX - zoomFocusX) * 0.35, 1.48 + mouse.y * 0.08, lookTargetZ);
+      }
 
       hudCameraZ.textContent = `3D Corridor Z: ${smoothCamZ >= 0 ? '+' : ''}${smoothCamZ.toFixed(1)}m`;
 
       // 5. Move dynamic spotlight & golden rim light to illuminate the active figurehead side
-      activeSpotLight.position.set(activeSideX * 0.6, 5.6, smoothCamZ + 2.2);
-      activeSpotLight.target.position.set(activeSideX, 1.48, smoothCamZ - CAMERA_INSPECT_DIST);
-      activeSpotLight.target.updateMatrixWorld();
-
-      rimPointLight.position.set(activeSideX * 1.35, 2.7, smoothCamZ - CAMERA_INSPECT_DIST - 1.8);
+      if (mob) {
+        activeSpotLight.position.set(0, 5.6, activeNodeZ + CAMERA_INSPECT_DIST + 2.2);
+        activeSpotLight.target.position.set(0, 1.48, activeNodeZ);
+        activeSpotLight.target.updateMatrixWorld();
+        rimPointLight.position.set(0, 2.7, activeNodeZ - 1.8);
+      } else {
+        activeSpotLight.position.set(activeSideX * 0.6, 5.6, smoothCamZ + 2.2);
+        activeSpotLight.target.position.set(activeSideX, 1.48, smoothCamZ - CAMERA_INSPECT_DIST);
+        activeSpotLight.target.updateMatrixWorld();
+        rimPointLight.position.set(activeSideX * 1.35, 2.7, smoothCamZ - CAMERA_INSPECT_DIST - 1.8);
+      }
 
       // 6. Update each 3D Figurehead node: Single-Stage Isolation + Interactive 360 Rotation
       for (let i = 0; i < chapterNodes.length; i++) {
@@ -2195,7 +2602,7 @@
         // In 3D Ship Bow Mode, all 14 ship bows point along +Z -> present at heroic 3/4 maritime bow angle!
         const shipBowYaw = (i % 2 === 0) ? -0.62 : 0.62;
         const activeBaseYaw = isShipBowMode ? shipBowYaw : node.baseYaw;
-        const idleSway = Math.sin(elapsed * 0.55 + i) * 0.10 + mouse.x * 0.14;
+        const idleSway = Math.sin(elapsed * 0.55 + i) * 0.10 + (mob ? 0 : mouse.x * 0.14);
         node.modelHolder.rotation.y = activeBaseYaw + idleSway + node.userRotY + node.extraSpin;
         node.modelHolder.rotation.x = node.userRotX;
         node.modelHolder.position.y = Math.sin(elapsed * 0.9 + i * 0.7) * 0.04;
@@ -2203,8 +2610,22 @@
         // Pedestal halo pulse
         node.pedestalRing.material.opacity = (0.22 + visWeight * 0.55) * visWeight;
         node.discMesh.material.opacity = (0.04 + visWeight * 0.1) * visWeight;
-        const ringScale = 1.0 + visWeight * 0.1 + Math.sin(elapsed * 2.0 + i) * 0.02;
-        node.pedestalRing.scale.set(ringScale, ringScale, 1);
+        const ringPulse = 1.0 + visWeight * 0.1 + Math.sin(elapsed * 2.0 + i) * 0.02;
+        if (mob) {
+          const activeModel = isShipBowMode ? node.shipBowScene : node.figureheadScene;
+          const metrics = activeModel && activeModel.userData ? activeModel.userData.metrics : null;
+          const ringLayout = getMobileRingLayout(metrics, isShipBowMode);
+          node.pedestalRing.position.y = ringLayout.ringY;
+          node.discMesh.position.y = ringLayout.ringY - 0.01;
+          const rScale = ringLayout.scale * ringPulse;
+          node.pedestalRing.scale.set(rScale, 1, rScale);
+          node.discMesh.scale.set(rScale, 1, rScale);
+        } else {
+          node.pedestalRing.position.y = -0.32;
+          node.discMesh.position.y = -0.33;
+          node.pedestalRing.scale.set(ringPulse, ringPulse, 1);
+          node.discMesh.scale.set(1, 1, 1);
+        }
       }
 
       // 7. Gently drift ambient sea mist & golden dust motes
