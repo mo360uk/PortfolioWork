@@ -1391,7 +1391,13 @@ body.pin-open #resumeViewBtn {
   </div>
 </div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/DRACOLoader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js">
+<link rel="preload" href="new.glb?v=310" as="fetch" crossorigin="anonymous">
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -1400,8 +1406,10 @@ import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {STOPS, HOTSPOTS, SOURCE_LABELS, renderDiagram} from './tour.js?v=309';
 
-// Textures load through <img>: the page's security policy blocks fetch() of blob addresses.
-window.createImageBitmap = undefined;
+// Touch screens and small-memory devices keep the lighter pictures and a lower pixel count.
+const lite = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4;
+const maxRatio = lite ? 1.5 : 2;
+const maxAniso = lite ? 4 : 8;
 
 // Optional material ageing module written by another agent; safe fallback if absent.
 let agedMod = null;
@@ -1445,7 +1453,7 @@ try {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 60);
   const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, maxRatio));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.24;
   renderer.localClippingEnabled = true;
@@ -1831,12 +1839,52 @@ try {
     msg.textContent = p < 100 ? `Loading ${Math.round(p)}%` : 'Building the ship';
   };
 
+  const draco = new DRACOLoader().setDecoderPath('draco/');
+
+  // Bigger screens swap in the full size hull picture after the ship is already showing.
+  async function sharpenHull(node) {
+    if (lite) return;
+    try {
+      const big = await new THREE.TextureLoader().loadAsync('tex/hull_photo_4k.webp');
+      let set = false;
+      node.traverse(o => {
+        if (!o.isMesh) return;
+        for (const m of [].concat(o.material)) {
+          if (!/HullPhoto/.test(m.name) || !m.map) continue;
+          if (!set) {
+            const t = m.map;
+            big.flipY = t.flipY;
+            big.wrapS = t.wrapS;
+            big.wrapT = t.wrapT;
+            big.colorSpace = t.colorSpace;
+            big.channel = t.channel;
+            big.anisotropy = maxAniso;
+            big.needsUpdate = true;
+            set = true;
+          }
+          m.map = big;
+        }
+      });
+    } catch (e) {
+      console.warn('large hull picture skipped', e);
+    }
+  }
+
+  // Fetch the inside quietly once the outside is showing, so stepping in is quick.
+  let warmed = false;
+  function warmInside() {
+    if (warmed || (navigator.connection && navigator.connection.saveData)) return;
+    warmed = true;
+    setTimeout(() => {
+      if (!insideJob) fetch('inside.glb?v=310', {priority: 'low'}).then(x => x.arrayBuffer()).catch(() => {});
+    }, 3000);
+  }
+
   async function loadBuilt(file, k, bytes) {
-    const draco = new DRACOLoader().setDecoderPath('draco/').setDecoderConfig({type: 'js'});
     let gltf;
     try {
       gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync(
-        file + '?v=309',
+        file + '?v=310',
         e => version === k && progress(Math.min(100, (e.loaded / bytes) * 100))
       );
     } catch (firstErr) {
@@ -1856,7 +1904,7 @@ try {
       if (o.isMesh) {
         for (const m of [].concat(o.material)) {
           for (const t of ['map', 'normalMap', 'roughnessMap']) {
-            if (m[t]) m[t].anisotropy = 8;
+            if (m[t]) m[t].anisotropy = maxAniso;
           }
         }
       }
@@ -1882,7 +1930,7 @@ try {
     node.traverse(o => {
       if (o.isMesh) {
         const map = o.material.map;
-        if (map) map.anisotropy = 8;
+        if (map) map.anisotropy = maxAniso;
         o.material = new THREE.MeshBasicMaterial({map, toneMapped: false});
       }
     });
@@ -1899,7 +1947,6 @@ try {
     const whole = new THREE.Group();
     whole.add(node, fig);
     if (k === 'full') {
-      const draco = new DRACOLoader().setDecoderPath('draco/').setDecoderConfig({type: 'js'});
       whole.add((await new GLTFLoader().setDRACOLoader(draco).loadAsync('rig.glb')).scene);
     }
     whole.visible = false;
@@ -1926,7 +1973,7 @@ try {
     try {
       ready[k] ??= {
         job: ({
-          full: () => loadBuilt('new.glb', 'full', 7334616),
+          full: () => loadBuilt('new.glb', 'full', 2819852),
           photo: () => loadPhoto()
         })[k]()
       };
@@ -1938,6 +1985,10 @@ try {
       hull = r.hull || r.ship;
       queen = r.queen;
       msg.hidden = true;
+      if (k === 'full') {
+        sharpenHull(r.node);
+        warmInside();
+      }
       if (!floor && !keepCamera) {
         go(current || 'whole', true);
       }
@@ -1950,9 +2001,9 @@ try {
   }
 
   async function loadInside() {
-    const {scene: node} = await new GLTFLoader().loadAsync(
-      'inside.glb?v=309',
-      e => progress(Math.min(100, (e.loaded / 12609072) * 100))
+    const {scene: node} = await new GLTFLoader().setDRACOLoader(draco).loadAsync(
+      'inside.glb?v=310',
+      e => progress(Math.min(100, (e.loaded / 3319152) * 100))
     );
     node.traverse(o => {
       if (o.isMesh && /^glass/i.test(o.material.name)) {
@@ -2018,7 +2069,7 @@ try {
         if (mesh) mesh.userData = meta;
       }
       for (const t of ['map', 'normalMap', 'roughnessMap']) {
-        if (s.o.material[t]) s.o.material[t].anisotropy = 8;
+        if (s.o.material[t]) s.o.material[t].anisotropy = maxAniso;
       }
     }
     await applyAged(root, {inside: true, basePath: 'tex/'});
@@ -2191,7 +2242,7 @@ try {
     if (below.visible) below.position.y = ST[f].s[0][0][1] - 11 * FT;
 
     const cut = f === 'cut';
-    renderer.setPixelRatio(Math.min(devicePixelRatio, cut ? 2 : 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, cut ? maxRatio : 1.5));
     controls.enabled = cut;
     camera.near = cut ? 0.01 : 0.0012;
     camera.fov = cut ? 35 : (camera.aspect < 1 ? 78 : 62);
@@ -2215,7 +2266,7 @@ try {
 
   function leaveToOutside() {
     below.visible = false;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, maxRatio));
     sliceShip(false);
     floor = null;
     walking = 0;
