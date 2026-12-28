@@ -362,87 +362,126 @@ a:focus-visible {
   transform: scale(1.14);
 }
 
-/* Pop up card opened by a gold number */
+/* Slim info card: keeps the ship in view. The full panel only opens on request. */
 #pinCard {
   position: fixed;
-  left: 10px;
-  right: 10px;
-  bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 56px);
-  z-index: 29;
-  max-height: calc(100dvh - var(--dock-h) - var(--top-h) - 150px);
-  overflow-y: auto;
-  padding: 12px;
-  background: rgba(11, 25, 46, 0.97);
-  border: 2px solid var(--ochre-bright);
+  left: 8px;
+  right: 8px;
+  bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 8px);
+  z-index: 27;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 4px 4px 8px 10px;
+  background: rgba(8, 19, 36, 0.86);
+  border: 1px solid var(--ochre-border);
+  border-left: 3px solid var(--ochre-bright);
   border-radius: 2px;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
-  animation: pinIn 0.28s ease-out;
+  animation: pinIn 0.25s ease-out;
 }
-#pinCard[hidden] {
+#pinCard[hidden],
+#subs[hidden] {
   display: none;
 }
 @keyframes pinIn {
-  from { opacity: 0; transform: translateY(22px) scale(0.97); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
 .pin-head {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
 }
 .pin-num {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: var(--ochre);
-  border: 2px solid var(--white);
   color: #060E1B;
-  font: 700 15px/1 'Space Mono', monospace;
+  font: 700 13px/1 'Space Mono', monospace;
 }
-.pin-titles {
+.pin-num[hidden] {
+  display: none;
+}
+#pinTitle {
   flex: 1;
   min-width: 0;
-}
-.pin-place {
-  font: 700 13px/1.3 'Space Mono', monospace;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ochre-bright);
-}
-.pin-titles h2 {
-  font: 400 25px/1.05 'Bebas Neue', sans-serif;
+  font: 400 20px/1.05 'Bebas Neue', sans-serif;
   letter-spacing: 0.02em;
   color: var(--white);
 }
-#pinLead {
-  margin: 8px 0 10px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: #dce6f2;
+.pin-btn {
+  flex-shrink: 0;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ochre-bright);
+  font: 700 13px/1 'Space Mono', monospace;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 #pinMore {
-  width: 100%;
-  min-height: 44px;
-  margin-top: 10px;
-  border: 0;
-  border-radius: 2px;
-  background: var(--ochre);
-  color: #060E1B;
-  font: 700 13px/1 'Space Mono', monospace;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 #pinFacts {
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-right: 6px;
+}
+.pin-val {
+  display: block;
+  font: 400 19px/1.05 'Bebas Neue', sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--ochre-bright);
+}
+.pin-label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--white);
+}
+.pin-tag {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+/* Captions as film subtitles near the top of the picture */
+#subs {
+  position: fixed;
+  top: calc(var(--top-h) + env(safe-area-inset-top) + 40px);
+  left: 12px;
+  right: 12px;
+  z-index: 23;
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--white);
+  text-shadow: 0 0 3px #000, 0 1px 3px #000, 0 0 10px #000;
+  pointer-events: none;
+}
+body.pin-open #dragHint {
+  display: none;
 }
 body.pin-open #thumbPad,
-body.pin-open #dragHint {
-  visibility: hidden;
+body.pin-open #resumeViewBtn {
+  bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + var(--card-h, 120px) + 18px);
 }
 
 /* Walking thumb pad (96px round, half transparent, bottom right above bar) */
@@ -1168,41 +1207,24 @@ body.pin-open #dragHint {
   }
 }
 
-/* Small upright phones: keep more of the picture in view */
-@media (max-width: 899px) and (min-height: 480px) and (max-height: 720px) {
-  #pinLead {
-    display: none;
-  }
-  #pinFacts {
-    margin-top: 10px;
-  }
-}
-
-/* Sideways phones: the card takes the place of the side panel */
+/* Sideways phones: slim card in the right corner */
 @media (max-height: 479px) {
   #pinCard {
     left: auto;
-    right: 6px;
-    width: min(340px, 48vw);
-    top: calc(var(--top-h) + 6px);
-    bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 6px);
-    max-height: none;
+    right: 8px;
+    width: min(330px, 46vw);
   }
-  body.pin-open #sheet {
-    visibility: hidden;
+  #subs {
+    right: 48vw;
+    top: calc(var(--top-h) + 36px);
+    text-align: left;
   }
-}
-
-/* Desktop: the full panel stays open and the card sits on the picture */
-@media (min-width: 900px) and (min-height: 480px) {
-  #pinCard {
-    left: 16px;
-    right: auto;
-    width: 350px;
-    bottom: calc(var(--dock-h) + 16px);
+  body.pin-open #thumbPad {
+    right: calc(min(330px, 46vw) + 20px);
+    bottom: calc(var(--dock-h) + 12px);
   }
-  #pinMore {
-    display: none;
+  body.pin-open #resumeViewBtn {
+    bottom: calc(var(--dock-h) + 12px);
   }
 }
 
@@ -1258,23 +1280,20 @@ body.pin-open #dragHint {
   <div id="thumbKnob"></div>
 </div>
 
-<section id="pinCard" hidden role="dialog" aria-labelledby="pinTitle">
+<section id="pinCard" hidden aria-labelledby="pinTitle">
   <div class="pin-head">
-    <span class="pin-num" id="pinNum" aria-hidden="true">1</span>
-    <div class="pin-titles">
-      <p class="pin-place" id="pinPlace"></p>
-      <h2 id="pinTitle"></h2>
-    </div>
-    <button class="icon-btn" id="pinClose" type="button" aria-label="Close this card">
+    <span class="pin-num" id="pinNum" aria-hidden="true" hidden></span>
+    <h2 id="pinTitle"></h2>
+    <button class="pin-btn" id="pinMore" type="button" aria-label="More about this part of the ship">More</button>
+    <button class="pin-btn" id="pinClose" type="button" aria-label="Close this card">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
       </svg>
     </button>
   </div>
-  <p id="pinLead"></p>
-  <div class="fact-list" id="pinFacts"></div>
-  <button id="pinMore" type="button">Diagram and sources</button>
+  <div id="pinFacts"></div>
 </section>
+<p id="subs" hidden aria-hidden="true"></p>
 
 <aside id="sheet" hidden aria-label="Ship information and options">
   <div class="sheet-head">
@@ -1765,12 +1784,13 @@ try {
     const dockH = $('dock').getBoundingClientRect().height;
     const mid = Math.max(0, (dockH - topBar) / 2);
     const card = $('pinCard');
-    const cardOpen = !card.hidden && !(window.innerWidth >= 900 && window.innerHeight >= 480);
-    if (!expanded && !cardOpen) {
-      camera.setViewOffset(w, h, 0, floor && floor !== 'cut' ? 0 : mid, w, h);
+    if (!expanded) {
+      // Slim card: lift the subject just enough to sit clear above it
+      const lift = !card.hidden && window.innerHeight >= 480 ? (card.offsetHeight + 8) / 2 : 0;
+      camera.setViewOffset(w, h, 0, (floor && floor !== 'cut' ? 0 : mid) + lift, w, h);
       return;
     }
-    const rect = (cardOpen ? card : sheet).getBoundingClientRect();
+    const rect = sheet.getBoundingClientRect();
     const sideLayout = window.innerWidth >= 900 || window.innerHeight < 480;
     if (sideLayout) {
       // Shift subject left so it centres inside the free area to the left of the side panel.
@@ -2340,21 +2360,22 @@ try {
     `).join('');
   }
 
-  // Pop up card for the gold numbers
-  function openPinCard(h) {
-    const stop = STOP_MAP.get(h.stopId);
-    if (!stop) return;
+  // Slim info card for numbers, buttons and the tour
+  function openPinCard(stop) {
     const card = $('pinCard');
-    $('pinNum').textContent = h.num;
-    $('pinPlace').textContent = stop.place;
+    const pin = HOTSPOTS.find(h => h.stopId === stop.id && h.floor === stop.floor);
+    $('pinNum').hidden = !pin;
+    $('pinNum').textContent = pin ? pin.num : '';
     $('pinTitle').textContent = stop.title;
-    $('pinLead').textContent = stop.lead;
-    $('pinFacts').innerHTML = factsHtml(stop);
+    $('pinFacts').innerHTML = (stop.facts || []).slice(0, 3).map(f => `
+      <div><span class="pin-val">${escapeHtml(f.value)}</span><span class="pin-label">${escapeHtml(f.label)}</span><span class="pin-tag">${escapeHtml(f.tag)}</span></div>
+    `).join('');
     card.hidden = true;
-    void card.offsetWidth; // restart the pop up movement on every tap
+    void card.offsetWidth; // restart the small movement on every tap
     card.hidden = false;
-    card.scrollTop = 0;
     document.body.classList.add('pin-open');
+    document.documentElement.style.setProperty('--card-h', `${Math.round(card.offsetHeight)}px`);
+    updateViewOffset();
   }
 
   function closePinCard() {
@@ -2362,6 +2383,14 @@ try {
     $('pinCard').hidden = true;
     document.body.classList.remove('pin-open');
     updateViewOffset();
+  }
+
+  // Subtitles mirror the caption line while he talks and the full panel is shut
+  function syncSubs() {
+    const talking = tour.duration > 0 && tour.elapsed < tour.duration;
+    const subs = $('subs');
+    subs.hidden = sheetOpen || !talking || !tour.caption;
+    if (!subs.hidden && subs.textContent !== tour.caption) subs.textContent = tour.caption;
   }
 
   function renderStopSheet(stop, showTourStartCta = false) {
@@ -2397,7 +2426,14 @@ try {
   }
 
   function setSheetState(open, collapsed = false) {
-    if (open && !collapsed && !wideLayout()) closePinCard();
+    if (open && collapsed) {
+      // "Collapsed" now means the slim card
+      open = false;
+      collapsed = false;
+      if (activeStop) openPinCard(activeStop);
+    } else {
+      closePinCard();
+    }
     sheetOpen = open;
     sheetCollapsed = open && collapsed;
     sheet.hidden = !open;
@@ -2669,7 +2705,9 @@ try {
 
     renderStopSheet(stop, Boolean(opts.showTourStartCta));
     if (!opts.keepSheetClosed) {
-      setSheetState(true, Boolean(opts.collapsed));
+      // The full panel only stays if the visitor opened it; otherwise show the slim card
+      if (sheetOpen || opts.showTourStartCta) setSheetState(true, false);
+      else if (!opts.fromPin) openPinCard(stop);
     }
     syncModeUi();
 
@@ -2687,6 +2725,7 @@ try {
   // ---- Start / exit / control guided tour ----
   function startGuidedTour() {
     unlockAudio();
+    setSheetState(false, false);
     tour.active = true;
     tour.paused = false;
     tour.index = 0;
@@ -2782,8 +2821,10 @@ try {
     btn.innerHTML = `<span class="hotspot-dot">${h.num}</span>`;
     btn.addEventListener('click', () => {
       unlockAudio();
-      openPinCard(h);
-      openStop(h.stopId, {fromPin: true, collapsed: !wideLayout()});
+      const stop = STOP_MAP.get(h.stopId);
+      if (sheetOpen && !wideLayout()) setSheetState(false, false);
+      if (stop && !sheetOpen) openPinCard(stop);
+      openStop(h.stopId, {fromPin: true});
     });
     // Hold the number still while it is being pressed, so a moving camera cannot slide it away
     btn.addEventListener('pointerdown', () => { heldPin = btn; });
@@ -2844,7 +2885,6 @@ try {
 
   // ---- UI event wiring ----
   $('infoBtn').addEventListener('click', () => {
-    closePinCard();
     if (!sheetOpen) {
       if (activeStop) renderStopSheet(activeStop);
       setSheetState(true, false);
@@ -2856,11 +2896,7 @@ try {
   });
 
   $('pinClose').addEventListener('click', closePinCard);
-  $('pinMore').addEventListener('click', () => {
-    closePinCard();
-    setSheetState(true, false);
-    $('sheetDiagram').scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'start'});
-  });
+  $('pinMore').addEventListener('click', () => setSheetState(true, false));
   $('closeSheetBtn').addEventListener('click', () => setSheetState(false, false));
   $('collapseBtn').addEventListener('click', () => setSheetState(true, !sheetCollapsed));
   $('moreJumpBtn').addEventListener('click', () => {
@@ -3097,6 +3133,7 @@ try {
 
   // ---- Narration & guided camera frame update ----
   function stepNarrationAndCamera(now, dt) {
+    syncSubs();
     // Update captions & reading timer
     if (activeStop && activeStop.lines && activeStop.lines.length && !tour.paused) {
       if (tour.usingAudio && audioEl.duration > 0.5 && !audioEl.paused) {
