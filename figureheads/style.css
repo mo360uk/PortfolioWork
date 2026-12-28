@@ -203,6 +203,27 @@ main {
   cursor: not-allowed;
 }
 
+.tour-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 2px;
+  background: var(--ochre);
+  color: #060E1B;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.tour-pill[hidden] {
+  display: none;
+}
+
 .audio-controls {
   display: inline-flex;
   align-items: center;

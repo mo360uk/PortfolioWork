@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Plymouth Chronicles 3D · Mo360 Immersive Studio</title>
 <link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="style.css?v=306">
+<link rel="stylesheet" href="style.css?v=307">
 <script>self.ModelViewerElement=self.ModelViewerElement||{};self.ModelViewerElement.meshoptDecoderLocation=new URL('meshopt_decoder.js',location.href).href;</script>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -37,6 +37,7 @@
       <button id="m-mesh" type="button" class="on">View Figurehead</button>
       <button id="m-ship" type="button" title="View figurehead mounted on its 3D warship">View Ship</button>
     </div>
+    <a id="ship-tour" class="tour-pill" href="#" hidden>Look inside the ship</a>
     <div class="audio-controls">
       <button id="narrator-btn" type="button" class="narrator-pill" title="Toggle audio tour guide narration">
         <div class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -90,6 +91,7 @@
       <div><dt>Launched</dt><dd id="c-launch"></dd></div>
     </dl>
     <p class="note" id="c-detail"></p>
+    <p class="note" id="c-evidence" hidden><a href="#" style="color:var(--ochre-bright)">See the evidence and references</a></p>
     <p class="draft">Draft interpretation text: pending curatorial review. Mo360 Immersive Studio.</p>
     <div class="ship-archive" id="c-ship-wrap" hidden>
       <p class="eyebrow">Original Warship · Archival View</p>
@@ -103,7 +105,7 @@
   <div class="handle" aria-hidden="true"></div>
   <ul id="carousel"></ul>
 </nav>
-<script src="data.js?v=306"></script>
-<script src="app.js?v=306"></script>
+<script src="data.js?v=307"></script>
+<script src="app.js?v=307"></script>
 </body>
 </html>

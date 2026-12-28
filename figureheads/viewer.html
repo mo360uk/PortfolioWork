@@ -296,6 +296,7 @@
       <button class="btn primary" id="toggleBowBtn" type="button">View Ship</button>
       <button class="btn mobile-info-btn" id="infoToggleBtn" type="button" aria-expanded="false" aria-controls="infoCard">Ship Info</button>
       <button class="btn" id="toggleSpinBtn" type="button">Pause Spin</button>
+      <a class="btn primary" id="shipTourBtn" href="#" hidden>Look Inside</a>
       <a class="btn" href="story.html">3D Story</a>
     </div>
   </header>
@@ -339,7 +340,7 @@
 
   <nav class="switcher-bar" id="switcherBar" aria-label="14 Figureheads Selector"></nav>
 
-  <script src="data.js?v=306"></script>
+  <script src="data.js?v=307"></script>
   <script>
     (function () {
       var list = window.COLLECTION || [];
@@ -364,6 +365,11 @@
 
       var bowMode = false;
       var spinning = true;
+
+      var tourBtn = document.getElementById('shipTourBtn');
+      tourBtn.style.display = item.shipTour ? '' : 'none';
+      tourBtn.hidden = !item.shipTour;
+      if (item.shipTour) tourBtn.href = item.shipTour + '#inside';
 
       document.title = item.ship + ' (3D Figurehead) · Mo360 Immersive Studio';
       eyebrow.textContent = 'MO360 IMMERSIVE STUDIO · ' + (item.accession || '') + ' · LAUNCHED ' + (item.launched || '');

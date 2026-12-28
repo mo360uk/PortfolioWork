@@ -1297,7 +1297,7 @@
   </main>
 
   <!-- Load Official Plymouth Chronicles Figurehead Catalogue -->
-  <script src="data.js?v=306"></script>
+  <script src="data.js?v=307"></script>
 
   <script type="module">
     import * as THREE from 'three';
@@ -1382,7 +1382,7 @@
       // Even chapters (01, 03, 05...): Card on Left, 3D Model on Right
       // Odd chapters (02, 04, 06...): Card on Right, 3D Model on Left
       const alignClass = (idx % 2 === 0) ? 'align-left' : 'align-right';
-      const audioFile = `audio/${item.id}.wav`;
+      const audioFile = item.audio || `audio/${item.id}.wav`;
 
       const sec = document.createElement('section');
       sec.className = `chapter-section ${alignClass}`;
@@ -1410,6 +1410,8 @@
             <button type="button" class="chapter-btn btn-toggle-ship" data-idx="${idx}" style="background:#C87D28;color:#060E1B;border-color:#D4943A;font-weight:700;">
               <span>View Ship</span>
             </button>
+            ${item.shipTour ? `<a href="${item.shipTour}&amp;from=story#inside" class="chapter-btn" style="background:#C87D28;color:#060E1B;border-color:#D4943A;font-weight:700;"><span>Look Inside</span></a>` : ''}
+            ${item.evidence ? `<a href="${item.evidence}" class="chapter-btn"><span>Evidence</span></a>` : ''}
             <button type="button" class="chapter-btn btn-play-audio" data-idx="${idx}" data-audio="${audioFile}">
               <span>Curator Voice</span>
             </button>
@@ -2282,7 +2284,7 @@
     function playChapterAudio(idx) {
       const item = COLLECTION[idx];
       if (!item) return;
-      const audioSrc = `audio/${item.id}.wav`;
+      const audioSrc = item.audio || `audio/${item.id}.wav`;
 
       const allAudioBtns = Array.from(document.querySelectorAll('.btn-play-audio'));
       if (currentPlayingIdx === idx && !curatorAudio.paused) {

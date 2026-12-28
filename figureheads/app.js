@@ -577,6 +577,16 @@ function select(i) {
   mv.autoRotate = true;
 
   // Update card data
+  const tour = $('ship-tour');
+  if (tour) {
+    tour.hidden = !o.shipTour;
+    if (o.shipTour) tour.href = o.shipTour + '#inside';
+  }
+  const ev = $('c-evidence');
+  if (ev) {
+    ev.hidden = !o.evidence;
+    if (o.evidence) ev.querySelector('a').href = o.evidence;
+  }
   $('c-acc').textContent = 'Accession ' + o.accession;
   $('c-ship').textContent = o.ship;
   if ($('c-ship-mini')) $('c-ship-mini').textContent = o.ship;

@@ -11,11 +11,15 @@ window.COLLECTION = [
   {
     id: "windsor-castle",
     shipImage: "ships/windsor-castle.jpg",
-    shipCaption: "Launch of HMS Windsor Castle at Pembroke Dockyard (1858) · The Illustrated Times (11 September 1858), via Wikimedia Commons. Launch of the 120 gun first rate ship of the line HMS Windsor Castle at Pembroke Dockyard in September 1858, later renamed HMS Cambridge as a gunnery training ship at Devonport.",
+    shipCaption: "Launch of HMS Windsor Castle at Pembroke Dockyard (1858) · The Illustrated Times (11 September 1858), via Wikimedia Commons. Launch of the 120 gun first rate ship of the line HMS Windsor Castle at Pembroke Dockyard in August 1858, later renamed HMS Cambridge as a gunnery training ship at Devonport.",
     ship: "HMS Windsor Castle",
     short: "Windsor Castle",
     type: "Figurehead",
     glb: "models/windsor_castle.glb",
+    shipGlb: "ships3d/HMS_Windsor_Castle_Full_Ship.glb?v=307",
+    audio: "audio/windsor-castle-v2.wav",
+    evidence: "windsor-castle-3d/evidence.html",
+    shipTour: "windsor-castle-3d/index.html?v=307",
     sog: "splats/windsor-castle.splat?v=134",
     ply: "splats/windsor-castle.ply?v=134",
     orbit: "90deg 75deg auto",
@@ -23,11 +27,11 @@ window.COLLECTION = [
     date: "Mid 19th century",
     material: "Carved and painted timber",
     launched: "1858",
-    blurb: "A first rate ship of the line, later converted to steam and renamed HMS Cambridge, serving as a gunnery training ship at Devonport.",
-    detail: "The carved figurehead once led the vessel's bow, a symbol of royal identity and national confidence.",
+    blurb: "A first rate wooden warship converted to steam before launch at Pembroke in 1858, renamed HMS Cambridge in 1869, and serving at Devonport as the Royal Navy gunnery school until 1907.",
+    detail: "This figurehead of Queen Victoria comes from HMS Windsor Castle, launched at Pembroke in 1858 and conserved by Hugh Harrison Conservation. Built of oak and larger than HMS Victory, the ship was broken up at Falmouth in 1908.",
     bowMount: "Carved from English oak with gold leaf regalia, this four metre portrait of young Queen Victoria was bolted to the towering stem knee directly beneath the bowsprit.",
-    shipStory: "Launched at Pembroke Dockyard in September 1858 as a 120 gun three decker ship of the line, she was later converted to steam, renamed HMS Cambridge in 1869, and moored in Plymouth's Hamoaze as a gunnery training ship for over thirty years.",
-    narration: "That is young Queen Victoria herself, holding a real gold leaf Royal Orb! As HMS Cambridge, this mammoth 116 gun three decker was Plymouth's famous floating gunnery school for over 30 years, training generations of Royal Navy sailors to fire giant naval cannons."
+    shipStory: "Laid down as the 116 gun sailing warship Victoria and renamed HMS Windsor Castle in 1855, she was converted to screw steam before launch at Pembroke in 1858. Cut down for stability to 102 guns, she was rearmed with 97 guns in 1862. Renamed HMS Cambridge in 1869, she became the Devonport gunnery school, joined by a bridge to HMS Calcutta, until it moved ashore in 1907. She was broken up at Falmouth in 1908.",
+    narration: "This figurehead of Queen Victoria comes from HMS Windsor Castle, launched at Pembroke in eighteen fifty eight. Begun for sail, she was converted to steam before launch. She was eighteen feet longer on the gun deck and more than eight feet wider than HMS Victory. On ships like her, sailors ate at tables between the guns, while low in the hold sat a John Penn trunk engine. Renamed HMS Cambridge in eighteen sixty nine, she served as the Devonport gunnery school before being broken up at Falmouth in nineteen oh eight. Now come aboard and look inside."
   },
   {
     id: "royal-william",

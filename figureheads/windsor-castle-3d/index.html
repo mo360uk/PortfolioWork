@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HMS Windsor Castle in 3D · Plymouth Chronicles · Mo360 Immersive Studio</title>
+<link rel="icon" href="../favicon.ico">
+<meta name="description" content="Explore HMS Windsor Castle in 3D: the rebuilt ship, five floors inside with her guns and engine, and a full cutaway.">
+<style>
+:root{color-scheme:dark;--ink:#f3ead8;--gilt:#e0b45c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d2230;color:var(--ink);font:16px/1.5 Georgia,serif}
+#view{position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,#3a6278,#173445 55%,#0a1b27)}
+canvas{display:block;touch-action:none}
+header{position:fixed;top:0;left:0;right:0;padding:18px 20px 34px;pointer-events:none;background:linear-gradient(#0a1b27e6 55%,#0a1b2700)}
+h1{margin:0;font-size:clamp(24px,5vw,38px);line-height:1.05;font-weight:400}
+header p{margin:6px 0 0;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px}
+button{min-height:44px;padding:0 15px;border:1px solid var(--gilt);border-radius:4px;background:#0a1b27d9;color:var(--ink);font:inherit;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--gilt);color:#14202a}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ver{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;pointer-events:auto}
+[hidden]{display:none!important}
+#go{border-width:2px}
+#ev{margin-left:18px}
+#back,#ev{display:inline-block;padding:4px 0 8px;color:var(--gilt);font-size:14px;pointer-events:auto}
+#back:focus-visible,#ev:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#walk{position:fixed;right:14px;bottom:134px;display:flex;flex-direction:column;gap:8px}
+#walk button{width:58px;height:58px;padding:0;font-size:24px;touch-action:none;user-select:none;-webkit-user-select:none}
+#facts{pointer-events:auto;margin-top:10px;max-width:46ch;font-size:14px}
+#facts summary{cursor:pointer;min-height:32px;color:var(--gilt)}
+#facts p{margin:4px 0;background:#0a1b27d9;padding:6px 10px;border-radius:4px}
+#msg{position:fixed;inset:45% 20px auto;text-align:center;font-size:18px}
+</style></head><body>
+<div id="view"></div>
+<header><a id="back" href="../index.html?v=307#windsor-castle">&#8592; Plymouth Chronicles</a><a id="ev" href="evidence.html">Evidence and sources</a><h1>HMS Windsor Castle</h1><p id="about">Rebuilt from her 1858 picture. Boats, anchors and wear follow Navy ships of the time.</p><div id="ver" role="group" aria-label="Version"><button data-k="full" aria-pressed="true">New ship</button><button data-k="photo" aria-pressed="false">Scan version</button><button id="go">Look inside</button></div><details id="facts" hidden><summary>What is real here?</summary><p id="known"></p><p id="guess"></p></details></header>
+<p id="msg" role="status">Loading the ship</p>
+<div id="walk" hidden><button data-w="1" aria-label="Walk forward">&#9650;</button><button data-w="-1" aria-label="Walk back">&#9660;</button></div>
+<nav aria-label="Floors" id="floors" hidden><button data-f="upper">Upper guns</button><button data-f="middle">Middle guns</button><button data-f="lower">Lower guns</button><button data-f="orlop">Orlop</button><button data-f="hold">Engine</button><button data-f="cut">Cutaway</button><button id="spot">Next spot</button><button id="leave">Back outside</button></nav>
+<nav aria-label="Views" id="views">
+<button data-v="whole">Whole ship</button><button data-v="queen">Figurehead</button><button data-v="side">Side</button><button data-v="close">Close up</button><button data-v="stern">Stern</button><button data-v="deck">Deck</button><button id="spin" aria-pressed="false">Spin</button>
+</nav>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+// Textures load through <img>: the page's security policy blocks fetch() of blob addresses.
+window.createImageBitmap = undefined;
+const $ = id => document.getElementById(id), msg = $('msg'), host = $('view');
+try {
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, .01, 60);
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.24;
+  host.append(renderer.domElement);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+  scene.environmentIntensity = .72;
+  scene.add(new THREE.HemisphereLight(0xeef5fc, 0x33424d, 1.15));
+  const key = new THREE.DirectionalLight(0xfff0d4, 2.75); key.position.set(3, 4, 4); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xbfdcec, 1.2); fill.position.set(-4, 2, -3); scene.add(fill);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.enablePan = true; controls.minDistance = .25; controls.maxDistance = 14; controls.autoRotateSpeed = 1.2;
+
+  let version = 'full', ship, hull, queen, current = 'whole', move = null;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const spin = on => { controls.autoRotate = on; $('spin').setAttribute('aria-pressed', on); };
+  // Direction to look from (bow points along +z), and which box to frame.
+  const dirs = {whole: [1, .22, 1.15], queen: [.75, .1, 1], side: [1, .06, 0], stern: [.55, .12, -1], deck: [.75, .8, -.75], close: [1, .06, .55]};
+  function goal(name) {
+    if (name === 'close') { const target = V(.16, -.02, .12); return {pos: target.clone().addScaledVector(new THREE.Vector3(...dirs.close).normalize(), .72), target}; }
+    const box = name === 'queen' ? queen : name === 'deck' ? hull : ship, dir = new THREE.Vector3(...dirs[name]).normalize();
+    const target = box.getCenter(new THREE.Vector3());
+    const right = new THREE.Vector3(0, 1, 0).cross(dir).normalize(), up = dir.clone().cross(right);
+    const ty = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * .76, tx = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect * .92;
+    let dist = 0;
+    for (let i = 0; i < 8; i++) {
+      const p = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(target);
+      dist = Math.max(dist, p.dot(dir) + Math.max(Math.abs(p.dot(right)) / tx, Math.abs(p.dot(up)) / ty));
+    }
+    dist *= {whole: version === 'photo' ? 1 : .8, queen: 1.1, side: 1, stern: .9, deck: .72}[name];
+    return {pos: target.clone().addScaledVector(dir, dist), target};
+  }
+  function go(name, instant) {
+    current = name; const g = goal(name);
+    if (instant || still) { camera.position.copy(g.pos); controls.target.copy(g.target); move = null; }
+    else move = {g, p: camera.position.clone(), t: controls.target.clone(), at: performance.now()};
+  }
+  function size() {
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+    if (ship && current && !floor) go(current, true);
+  }
+  new ResizeObserver(size).observe(host); size();
+  controls.addEventListener('start', () => { move = null; current = null; });
+  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (ship) { spin(false); go(b.dataset.v); } });
+  $('spin').onclick = () => spin(!controls.autoRotate);
+
+  // Keep the camera outside the hull: half widths measured from the model, rows along z, columns up y.
+  const HY = [-.26, -.2, -.14, -.08, -.02, .04, .1, .15], HZ0 = -.84, HZ = .12, HW = [
+    [0, 0, 0, 0, 0, 0, 0, 0.021], [0.021, 0.032, 0.064, 0.096, 0.128, 0.128, 0.118, 0.107], [0.032, 0.086, 0.118, 0.155, 0.155, 0.147, 0.132, 0.123], [0.035, 0.122, 0.166, 0.179, 0.174, 0.162, 0.148, 0.138], [0.039, 0.133, 0.18, 0.195, 0.188, 0.174, 0.159, 0.148], [0.041, 0.148, 0.197, 0.207, 0.196, 0.179, 0.163, 0.157], [0.043, 0.157, 0.208, 0.218, 0.206, 0.187, 0.169, 0.166], [0.044, 0.163, 0.214, 0.225, 0.211, 0.192, 0.172, 0.168], [0.044, 0.164, 0.215, 0.225, 0.213, 0.192, 0.172, 0.168], [0.043, 0.157, 0.208, 0.22, 0.208, 0.189, 0.172, 0.166], [0.039, 0.143, 0.192, 0.207, 0.199, 0.185, 0.17, 0.166], [0.007, 0.096, 0.146, 0.17, 0.174, 0.17, 0.163, 0.159], [0.005, 0.032, 0.075, 0.103, 0.128, 0.136, 0.139, 0.147], [0, 0, 0, 0.011, 0.021, 0.032, 0.083, 0.107], [0, 0, 0, 0, 0, 0.013, 0.013, 0.013]];
+  const GAP = .045;
+  const inHull = p => [-GAP, 0, GAP].some(d => atSection(p.x, p.y, p.z + d));
+  function atSection(x, y, z) {
+    if (y > .215 || y < -.32) return false;
+    const r = (z - HZ0) / HZ; if (r < 0 || r > 14) return false;
+    const i = Math.min(13, Math.floor(r)), f = r - i; let j = 0; while (j < 6 && y > HY[j + 1]) j++;
+    const g = THREE.MathUtils.clamp((y - HY[j]) / (HY[j + 1] - HY[j]), 0, 1);
+    const w = k => HW[k][j] * (1 - g) + HW[k][j + 1] * g, half = w(i) * (1 - f) + w(i + 1) * f;
+    return half > .004 && Math.abs(x) < half + GAP;
+  }
+  const out = new THREE.Vector3();
+  function keepOutside() {
+    if (version === 'photo' || !inHull(camera.position)) return;
+    out.subVectors(camera.position, controls.target); if (out.lengthSq() < 1e-8) out.set(1, 0, 0); out.normalize();
+    for (let n = 0; n < 400 && inHull(camera.position); n++) camera.position.addScaledVector(out, .005);
+    camera.lookAt(controls.target);
+  }
+
+  const about = {full: 'Rebuilt from her 1858 picture. Boats, anchors and wear follow Navy ships of the time.', photo: 'Early 3D scan test, made from AI generated views based on her 1858 picture.'};
+  const ready = {}, V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const progress = p => { msg.textContent = p < 100 ? `Loading ${Math.round(p)}%` : 'Building the ship'; };
+  async function loadBuilt(file, k, bytes) {
+    const draco = new DRACOLoader().setDecoderPath('draco/').setDecoderConfig({type: 'js'});
+    const {scene: node} = await new GLTFLoader().setDRACOLoader(draco).loadAsync(file, e => version === k && progress(Math.min(100, e.loaded / bytes * 100)));
+    scene.add(node); node.updateMatrixWorld(true);
+    node.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) for (const t of ['map', 'normalMap', 'roughnessMap']) if (m[t]) m[t].anisotropy = 8; });
+    return {node, hull: new THREE.Box3(V(-.21, -.27, -.8), V(.21, .2, .76)), ship: new THREE.Box3().setFromObject(node), queen: new THREE.Box3().setFromObject(node.getObjectByName('Queen_Victoria_Figurehead'), true)};
+  }
+  async function loadPhoto(file = 'photo.glb', k = 'photo') {
+    const {scene: node} = await new GLTFLoader().loadAsync(file, e => version === k && progress(Math.min(100, e.loaded / (e.total || 7e6) * 100)));
+    // The light is already in the photos, so show them as they are.
+    node.traverse(o => { if (o.isMesh) { const map = o.material.map; map.anisotropy = 8; o.material = new THREE.MeshBasicMaterial({map, toneMapped: false}); } });
+    // The existing Queen Victoria figurehead model, unchanged: only turned, sized and placed on the bow.
+    const {scene: q} = await new GLTFLoader().loadAsync('queen.glb'), fig = new THREE.Group();
+    q.position.sub(new THREE.Box3().setFromObject(q, true).getCenter(V(0, 0, 0)));
+    const turn = new THREE.Group(); turn.add(q); turn.rotation.y = -Math.PI / 2; fig.add(turn);
+    fig.scale.setScalar(.0275); fig.rotation.x = .2; fig.position.set(0, .088, .868);
+    const whole = new THREE.Group(); whole.add(node, fig);
+    if (k === 'full') {
+      const draco = new DRACOLoader().setDecoderPath('draco/').setDecoderConfig({type: 'js'});
+      whole.add((await new GLTFLoader().setDRACOLoader(draco).loadAsync('rig.glb')).scene);
+    }
+    whole.visible = false; scene.add(whole); whole.updateMatrixWorld(true);
+    return {node: whole, hull: new THREE.Box3().setFromObject(node), ship: new THREE.Box3().setFromObject(whole), queen: new THREE.Box3().setFromObject(fig, true)};
+  }
+  async function show(k) {
+    version = k; renderer.toneMapping = k === 'full' ? THREE.LinearToneMapping : THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = k === 'full' ? .78 : 1.24;
+    $('about').textContent = about[k];
+    document.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+    for (const n in ready) if (ready[n].node) ready[n].node.visible = false;
+    ship = null; msg.hidden = false; progress(0);
+    try {
+      ready[k] ??= {job: ({full: () => loadBuilt('../ships3d/HMS_Windsor_Castle_Full_Ship.glb?v=307', 'full', 9442320), photo: () => loadPhoto()})[k]()};
+      const r = await ready[k].job; Object.assign(ready[k], r);
+      r.node.visible = version === k;
+      if (version !== k) return;
+      ship = r.ship; hull = r.hull || r.ship; queen = r.queen; msg.hidden = true; go(current || 'whole', true);
+    } catch (e) { console.error(e); delete ready[k]; if (version === k) msg.textContent = 'This version could not load. Please refresh the page.'; }
+  }
+  document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => show(b.dataset.k));
+  // ---- Inside the ship ----
+  const ST = {"upper":{"s":[[[-0.0585,0.06782,-0.36],[-0.045,0.06735,0.35]],[[0.0585,0.06958,0.26],[0.04125,0.06359,-0.38]],[[-0.0165,0.07331,-0.555],[0.01125,0.07288,-0.675]]],"b":[[-0.0675,0.04916,-0.49],[0.0675,0.10153,0.56]],"l":[[0.07125,0.10664,0.46],[0.07125,0.09894,0.22],[0.07125,0.0974,-0.06],[0.07125,0.09594,-0.3],[0.0315,0.13344,-0.56],[-0.07125,0.10664,0.46],[-0.07125,0.09894,0.22],[-0.07125,0.0974,-0.06],[-0.07125,0.09594,-0.3],[-0.0315,0.13344,-0.56]]},"middle":{"s":[[[-0.0615,0.01879,-0.34],[-0.04875,0.01899,0.35]],[[0.0615,0.02218,0.3],[0.045,0.0138,-0.32]],[[0.0,0.02338,-0.505],[0.0,0.02356,-0.645]]],"b":[[-0.07125,0.00038,-0.46],[0.07125,0.01763,0.56]],"l":[[0.07125,0.02493,0.46],[0.07125,0.01741,0.22],[0.07125,0.01387,-0.06],[0.07125,0.01536,-0.3],[0.0315,0.02241,-0.56],[-0.07125,0.02493,0.46],[-0.07125,0.01741,0.22],[-0.07125,0.01387,-0.06],[-0.07125,0.01536,-0.3],[-0.0315,0.02241,-0.56]]},"lower":{"s":[[[-0.06375,-0.03131,-0.34],[-0.051,-0.03264,0.35]],[[0.06375,-0.03057,0.24],[0.0465,-0.03628,-0.32]],[[0.0,-0.02558,-0.545],[0.0,-0.02765,-0.625]]],"b":[[-0.0735,-0.05004,-0.5],[0.0735,-0.03279,0.54]],"l":[[0.07125,-0.02722,0.46],[0.07125,-0.03363,0.22],[0.07125,-0.0364,-0.06],[0.07125,-0.03467,-0.3],[0.0315,-0.02786,-0.56],[-0.07125,-0.02722,0.46],[-0.07125,-0.03363,0.22],[-0.07125,-0.0364,-0.06],[-0.07125,-0.03467,-0.3],[-0.0315,-0.02786,-0.56]]},"orlop":{"s":[[[-0.036,-0.08421,-0.295],[0.01875,-0.0864,-0.425]],[[-0.04125,-0.08527,0.08],[0.0,-0.08851,-0.32]],[[0.0,-0.08026,0.34],[0.0,-0.07912,0.52]]],"b":[[-0.04875,-0.10254,-0.45],[0.04875,-0.08529,0.52]],"l":[[0.0195,-0.08048,0.42],[0.039,-0.08783,0.08],[0.039,-0.08674,-0.3],[0.0195,-0.0812,-0.53],[-0.0195,-0.08048,0.42],[-0.039,-0.08783,0.08],[-0.039,-0.08674,-0.3],[-0.0195,-0.0812,-0.53]]},"hold":{"s":[[[-0.0465,-0.21027,-0.168],[0.01125,-0.21814,-0.08]],[[0.0,-0.21027,0.005],[0.0,-0.21814,0.155]],[[-0.01875,-0.21027,0.345],[0.01125,-0.21726,0.44]]],"b":[[-0.03375,-0.22714,-0.46],[0.03375,-0.13817,0.44]],"l":[[0.0225,-0.13762,0.38],[0.03,-0.14416,0.01],[0.04125,-0.14427,-0.14],[0.01875,-0.14178,-0.34],[-0.0225,-0.13762,0.38],[-0.03,-0.14416,0.01],[-0.04125,-0.14427,-0.14],[-0.01875,-0.14178,-0.34],[0.0,-0.14585,0.228]]}}, FT = .0075, PRE = {upper: 'Upper', middle: 'Middle', lower: 'Lower', orlop: 'Orlop', hold: 'Hold'};
+  const NAMES = {upper: 'Upper gun deck', middle: 'Middle gun deck', lower: 'Lower gun deck', orlop: 'Orlop deck, below the waterline', hold: 'Engine room and hold', cut: 'Cutaway, all five floors'};
+  const FACTS = {
+    upper: ['30 guns, 32 pounders. White inside, the Navy rule from about 1840. Kitchen and sick bay forward, cabins aft, as in an 1867 Navy dictionary.', 'Ceiling height, exact places of rooms, stove shape and gun length.'],
+    middle: ['30 guns, 32 pounders. Crew ate between the guns. Bare scrubbed decks.', 'Deck height, table shape, and the wardroom aft, which is copied from HMS Victory.'],
+    lower: ['30 shell guns of 8 inch bore, 9 ft long. Hammocks hung 14 inches apart. Gunroom aft.', 'Deck height, beam sizes and where the hammocks hang.'],
+    orlop: ['Store rooms of the carpenter, gunner and boatswain, the cockpit near the after hatch, and a tin lined bread room aft, as in books of the time.', 'Room sizes and exact places.'],
+    hold: ['A John Penn trunk engine of 500 nominal horsepower. Hold 23 ft 9 in deep.', 'Her own engine sizes are not known. These follow HMS Agamemnon, same maker and type. The number of boilers, the coal bunkers and all places along the hold are estimates from other Navy steamers.'],
+    cut: ['Gun ports, gun numbers, length, width and depth follow the records.', 'Heights between decks and most room places, until her 1871 deck plans are seen.']};
+  let inside = null, floor = null, spotN = 0, yaw = 0, pitch = 0, walking = 0, boxes = [];
+  const lamps = Array.from({length: 2}, () => { const l = new THREE.PointLight(0xffd2a0, 0, .45, 1.5); l.visible = false; scene.add(l); return l; });
+  const debug = window.__ship = {scene, camera, get floor() { return floor; }, set(f, i) { setFloor(f); if (f !== 'cut') stand(i); lampsNear(); }, time(n = 12) { const g = renderer.getContext(), px = new Uint8Array(4), t = performance.now(); for (let i = 0; i < n; i++) { renderer.render(scene, camera); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); } return ((performance.now() - t) / n).toFixed(1); }, get boxes() { return boxes; }, look(a, b) { yaw = a; pitch = b; }, calls: () => renderer.info.render};
+  // Darkness below the open hatches.
+  const below = new THREE.Mesh(new THREE.PlaneGeometry(.2, 1.1), new THREE.MeshBasicMaterial({color: 0x15110d})); below.rotation.x = -Math.PI / 2; below.visible = false; scene.add(below);
+  const hemi = scene.children.find(o => o.isHemisphereLight), sky = new THREE.Color(0xcfdfe8), ray = new THREE.Raycaster();
+  async function loadInside() {
+    const {scene: node} = await new GLTFLoader().loadAsync('inside.glb', e => progress(Math.min(100, e.loaded / 10772104 * 100)));
+    node.traverse(o => { if (o.isMesh && /^glass/i.test(o.material.name)) { o.material.transparent = true; o.material.opacity = .28; o.material.depthWrite = false; o.material.color.set(0xe8f2f5); } });
+    node.updateMatrixWorld(true);
+    const root = new THREE.Group(), floors = {}, sets = new Map();
+    for (const k in PRE) { floors[k] = new THREE.Group(); floors[k].userData.obst = []; root.add(floors[k]); }
+    node.traverse(o => {
+      if (!o.isMesh) return;
+      let top = o; while (top.parent && !/^(Upper|Middle|Lower|Orlop|Hold)_/.test(top.name)) top = top.parent;
+      let part = top.name; for (let p = top; p; p = p.parent) if (/^(Upper|Middle|Lower|Orlop|Hold)_/.test(p.name)) part = p.name;
+      const k = Object.keys(PRE).find(f => part.startsWith(PRE[f] + '_')); if (!k) return;
+      const id = [k, part, o.geometry.uuid, o.material.uuid, o.matrixWorld.determinant() < 0, /_port_/.test(o.name + (o.parent ? o.parent.name : ''))].join();
+      if (!sets.has(id)) sets.set(id, {k, part, o, name: o.parent && o.parent !== top ? o.parent.name : o.name, m: []});
+      sets.get(id).m.push(o.matrixWorld.clone());
+      if (/_Fittings_|_Machinery/.test(part)) { const b = new THREE.Box3().setFromObject(o); floors[k].userData.obst.push(b); }
+    });
+    for (const s of sets.values()) {
+      let mesh;
+      if (s.m.length > 1 && s.m[0].determinant() > 0) { mesh = new THREE.InstancedMesh(s.o.geometry, s.o.material, s.m.length); s.m.forEach((m, i) => mesh.setMatrixAt(i, m)); mesh.computeBoundingSphere(); floors[s.k].add(mesh); }
+      else for (const m of s.m) { mesh = new THREE.Mesh(s.o.geometry, s.o.material); mesh.matrixAutoUpdate = false; mesh.matrix.copy(m); mesh.userData = {part: s.part, small: false, portside: /_port_/.test(s.o.name + s.name)}; floors[s.k].add(mesh); }
+      mesh.userData = {part: s.part, portside: /_port_/.test(s.o.name + s.name), small: /Grommet|Kid|Bucket|Bottle|Rammer|Stool|Lantern|ShellBox/i.test(s.o.name + s.name)};
+      for (const t of ['map', 'normalMap', 'roughnessMap']) if (s.o.material[t]) s.o.material[t].anisotropy = 8;
+    }
+    root.visible = false; scene.add(root); return {root, floors};
+  }
+  const deckOf = k => inside.floors[k].children.filter(o => /_(Deck|Floor)$/.test(o.userData.part));
+  function ground(x, z, from) { ray.set(V(x, from, z), V(0, -1, 0)); ray.far = .12; const h = ray.intersectObjects(deckOf(floor), false)[0]; return h ? h.point.y : null; }
+  const blocked = (x, y, z, list = boxes) => list.some(b => x > b.min.x - .006 && x < b.max.x + .006 && z > b.min.z - .006 && z < b.max.z + .006 && b.min.y < y + .002 && b.max.y > y - 3.6 * FT);
+  const EYE = 4.6 * FT;
+  for (const f of ['upper', 'middle', 'lower']) { const y = ST[f].s[0][0][1]; ST[f].s = [[[-.05, y, -.2], [-.15, y - .012, -.02]], [[.05, y, .3], [.15, y - .012, .12]], [[-.048, y, -.3], [-.055, y - .008, .3]], ST[f].s[2]]; }
+  ST.upper.s[3] = [[.045, .073, -.53], [-.04, .068, -.68]];
+  ST.hold.s = [[[-.088, -.15, -.176], [.03, -.215, -.05], 1], [[0, -.2, .003], [0, -.215, .2]], [[.002, -.168, .336], [.02, -.232, .43], 1]];
+  function stand(i) {
+    const [p, t, high] = ST[floor].s[i % ST[floor].s.length]; camera.position.set(...p);
+    const gy = ground(p[0], p[2], p[1]), d = V(...t).sub(camera.position); if (gy !== null && !high) camera.position.y = gy + EYE; yaw = Math.atan2(-d.x, -d.z); pitch = Math.atan2(d.y, Math.hypot(d.x, d.z));
+    const q = camera.position; boxes = inside.floors[floor].userData.obst; boxes = boxes.filter(b => !blocked(q.x, q.y, q.z, [b]));
+  }
+  function lampsNear() {
+    const L = floor === 'cut' ? [] : ST[floor].l.map(p => V(...p)).sort((a, b) => a.distanceToSquared(camera.position) - b.distanceToSquared(camera.position));
+    lamps.forEach((l, i) => { l.visible = !!L[i]; if (L[i]) { l.position.copy(L[i]); l.intensity = floor === 'orlop' || floor === 'hold' ? .0045 : .0022; } });
+  }
+  // Cutaway: slice the ship just port of the centreline, so every floor shows.
+  const knife = new THREE.Plane(V(-1, 0, 0), .014); renderer.localClippingEnabled = true;
+  function slice(o, on) {
+    o.userData.whole ??= o.material;
+    if (on && !o.userData.cut) o.userData.cut = [].concat(o.userData.whole).map(m => { const c = m.clone(); c.clippingPlanes = [knife]; c.side = THREE.DoubleSide; return c; });
+    o.material = on ? (Array.isArray(o.userData.whole) ? o.userData.cut : o.userData.cut[0]) : o.userData.whole;
+  }
+  function sliceShip(on) {
+    const r = ready.full; if (!r || !r.node) return; r.node.visible = on;
+    r.node.traverse(o => { if (o.isMesh && !/Queen|figure/i.test(o.name + (o.parent ? o.parent.name : ''))) slice(o, on); });
+  }
+  function setFloor(f) {
+    sliceShip(f === 'cut');
+    floor = f; spotN = 0; walking = 0;
+    for (const k in inside.floors) { const F = inside.floors[k]; F.visible = f === 'cut' || f === k; F.children.forEach(o => {
+      const part = o.userData.part, cutOn = f === 'cut'; o.visible = !cutOn || !(o.userData.small || o.userData.portside || /Fittings_Port$/.test(part));
+      if (/_(Structure_\w+|Deck|Ceiling)$/.test(part)) slice(o, cutOn);
+    }); }
+    document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+    $('about').textContent = NAMES[f]; $('known').textContent = 'From records: ' + FACTS[f][0]; $('guess').textContent = 'Best estimate: ' + FACTS[f][1];
+    below.visible = ['upper', 'middle', 'lower'].includes(f); if (below.visible) below.position.y = ST[f].s[0][0][1] - 11 * FT;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, f === 'cut' ? 2 : 1.5));
+    const cut = f === 'cut', dark = f === 'orlop' || f === 'hold';
+    $('walk').hidden = $('spot').hidden = cut; controls.enabled = cut;
+    camera.near = cut ? .01 : .0012; camera.fov = cut ? 35 : camera.aspect < 1 ? 78 : 62; camera.updateProjectionMatrix();
+    scene.background = cut ? null : dark ? new THREE.Color(0x0b0a09) : sky;
+    scene.environmentIntensity = cut ? .8 : dark ? .75 : .6; hemi.intensity = cut ? 1.3 : dark ? 1.25 : 1.9; key.intensity = cut ? 2.2 : dark ? .15 : .55; fill.intensity = cut ? 1 : dark ? .1 : .35;
+    if (cut) { const w = camera.aspect; controls.target.set(0, -.05, 0); camera.position.set(1, .2, .3).normalize().multiplyScalar(Math.max(1.9, 1.72 / (2 * Math.tan(.305) * w))).add(controls.target); }
+    else { boxes = inside.floors[f].userData.obst; stand(0); }
+    lampsNear();
+  }
+  async function enter() {
+    if (!ship) return;
+    spin(false); move = null; msg.hidden = false; progress(0); $('go').disabled = true;
+    try {
+      inside ??= await loadInside();
+      for (const n in ready) if (ready[n].node) ready[n].node.visible = false;
+      inside.root.visible = true; $('ver').hidden = $('views').hidden = true; $('floors').hidden = $('facts').hidden = false;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15; setFloor('lower'); msg.hidden = true;
+    } catch (e) { console.error(e); msg.textContent = 'The inside could not load. Please refresh the page.'; }
+    $('go').disabled = false;
+  }
+  function leave() {
+    below.visible = false; renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); sliceShip(false); floor = null; walking = 0; inside.root.visible = false; lamps.forEach(l => l.visible = false); scene.background = null; controls.enabled = true;
+    camera.near = .01; camera.fov = 35; camera.updateProjectionMatrix(); scene.environmentIntensity = .72; hemi.intensity = 1.15; key.intensity = 2.75; fill.intensity = 1.2;
+    $('ver').hidden = $('views').hidden = false; $('floors').hidden = $('facts').hidden = $('walk').hidden = true; current = 'whole'; show(version);
+  }
+  $('go').onclick = enter; $('leave').onclick = leave; $('spot').onclick = () => { stand(++spotN); lampsNear(); };
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => setFloor(b.dataset.f));
+  document.querySelectorAll('[data-w]').forEach(b => { b.onpointerdown = e => { e.preventDefault(); walking = +b.dataset.w; }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => walking = 0; b.oncontextmenu = e => e.preventDefault(); });
+  addEventListener('keydown', e => { if (!floor || floor === 'cut') return; const d = {ArrowUp: 1, w: 1, ArrowDown: -1, s: -1}[e.key]; if (d) { walking = d; e.preventDefault(); } if (e.key === 'ArrowLeft') yaw += .08; if (e.key === 'ArrowRight') yaw -= .08; });
+  addEventListener('keyup', e => { if (['ArrowUp', 'ArrowDown', 'w', 's'].includes(e.key)) walking = 0; });
+  let drag = null; const cv = renderer.domElement;
+  cv.addEventListener('pointerdown', e => { if (floor && floor !== 'cut') { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); } });
+  cv.addEventListener('pointermove', e => { if (!drag) return; yaw += (e.clientX - drag[0]) * .0045; pitch = THREE.MathUtils.clamp(pitch + (e.clientY - drag[1]) * .0045, -1.2, 1.2); drag = [e.clientX, e.clientY]; });
+  cv.addEventListener('pointerup', () => drag = null); cv.addEventListener('pointercancel', () => drag = null);
+  let last = 0;
+  function stepInside(now) {
+    const dt = Math.min(.2, (now - last) / 1000); last = now;
+    if (walking) {
+      const v = walking * 7 * FT * dt, [a, b] = ST[floor].b, p = camera.position;
+      const nx = THREE.MathUtils.clamp(p.x - Math.sin(yaw) * v, Math.min(a[0], p.x), Math.max(b[0], p.x)), nz = THREE.MathUtils.clamp(p.z - Math.cos(yaw) * v, Math.min(a[2], p.z), Math.max(b[2], p.z));
+      if (!blocked(nx, p.y, p.z)) p.x = nx; if (!blocked(p.x, p.y, nz)) p.z = nz;
+      const g = ground(p.x, p.z, p.y); if (g !== null) p.y += THREE.MathUtils.clamp(g + EYE - p.y, -.001, .001);
+      lampsNear();
+    }
+    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+  }
+  if (/[?&]from=story/.test(location.search)) $('back').href = '../story.html#windsor-castle';
+  show('full').then(() => { if (location.hash === '#inside') enter(); });
+  renderer.setAnimationLoop(now => {
+    if (floor && floor !== 'cut') { stepInside(now); renderer.render(scene, camera); return; }
+    if (move) {
+      const k = Math.min(1, (performance.now() - move.at) / 1200), s = k * k * (3 - 2 * k);
+      camera.position.lerpVectors(move.p, move.g.pos, s); controls.target.lerpVectors(move.t, move.g.target, s);
+      if (k === 1) move = null;
+    }
+    controls.update(); if (!floor) keepOutside(); renderer.render(scene, camera);
+  });
+} catch (e) { console.error(e); msg.textContent = 'This browser could not start the 3D view.'; }
+</script></body></html>
