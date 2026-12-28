@@ -2,182 +2,576 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The evidence behind HMS Windsor Castle in 3D</title>
 <link rel="icon" href="../favicon.ico">
 <meta name="description" content="Sources, historical records, and honest gaps behind the 3D reconstruction of HMS Windsor Castle by Mo360 Immersive Studio.">
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#0d2230;
-  --panel:#0a1b27;
-  --ink:#f3ead8;
-  --muted:#d4c8b0;
-  --gilt:#e0b45c;
-  --line:rgba(224,180,92,0.34);
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('fonts/bebas-neue-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
-*{box-sizing:border-box}
-html,body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font:16px/1.65 Georgia,serif;
-  overflow-x:hidden;
+@font-face {
+  font-family: 'DM Sans';
+  src: url('fonts/dm-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
-main{
-  max-width:760px;
-  margin:0 auto;
-  padding:20px 18px 52px;
+@font-face {
+  font-family: 'DM Sans';
+  src: url('fonts/dm-sans-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
-a{
-  color:var(--gilt);
-  text-underline-offset:3px;
-  overflow-wrap:anywhere;
-  word-break:break-word;
+@font-face {
+  font-family: 'DM Sans';
+  src: url('fonts/dm-sans-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
-a:focus-visible{
-  outline:3px solid #fff;
-  outline-offset:2px;
+@font-face {
+  font-family: 'Space Mono';
+  src: url('fonts/space-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
-.top-nav{
-  margin:0 0 14px;
-  font-size:15px;
+@font-face {
+  font-family: 'Space Mono';
+  src: url('fonts/space-mono-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
-.draft-note{
-  margin:0 0 18px;
-  padding:9px 12px;
-  background:var(--panel);
-  border-left:3px solid var(--gilt);
-  border-radius:4px;
-  color:var(--muted);
-  font-size:14px;
+
+:root {
+  color-scheme: dark;
+  --bg: #060E1B;
+  --surface: #0B192E;
+  --surface-2: #122643;
+  --card-navy: #0E1F38;
+  --thumb-well: #142A4A;
+  --ochre: #C87D28;
+  --ochre-bright: #D4943A;
+  --ochre-soft: rgba(200, 125, 40, 0.22);
+  --ochre-border: rgba(212, 148, 58, 0.5);
+  --white: #f4f7fb;
+  --muted: #a8bdd6;
+  --line: rgba(120, 170, 235, 0.24);
+  --top-h: 52px;
 }
-h1{
-  margin:0 0 10px;
-  font-size:clamp(26px,5.5vw,38px);
-  line-height:1.15;
-  font-weight:400;
+
+* {
+  box-sizing: border-box;
 }
-.intro{
-  margin:0 0 28px;
-  color:var(--muted);
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
 }
-section{
-  margin:0 0 32px;
-  padding-top:18px;
-  border-top:1px solid var(--line);
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
 }
-h2{
-  margin:0 0 12px;
-  font-size:clamp(20px,4vw,25px);
-  line-height:1.25;
-  font-weight:400;
-  color:var(--gilt);
+
+a {
+  color: var(--ochre-bright);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
-h3{
-  margin:18px 0 8px;
-  font-size:18px;
-  line-height:1.3;
-  font-weight:400;
-  color:var(--ink);
+
+a:hover {
+  color: var(--white);
 }
-p{
-  margin:0 0 12px;
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
 }
-ul,ol{
-  margin:0 0 14px;
-  padding-left:22px;
+
+/* Slim top bar matching page.html */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  min-height: calc(var(--top-h) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 12px 0;
+  background: rgba(6, 14, 27, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
 }
-li{
-  margin:0 0 8px;
+
+.topbar-inner {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
-.cite{
-  font-size:0.82em;
-  vertical-align:super;
-  line-height:0;
-  white-space:nowrap;
-  text-decoration:none;
-  margin-left:2px;
+
+#back,
+.top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ochre-border);
+  border-radius: 2px;
+  background: var(--card-navy);
+  color: var(--white);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
-.cite:hover{
-  text-decoration:underline;
+
+#back:hover,
+.top-btn:hover {
+  border-color: var(--ochre-bright);
+  background: var(--surface-2);
+  color: var(--ochre-bright);
 }
-.deck-card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:4px;
-  padding:14px 15px;
-  margin:0 0 14px;
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 16px 56px;
 }
-.deck-card h3{
-  margin-top:0;
-  color:var(--gilt);
+
+.draft-note {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--ochre-border);
+  border-left: 3px solid var(--ochre-bright);
+  border-radius: 2px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
 }
-.deck-card p:last-child{
-  margin-bottom:0;
+
+h1 {
+  margin: 0 0 12px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(32px, 8vw, 48px);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  color: var(--white);
 }
-.label{
-  font-weight:700;
-  color:var(--ink);
+
+.intro {
+  margin: 0 0 22px;
+  color: var(--muted);
 }
-table{
-  width:100%;
-  border-collapse:collapse;
-  margin:12px 0 16px;
-  background:var(--panel);
-  font-size:15px;
+
+/* Simple section jump list */
+.jump-nav {
+  margin: 0 0 28px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--ochre-border);
+  border-radius: 2px;
 }
-th,td{
-  padding:9px 10px;
-  border:1px solid var(--line);
-  text-align:left;
-  vertical-align:top;
+
+.jump-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-th{
-  color:var(--gilt);
-  font-weight:400;
+
+.jump-list li {
+  margin: 0;
+  max-width: 100%;
 }
-.sources li{
-  margin-bottom:10px;
-  font-size:14px;
-  line-height:1.55;
+
+.jump-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--card-navy);
+  border: 1px solid var(--ochre-border);
+  border-radius: 2px;
+  color: var(--white);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
 }
-.sources li:target{
-  background:rgba(224,180,92,0.14);
-  padding:4px 6px;
-  border-radius:4px;
+
+.jump-list a:hover {
+  border-color: var(--ochre-bright);
+  background: var(--surface-2);
+  color: var(--ochre-bright);
 }
-footer{
-  margin-top:34px;
-  padding-top:18px;
-  border-top:1px solid var(--line);
-  font-size:15px;
+
+section {
+  margin: 0 0 34px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--top-h) + env(safe-area-inset-top) + 20px);
 }
-.foot-links{
-  display:flex;
-  flex-wrap:wrap;
-  gap:16px;
-  margin:0 0 12px;
+
+h2 {
+  margin: 0 0 14px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(26px, 6vw, 34px);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  color: var(--ochre-bright);
 }
-.credit{
-  margin:0;
-  font-size:14px;
-  color:var(--muted);
+
+section:target > h2 {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--ochre-bright);
+  text-underline-offset: 6px;
 }
-@media (max-width:420px){
-  main{padding:16px 14px 40px}
-  table{font-size:13.5px}
-  th,td{padding:7px 7px}
+
+h3 {
+  margin: 0 0 10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(21px, 4.8vw, 25px);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  font-weight: 400;
+  color: var(--ochre-bright);
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+ul, ol {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+
+li {
+  margin: 0 0 10px;
+}
+
+ul li::marker {
+  color: var(--ochre-bright);
+}
+
+strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.cite {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78em;
+  font-weight: 700;
+  vertical-align: super;
+  line-height: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--ochre-bright);
+  padding: 6px 4px;
+  margin: -6px 0 -6px 1px;
+  border-radius: 2px;
+}
+
+.cite:hover {
+  background: var(--ochre-soft);
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.deck-card {
+  background: var(--card-navy);
+  border: 1px solid var(--ochre-border);
+  border-radius: 2px;
+  padding: 16px;
+  margin: 0 0 14px;
+}
+
+.deck-card p:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ochre-bright);
+  margin-right: 4px;
+}
+
+/* Table: navy panel on desktop, stacked cards on phone */
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 14px 0 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-navy);
+  border: 1px solid var(--ochre-border);
+  border-radius: 2px;
+  font-size: 16px;
+}
+
+th, td {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--surface);
+  color: var(--ochre-bright);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ochre-border);
+}
+
+@media (max-width: 560px) {
+  .table-wrap {
+    overflow-x: visible;
+  }
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+  table {
+    background: transparent;
+    border: 0;
+  }
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  tbody tr {
+    background: var(--card-navy);
+    border: 1px solid var(--ochre-border);
+    border-radius: 2px;
+    padding: 14px;
+    margin: 0 0 12px;
+  }
+  tbody tr:last-child {
+    margin-bottom: 0;
+  }
+  td {
+    border: 0;
+    padding: 6px 0;
+  }
+  td:first-child {
+    padding-top: 0;
+    padding-bottom: 8px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: 0.03em;
+    color: var(--ochre-bright);
+  }
+  td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}
+
+/* Sources list with clear :target highlight */
+.sources {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  counter-reset: src;
+}
+
+.sources li {
+  counter-increment: src;
+  position: relative;
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  background: var(--card-navy);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 15px;
+  line-height: 1.55;
+  scroll-margin-top: calc(var(--top-h) + env(safe-area-inset-top) + 20px);
+}
+
+.sources li::before {
+  content: "[" counter(src) "] ";
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ochre-bright);
+}
+
+.sources li a {
+  display: block;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 0 4px;
+}
+
+.sources li:target {
+  background: var(--ochre-soft);
+  border-color: var(--ochre-bright);
+  border-left: 3px solid var(--ochre-bright);
+  box-shadow: 0 0 0 1px var(--ochre-border);
+}
+
+footer {
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.foot-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--card-navy);
+  border: 1px solid var(--ochre-border);
+  border-radius: 2px;
+  color: var(--white);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.foot-links a:hover {
+  border-color: var(--ochre-bright);
+  background: var(--surface-2);
+  color: var(--ochre-bright);
+}
+
+.credit {
+  margin: 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (min-width: 760px) {
+  .topbar {
+    padding: env(safe-area-inset-top) 20px 0;
+  }
+  main {
+    padding: 28px 20px 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a id="back" href="index.html">&#8592; Back to the ship</a>
+    <a class="top-btn" href="#sources">Sources</a>
+  </div>
+</header>
+
 <main>
-  <p class="top-nav"><a href="index.html">&#8592; Back to the ship</a></p>
   <p class="draft-note">This is part of our ongoing research and will be updated as more evidence is found. Draft interpretation, pending curatorial review.</p>
 
   <h1>The evidence behind HMS Windsor Castle in 3D</h1>
   <p class="intro">This page sets out what comes from records of HMS Windsor Castle herself, what comes from other Royal Navy ships or general Navy practice of the time, and what has not yet been found. Prepared by Mo360 Immersive Studio.</p>
+
+  <nav class="jump-nav" aria-label="Sections">
+    <ul class="jump-list">
+      <li><a href="#story">Her story</a></li>
+      <li><a href="#size">Her size, compared with HMS Victory</a></li>
+      <li><a href="#floors">Floor by floor</a></li>
+      <li><a href="#materials">Materials and wear</a></li>
+      <li><a href="#outside">How the outside was made</a></li>
+      <li><a href="#gaps">What we have not found yet</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
 
   <section id="story">
     <h2>Her story</h2>
@@ -198,32 +592,34 @@ footer{
 
   <section id="size">
     <h2>Her size, compared with HMS Victory</h2>
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Measurement</th>
-          <th scope="col">HMS Windsor Castle (1858)</th>
-          <th scope="col">HMS Victory (1765)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Gun deck length</td>
-          <td>204 ft (62.2 m)<a class="cite" href="#s1">[1]</a></td>
-          <td>186 ft 0 in (56.7 m)<a class="cite" href="#s12">[12]</a></td>
-        </tr>
-        <tr>
-          <td>Beam</td>
-          <td>60 ft (18.3 m)<a class="cite" href="#s1">[1]</a></td>
-          <td>51 ft 7 1/2 in (15.7 m)<a class="cite" href="#s12">[12]</a></td>
-        </tr>
-        <tr>
-          <td>Depth of hold</td>
-          <td>23 ft 9 in (7.24 m)<a class="cite" href="#s1">[1]</a></td>
-          <td>21 ft 6 in (6.55 m)<a class="cite" href="#s12">[12]</a></td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Measurement</th>
+            <th scope="col">HMS Windsor Castle (1858)</th>
+            <th scope="col">HMS Victory (1765)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gun deck length</td>
+            <td data-label="HMS Windsor Castle (1858)">204 ft (62.2 m)<a class="cite" href="#s1">[1]</a></td>
+            <td data-label="HMS Victory (1765)">186 ft 0 in (56.7 m)<a class="cite" href="#s12">[12]</a></td>
+          </tr>
+          <tr>
+            <td>Beam</td>
+            <td data-label="HMS Windsor Castle (1858)">60 ft (18.3 m)<a class="cite" href="#s1">[1]</a></td>
+            <td data-label="HMS Victory (1765)">51 ft 7 1/2 in (15.7 m)<a class="cite" href="#s12">[12]</a></td>
+          </tr>
+          <tr>
+            <td>Depth of hold</td>
+            <td data-label="HMS Windsor Castle (1858)">23 ft 9 in (7.24 m)<a class="cite" href="#s1">[1]</a></td>
+            <td data-label="HMS Victory (1765)">21 ft 6 in (6.55 m)<a class="cite" href="#s12">[12]</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     <p>HMS Windsor Castle was 18 ft (5.5 m) longer on the gun deck, over 8 ft (2.5 m) wider, and 2 ft 3 in (0.69 m) deeper in the hold than HMS Victory.<a class="cite" href="#s1">[1]</a><a class="cite" href="#s12">[12]</a></p>
     <p>No source found says her inside was the same as HMS Victory's. HMS Queen's class is her closest relative: both HMS Queen (1839) and HMS Windsor Castle were designed by Sir William Symonds with a 204 ft (62.2 m) gun deck, a beam of about 60 ft (18.3 m), and a sharper, wedge shaped lower hull.<a class="cite" href="#s1">[1]</a><a class="cite" href="#s13">[13]</a><a class="cite" href="#s14">[14]</a> By the mid 19th century, general Royal Navy construction had also replaced many heavy timber knees with wrought iron beam knees and Sir Robert Seppings' diagonal iron riders.<a class="cite" href="#s16">[16]</a><a class="cite" href="#s34">[34]</a></p>
   </section>
@@ -275,6 +671,7 @@ footer{
   <section id="outside">
     <h2>How the outside was made</h2>
     <p>The 3D outside of HMS Windsor Castle was built by Mo360 Immersive Studio from her 1858 <em>Illustrated Times</em> picture, with boats, anchors, and exterior wear following Royal Navy ships of the time. The colours were developed with the help of AI generated views, so the model is a reconstruction rather than a scan of the real ship, which was broken up at Falmouth in 1908.<a class="cite" href="#s10">[10]</a></p>
+    <p><strong>Surfaces:</strong> The wood, paint, iron, rope and canvas use free scans of real old materials from Poly Haven and ambientCG (CC0), coloured to suit a Royal Navy ship of the 1850s. They are real materials of the right kind, not timber from HMS Windsor Castle herself.</p>
     <p><strong>Figurehead:</strong> The carved figurehead of Queen Victoria from HMS Windsor Castle survives at The Box, Plymouth, and was surveyed and conserved by Hugh Harrison Conservation.<a class="cite" href="#s11">[11]</a></p>
   </section>
 
@@ -292,7 +689,7 @@ footer{
 
   <section id="sources">
     <h2>Sources</h2>
-    <ol class="sources">
+    <ol class="sources" role="list">
       <li id="s1">Wikipedia, <em>HMS Windsor Castle (1858)</em> (citing Winfield and Lambert, 2026): <a href="https://en.wikipedia.org/wiki/HMS_Windsor_Castle_(1858)">https://en.wikipedia.org/wiki/HMS_Windsor_Castle_(1858)</a></li>
       <li id="s2">Wikipedia, <em>HMS Windsor Castle</em>: <a href="https://en.wikipedia.org/wiki/HMS_Windsor_Castle">https://en.wikipedia.org/wiki/HMS_Windsor_Castle</a></li>
       <li id="s3">Royal Museums Greenwich Prints, <em>Windsor Castle (1858) J0694</em>: <a href="https://prints.rmg.co.uk/products/windsor-castle-1858-j0694">https://prints.rmg.co.uk/products/windsor-castle-1858-j0694</a></li>
