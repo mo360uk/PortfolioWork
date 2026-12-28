@@ -17,9 +17,9 @@ window.COLLECTION = [
     type: "Figurehead",
     glb: "models/windsor_castle.glb",
     shipGlb: "ships3d/HMS_Windsor_Castle_Full_Ship.glb?v=307",
-    audio: "audio/windsor-castle-v2.wav",
-    evidence: "windsor-castle-3d/evidence.html",
-    shipTour: "windsor-castle-3d/index.html?v=307",
+    audio: "audio/windsor-castle-v3.wav",
+    evidence: "windsor-castle-3d/evidence.html?v=308",
+    shipTour: "windsor-castle-3d/index.html?v=308",
     sog: "splats/windsor-castle.splat?v=134",
     ply: "splats/windsor-castle.ply?v=134",
     orbit: "90deg 75deg auto",
@@ -30,8 +30,8 @@ window.COLLECTION = [
     blurb: "A first rate wooden warship converted to steam before launch at Pembroke in 1858, renamed HMS Cambridge in 1869, and serving at Devonport as the Royal Navy gunnery school until 1907.",
     detail: "This figurehead of Queen Victoria comes from HMS Windsor Castle, launched at Pembroke in 1858 and conserved by Hugh Harrison Conservation. Built of oak and larger than HMS Victory, the ship was broken up at Falmouth in 1908.",
     bowMount: "Carved from English oak with gold leaf regalia, this four metre portrait of young Queen Victoria was bolted to the towering stem knee directly beneath the bowsprit.",
-    shipStory: "Laid down as the 116 gun sailing warship Victoria and renamed HMS Windsor Castle in 1855, she was converted to screw steam before launch at Pembroke in 1858. Cut down for stability to 102 guns, she was rearmed with 97 guns in 1862. Renamed HMS Cambridge in 1869, she became the Devonport gunnery school, joined by a bridge to HMS Calcutta, until it moved ashore in 1907. She was broken up at Falmouth in 1908.",
-    narration: "This figurehead of Queen Victoria comes from HMS Windsor Castle, launched at Pembroke in eighteen fifty eight. Begun for sail, she was converted to steam before launch. She was eighteen feet longer on the gun deck and more than eight feet wider than HMS Victory. On ships like her, sailors ate at tables between the guns, while low in the hold sat a John Penn trunk engine. Renamed HMS Cambridge in eighteen sixty nine, she served as the Devonport gunnery school before being broken up at Falmouth in nineteen oh eight. Now come aboard and look inside."
+    shipStory: "Laid down as the 116 gun sailing warship Victoria and renamed HMS Windsor Castle in 1855, she was converted to screw steam before launch at Pembroke in 1858. Cut down for stability to 102 guns, she was rearmed with 97 guns in 1862. Renamed HMS Cambridge in 1869, she became the Devonport gunnery school, joined by a bridge to HMS Calcutta, until it moved ashore in 1907. She was broken up at Falmouth in 1908. This 3D reconstruction is part of our ongoing research.",
+    narration: "This figurehead of Queen Victoria comes from HMS Windsor Castle, launched at Pembroke in eighteen fifty eight. Begun for sail, she was converted to steam before launch. She was eighteen feet longer on the gun deck and more than eight feet wider than HMS Victory. On ships like her, sailors ate at tables between the guns, while low in the hold sat a John Penn trunk engine. Renamed HMS Cambridge in eighteen sixty nine, she served as the Devonport gunnery school before being broken up at Falmouth in nineteen oh eight. This reconstruction is part of our ongoing research. Now come aboard and look inside."
   },
   {
     id: "royal-william",

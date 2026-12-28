@@ -31,7 +31,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #msg{position:fixed;inset:45% 20px auto;text-align:center;font-size:18px}
 </style></head><body>
 <div id="view"></div>
-<header><a id="back" href="../index.html?v=307#windsor-castle">&#8592; Plymouth Chronicles</a><a id="ev" href="evidence.html">Evidence and sources</a><h1>HMS Windsor Castle</h1><p id="about">Rebuilt from her 1858 picture. Boats, anchors and wear follow Navy ships of the time.</p><div id="ver" role="group" aria-label="Version"><button data-k="full" aria-pressed="true">New ship</button><button data-k="photo" aria-pressed="false">Scan version</button><button id="go">Look inside</button></div><details id="facts" hidden><summary>What is real here?</summary><p id="known"></p><p id="guess"></p></details></header>
+<header><a id="back" href="../index.html?v=307#windsor-castle">&#8592; Plymouth Chronicles</a><a id="ev" href="evidence.html?v=308">Evidence and sources</a><h1>HMS Windsor Castle</h1><p id="about">Rebuilt from her 1858 picture. Boats, anchors and wear follow Navy ships of the time. Part of our ongoing research.</p><div id="ver" role="group" aria-label="Version"><button data-k="full" aria-pressed="true">New ship</button><button data-k="photo" aria-pressed="false">Scan version</button><button id="go">Look inside</button></div><details id="facts" hidden><summary>What is real here?</summary><p id="known"></p><p id="guess"></p><p>This is part of our ongoing research and will be updated as more evidence is found.</p></details></header>
 <p id="msg" role="status">Loading the ship</p>
 <div id="walk" hidden><button data-w="1" aria-label="Walk forward">&#9650;</button><button data-w="-1" aria-label="Walk back">&#9660;</button></div>
 <nav aria-label="Floors" id="floors" hidden><button data-f="upper">Upper guns</button><button data-f="middle">Middle guns</button><button data-f="lower">Lower guns</button><button data-f="orlop">Orlop</button><button data-f="hold">Engine</button><button data-f="cut">Cutaway</button><button id="spot">Next spot</button><button id="leave">Back outside</button></nav>
@@ -118,7 +118,7 @@ try {
     camera.lookAt(controls.target);
   }
 
-  const about = {full: 'Rebuilt from her 1858 picture. Boats, anchors and wear follow Navy ships of the time.', photo: 'Early 3D scan test, made from AI generated views based on her 1858 picture.'};
+  const about = {full: 'Rebuilt from her 1858 picture. Boats, anchors and wear follow Navy ships of the time. Part of our ongoing research.', photo: 'Early 3D scan test, made from AI generated views based on her 1858 picture.'};
   const ready = {}, V = (x, y, z) => new THREE.Vector3(x, y, z);
   const progress = p => { msg.textContent = p < 100 ? `Loading ${Math.round(p)}%` : 'Building the ship'; };
   async function loadBuilt(file, k, bytes) {
