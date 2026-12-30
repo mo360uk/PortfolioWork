@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="q_bg" cx="50%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#261B11"/>
+      <stop offset="42%" stop-color="#140F0B"/>
+      <stop offset="100%" stop-color="#0B0907"/>
+    </radialGradient>
+    <radialGradient id="q_lamp" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#F6D492" stop-opacity="0.46"/>
+      <stop offset="32%" stop-color="#D49B4B" stop-opacity="0.22"/>
+      <stop offset="68%" stop-color="#8A5721" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D0B09" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="q_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5D99F"/>
+      <stop offset="48%" stop-color="#D49B4B"/>
+      <stop offset="100%" stop-color="#8A5B24"/>
+    </linearGradient>
+    <linearGradient id="q_goldSoft" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8A5B24" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#E3B26B" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F3ECE1" stop-opacity="0.6"/>
+    </linearGradient>
+    <radialGradient id="q_core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF2D6"/>
+      <stop offset="35%" stop-color="#E3B26B"/>
+      <stop offset="80%" stop-color="#8B5A23"/>
+      <stop offset="100%" stop-color="#22170E"/>
+    </radialGradient>
+    <filter id="q_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="q_softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+
+    <g id="q_petalOuter">
+      <path d="M 400 94 L 424 146 L 400 198 L 376 146 Z" fill="#18120D" stroke="url(#q_gold)" stroke-width="1.35"/>
+      <path d="M 400 108 L 414 146 L 400 184 L 386 146 Z" fill="none" stroke="#F3ECE1" stroke-opacity="0.34" stroke-width="0.75"/>
+      <line x1="400" y1="74" x2="400" y2="94" stroke="#D49B4B" stroke-opacity="0.55" stroke-width="1"/>
+      <circle cx="400" cy="146" r="4" fill="#E3B26B" fill-opacity="0.85"/>
+    </g>
+
+    <g id="q_petalMid">
+      <path d="M 400 164 C 422 198, 422 232, 400 266 C 378 232, 378 198, 400 164 Z" fill="#1B140E" fill-opacity="0.82" stroke="url(#q_goldSoft)" stroke-width="1.15"/>
+      <path d="M 400 182 C 411 204, 411 226, 400 248 C 389 226, 389 204, 400 182 Z" fill="#D49B4B" fill-opacity="0.1"/>
+    </g>
+
+    <g id="q_innerRay">
+      <polygon points="400,268 418,342 400,362 382,342" fill="#2A1D12" stroke="url(#q_gold)" stroke-width="1.2"/>
+      <polygon points="400,268 418,342 400,362" fill="#E3B26B" fill-opacity="0.22"/>
+      <line x1="400" y1="268" x2="400" y2="362" stroke="#F3ECE1" stroke-opacity="0.45" stroke-width="0.75"/>
+    </g>
+
+    <g id="q_cornerPin">
+      <path d="M 50 74 L 50 50 L 74 50" fill="none" stroke="#D49B4B" stroke-opacity="0.52" stroke-width="1.2"/>
+      <polygon points="62,56 68,62 62,68 56,62" fill="none" stroke="#F3ECE1" stroke-opacity="0.35" stroke-width="0.8"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#q_bg)"/>
+  <circle cx="400" cy="400" r="360" fill="url(#q_lamp)"/>
+
+  <!-- Architectural compass rings -->
+  <g fill="none">
+    <circle cx="400" cy="400" r="326" stroke="#D49B4B" stroke-opacity="0.18" stroke-width="1"/>
+    <circle cx="400" cy="400" r="306" stroke="#F3ECE1" stroke-opacity="0.1" stroke-width="0.75" stroke-dasharray="3 7"/>
+    <circle cx="400" cy="400" r="244" stroke="#D49B4B" stroke-opacity="0.26" stroke-width="1"/>
+    <circle cx="400" cy="400" r="176" stroke="#F3ECE1" stroke-opacity="0.16" stroke-width="0.8"/>
+    <circle cx="400" cy="400" r="132" stroke="#D49B4B" stroke-opacity="0.34" stroke-width="1"/>
+  </g>
+
+  <!-- Soft ambient glow behind main octagram -->
+  <g filter="url(#q_glow)" opacity="0.5">
+    <rect x="206" y="206" width="388" height="388" fill="none" stroke="#D49B4B" stroke-width="10"/>
+    <rect x="206" y="206" width="388" height="388" fill="none" stroke="#D49B4B" stroke-width="10" transform="rotate(45 400 400)"/>
+  </g>
+
+  <!-- 8-fold outer diamond medallions -->
+  <g>
+    <use href="#q_petalOuter" transform="rotate(0 400 400)"/>
+    <use href="#q_petalOuter" transform="rotate(45 400 400)"/>
+    <use href="#q_petalOuter" transform="rotate(90 400 400)"/>
+    <use href="#q_petalOuter" transform="rotate(135 400 400)"/>
+    <use href="#q_petalOuter" transform="rotate(180 400 400)"/>
+    <use href="#q_petalOuter" transform="rotate(225 400 400)"/>
+    <use href="#q_petalOuter" transform="rotate(270 400 400)"/>
+    <use href="#q_petalOuter" transform="rotate(315 400 400)"/>
+  </g>
+
+  <!-- Interlaced double-ribbon 8-point Khatam octagram -->
+  <g>
+    <rect x="202" y="202" width="396" height="396" fill="#15100B" fill-opacity="0.58" stroke="url(#q_gold)" stroke-width="2.2"/>
+    <rect x="216" y="216" width="368" height="368" fill="none" stroke="#F3ECE1" stroke-opacity="0.32" stroke-width="0.9"/>
+    <rect x="202" y="202" width="396" height="396" fill="#18120C" fill-opacity="0.58" stroke="url(#q_gold)" stroke-width="2.2" transform="rotate(45 400 400)"/>
+    <rect x="216" y="216" width="368" height="368" fill="none" stroke="#F3ECE1" stroke-opacity="0.32" stroke-width="0.9" transform="rotate(45 400 400)"/>
+  </g>
+
+  <!-- 8-fold intermediate almond petals rotated 22.5 deg -->
+  <g>
+    <use href="#q_petalMid" transform="rotate(22.5 400 400)"/>
+    <use href="#q_petalMid" transform="rotate(67.5 400 400)"/>
+    <use href="#q_petalMid" transform="rotate(112.5 400 400)"/>
+    <use href="#q_petalMid" transform="rotate(157.5 400 400)"/>
+    <use href="#q_petalMid" transform="rotate(202.5 400 400)"/>
+    <use href="#q_petalMid" transform="rotate(247.5 400 400)"/>
+    <use href="#q_petalMid" transform="rotate(292.5 400 400)"/>
+    <use href="#q_petalMid" transform="rotate(337.5 400 400)"/>
+  </g>
+
+  <!-- Inner carved octagram -->
+  <g>
+    <rect x="284" y="284" width="232" height="232" fill="#130E0A" fill-opacity="0.72" stroke="url(#q_gold)" stroke-width="1.6"/>
+    <rect x="284" y="284" width="232" height="232" fill="#130E0A" fill-opacity="0.72" stroke="url(#q_gold)" stroke-width="1.6" transform="rotate(45 400 400)"/>
+  </g>
+
+  <!-- 8-fold bevelled inner star -->
+  <g>
+    <use href="#q_innerRay" transform="rotate(0 400 400)"/>
+    <use href="#q_innerRay" transform="rotate(45 400 400)"/>
+    <use href="#q_innerRay" transform="rotate(90 400 400)"/>
+    <use href="#q_innerRay" transform="rotate(135 400 400)"/>
+    <use href="#q_innerRay" transform="rotate(180 400 400)"/>
+    <use href="#q_innerRay" transform="rotate(225 400 400)"/>
+    <use href="#q_innerRay" transform="rotate(270 400 400)"/>
+    <use href="#q_innerRay" transform="rotate(315 400 400)"/>
+  </g>
+
+  <!-- Central lantern jewel -->
+  <circle cx="400" cy="400" r="46" fill="#E3B26B" fill-opacity="0.24" filter="url(#q_softGlow)"/>
+  <circle cx="400" cy="400" r="42" fill="#140F0A" stroke="url(#q_gold)" stroke-width="1.6"/>
+  <rect x="372" y="372" width="56" height="56" fill="none" stroke="#F3ECE1" stroke-opacity="0.45" stroke-width="0.9"/>
+  <rect x="372" y="372" width="56" height="56" fill="none" stroke="#F3ECE1" stroke-opacity="0.45" stroke-width="0.9" transform="rotate(45 400 400)"/>
+  <circle cx="400" cy="400" r="18" fill="url(#q_core)" stroke="#FFF2D6" stroke-opacity="0.7" stroke-width="1"/>
+
+  <!-- Series registration frame -->
+  <rect x="36" y="36" width="728" height="728" fill="none" stroke="#D49B4B" stroke-opacity="0.26" stroke-width="1"/>
+  <rect x="44" y="44" width="712" height="712" fill="none" stroke="#F3ECE1" stroke-opacity="0.08" stroke-width="0.75"/>
+  <use href="#q_cornerPin" transform="rotate(0 400 400)"/>
+  <use href="#q_cornerPin" transform="rotate(90 400 400)"/>
+  <use href="#q_cornerPin" transform="rotate(180 400 400)"/>
+  <use href="#q_cornerPin" transform="rotate(270 400 400)"/>
+</svg>

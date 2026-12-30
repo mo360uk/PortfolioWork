@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="vs7_bg" cx="76%" cy="54%" r="74%">
+      <stop offset="0%" stop-color="#351F28"/>
+      <stop offset="50%" stop-color="#1A1015"/>
+      <stop offset="100%" stop-color="#0D080B"/>
+    </radialGradient>
+    <radialGradient id="vs7_glow" cx="50%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#FDE1A8" stop-opacity="0.5"/>
+      <stop offset="38%" stop-color="#D49B4B" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#180F14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vs7_scrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0C070A" stop-opacity="0.88"/>
+      <stop offset="58%" stop-color="#160E12" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#160E12" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vs7_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE1A8"/>
+      <stop offset="50%" stop-color="#D49B4B"/>
+      <stop offset="100%" stop-color="#8A5628"/>
+    </linearGradient>
+    <g id="vs7_pin">
+      <path d="M 48 72 L 48 48 L 72 48" fill="none" stroke="#D49B4B" stroke-opacity="0.54" stroke-width="1.3"/>
+      <polygon points="60,54 66,60 60,66 54,60" fill="none" stroke="#F3ECE1" stroke-opacity="0.34" stroke-width="0.9"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#vs7_bg)"/>
+  <circle cx="960" cy="392" r="310" fill="url(#vs7_glow)"/>
+
+  <!-- Twilight horizon arches rising over dusk -->
+  <g fill="none" stroke="#D49B4B">
+    <path d="M 730 524 A 230 230 0 0 1 1190 524" stroke-opacity="0.22" stroke-width="1.1"/>
+    <path d="M 776 524 A 184 184 0 0 1 1144 524" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="4 8"/>
+    <path d="M 822 524 A 138 138 0 0 1 1098 524" stroke-opacity="0.46" stroke-width="1.5"/>
+    <line x1="726" y1="524" x2="1194" y2="524" stroke-opacity="0.54" stroke-width="1.4"/>
+    <line x1="780" y1="552" x2="1140" y2="552" stroke-opacity="0.24" stroke-width="1"/>
+    <line x1="840" y1="580" x2="1080" y2="580" stroke-opacity="0.16" stroke-width="1"/>
+  </g>
+
+  <!-- Twin nested octagrams with rising morning star -->
+  <g transform="translate(960 364)">
+    <rect x="-86" y="-86" width="172" height="172" fill="#1C1117" fill-opacity="0.72" stroke="url(#vs7_gold)" stroke-width="1.8"/>
+    <rect x="-86" y="-86" width="172" height="172" fill="#1C1117" fill-opacity="0.72" stroke="url(#vs7_gold)" stroke-width="1.8" transform="rotate(45)"/>
+    <rect x="-48" y="-48" width="96" height="96" fill="#24151D" fill-opacity="0.86" stroke="#FCE1A8" stroke-opacity="0.45" stroke-width="1.1"/>
+    <rect x="-48" y="-48" width="96" height="96" fill="none" stroke="url(#vs7_gold)" stroke-width="1.2" transform="rotate(45)"/>
+    <polygon points="0,-32 7,-7 32,0 7,7 0,32 -7,7 -32,0 -7,-7" fill="#FCE1A8"/>
+  </g>
+
+  <rect width="1280" height="720" fill="url(#vs7_scrim)"/>
+
+  <!-- Editorial typography block -->
+  <text x="96" y="168" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="4" fill="#D99F54">ENSEMBLE SAFAA UK</text>
+  <rect x="96" y="192" width="76" height="2" fill="url(#vs7_gold)"/>
+
+  <text x="96" y="284" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="500" fill="#DFD0D6">Sacred Harmonies</text>
+  <text x="96" y="352" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="600" fill="#F6EFE4">Hādhi Laylā qad badat</text>
+  <text x="96" y="438" font-family="'Traditional Arabic', 'Geeza Pro', 'Arabic Typesetting', 'Segoe UI', serif" font-size="50" font-weight="700" fill="#E8C17A" text-anchor="start">&#x200F;هَٰذِه لَيْلَىٰ قَدْ بَدَتْ&#x200F;</text>
+
+  <g stroke="#D49B4B" stroke-opacity="0.4" stroke-width="1">
+    <line x1="96" y1="490" x2="216" y2="490"/>
+    <polygon points="230,485 235,490 230,495 225,490" fill="#D49B4B" stroke="none"/>
+  </g>
+  <text x="96" y="534" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="500" letter-spacing="1.5" fill="#B8AEA0">Part 1 · 2026</text>
+
+  <rect x="36" y="36" width="1208" height="648" fill="none" stroke="#D49B4B" stroke-opacity="0.3" stroke-width="1"/>
+  <rect x="44" y="44" width="1192" height="632" fill="none" stroke="#F3ECE1" stroke-opacity="0.09" stroke-width="0.75"/>
+  <use href="#vs7_pin"/>
+  <use href="#vs7_pin" transform="translate(1280 0) scale(-1 1)"/>
+  <use href="#vs7_pin" transform="translate(0 720) scale(1 -1)"/>
+  <use href="#vs7_pin" transform="translate(1280 720) scale(-1 -1)"/>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="a80_bg" cx="50%" cy="50%" r="74%">
+      <stop offset="0%" stop-color="#281810"/>
+      <stop offset="56%" stop-color="#18110D"/>
+      <stop offset="100%" stop-color="#0C0907"/>
+    </radialGradient>
+    <radialGradient id="a80_glow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#E3B26B" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#A66542" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#18110D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="a80_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6D99F"/>
+      <stop offset="50%" stop-color="#E3B26B"/>
+      <stop offset="100%" stop-color="#8A5524"/>
+    </linearGradient>
+    <linearGradient id="a80_clay" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BA7048"/>
+      <stop offset="50%" stop-color="#8C4B2B"/>
+      <stop offset="100%" stop-color="#4A2717"/>
+    </linearGradient>
+    <clipPath id="a80_clip">
+      <rect x="96" y="96" width="608" height="608" rx="8"/>
+    </clipPath>
+
+    <g id="a80_tile">
+      <polygon points="0,-68 48,-48 68,0 48,48 0,68 -48,48 -68,0 -48,-48" fill="#1F140E" stroke="url(#a80_gold)" stroke-width="1.35"/>
+      <rect x="-42" y="-42" width="84" height="84" fill="url(#a80_clay)" fill-opacity="0.82" stroke="#F6E8D0" stroke-opacity="0.36" stroke-width="0.9"/>
+      <rect x="-42" y="-42" width="84" height="84" fill="url(#a80_clay)" fill-opacity="0.62" stroke="#F6E8D0" stroke-opacity="0.36" stroke-width="0.9" transform="rotate(45)"/>
+      <circle cx="0" cy="0" r="22" fill="#160F0B" stroke="url(#a80_gold)" stroke-width="1.2"/>
+      <polygon points="0,-13 13,0 0,13 -13,0" fill="#E3B26B" fill-opacity="0.9"/>
+    </g>
+
+    <g id="a80_hero">
+      <polygon points="0,-78 55,-55 78,0 55,55 0,78 -55,55 -78,0 -55,-55" fill="#2A1910" stroke="#F6D99F" stroke-width="2"/>
+      <rect x="-50" y="-50" width="100" height="100" fill="#B86B3E" fill-opacity="0.85" stroke="#FFF2D6" stroke-opacity="0.58" stroke-width="1.1"/>
+      <rect x="-50" y="-50" width="100" height="100" fill="#A66542" fill-opacity="0.72" stroke="#FFF2D6" stroke-opacity="0.52" stroke-width="1.1" transform="rotate(45)"/>
+      <circle cx="0" cy="0" r="28" fill="#18110D" stroke="#F6D99F" stroke-width="1.6"/>
+      <polygon points="0,-18 6,-6 18,0 6,6 0,18 -6,6 -18,0 -6,-6" fill="#FFF1D1"/>
+    </g>
+
+    <g id="a80_pin">
+      <path d="M 50 74 L 50 50 L 74 50" fill="none" stroke="#E3B26B" stroke-opacity="0.54" stroke-width="1.2"/>
+      <polygon points="62,56 68,62 62,68 56,62" fill="none" stroke="#F3ECE1" stroke-opacity="0.35" stroke-width="0.8"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#a80_bg)"/>
+  <circle cx="400" cy="400" r="350" fill="url(#a80_glow)"/>
+
+  <rect x="82" y="82" width="636" height="636" rx="10" fill="#120C09" stroke="url(#a80_gold)" stroke-opacity="0.58" stroke-width="1.6"/>
+  <rect x="96" y="96" width="608" height="608" rx="8" fill="#18110D" stroke="#F3ECE1" stroke-opacity="0.18" stroke-width="0.9"/>
+
+  <g clip-path="url(#a80_clip)">
+    <!-- Diagonal ochre lattice -->
+    <g stroke="#E3B26B" stroke-opacity="0.18" stroke-width="1">
+      <line x1="96" y1="298" x2="298" y2="96"/>
+      <line x1="96" y1="502" x2="502" y2="96"/>
+      <line x1="96" y1="704" x2="704" y2="96"/>
+      <line x1="298" y1="704" x2="704" y2="298"/>
+      <line x1="502" y1="704" x2="704" y2="502"/>
+      <line x1="96" y1="502" x2="298" y2="704"/>
+      <line x1="96" y1="298" x2="502" y2="704"/>
+      <line x1="96" y1="96" x2="704" y2="704"/>
+      <line x1="298" y1="96" x2="704" y2="502"/>
+      <line x1="502" y1="96" x2="704" y2="298"/>
+    </g>
+
+    <!-- 3x3 fired terracotta star tiles -->
+    <use href="#a80_tile" transform="translate(198 198)"/>
+    <use href="#a80_tile" transform="translate(400 198)"/>
+    <use href="#a80_tile" transform="translate(602 198)"/>
+    <use href="#a80_tile" transform="translate(198 400)"/>
+    <use href="#a80_hero" transform="translate(400 400)"/>
+    <use href="#a80_tile" transform="translate(602 400)"/>
+    <use href="#a80_tile" transform="translate(198 602)"/>
+    <use href="#a80_tile" transform="translate(400 602)"/>
+    <use href="#a80_tile" transform="translate(602 602)"/>
+
+    <!-- Terracotta linking bosses -->
+    <g fill="#E3B26B" fill-opacity="0.72" stroke="#18110D" stroke-width="2">
+      <circle cx="299" cy="299" r="9"/>
+      <circle cx="501" cy="299" r="9"/>
+      <circle cx="299" cy="501" r="9"/>
+      <circle cx="501" cy="501" r="9"/>
+    </g>
+  </g>
+
+  <rect x="96" y="96" width="608" height="608" rx="8" fill="none" stroke="url(#a80_gold)" stroke-opacity="0.62" stroke-width="1.4"/>
+  <rect x="36" y="36" width="728" height="728" fill="none" stroke="#E3B26B" stroke-opacity="0.26" stroke-width="1"/>
+  <rect x="44" y="44" width="712" height="712" fill="none" stroke="#F3ECE1" stroke-opacity="0.08" stroke-width="0.75"/>
+  <use href="#a80_pin" transform="rotate(0 400 400)"/>
+  <use href="#a80_pin" transform="rotate(90 400 400)"/>
+  <use href="#a80_pin" transform="rotate(180 400 400)"/>
+  <use href="#a80_pin" transform="rotate(270 400 400)"/>
+</svg>

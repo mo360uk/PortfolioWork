@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="ac_bg" cx="50%" cy="44%" r="72%">
+      <stop offset="0%" stop-color="#17383D"/>
+      <stop offset="56%" stop-color="#0B1517"/>
+      <stop offset="100%" stop-color="#060B0C"/>
+    </radialGradient>
+    <radialGradient id="ac_glow" cx="50%" cy="42%" r="46%">
+      <stop offset="0%" stop-color="#DFB474" stop-opacity="0.32"/>
+      <stop offset="46%" stop-color="#1E545B" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0B1517" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ac_teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#286B74"/>
+      <stop offset="55%" stop-color="#1E545B"/>
+      <stop offset="100%" stop-color="#0E2C30"/>
+    </linearGradient>
+    <linearGradient id="ac_sand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5DFB0"/>
+      <stop offset="50%" stop-color="#DFB474"/>
+      <stop offset="100%" stop-color="#9A7039"/>
+    </linearGradient>
+    <clipPath id="ac_frameClip">
+      <rect x="88" y="88" width="624" height="624" rx="10"/>
+    </clipPath>
+
+    <g id="ac_pin">
+      <path d="M 50 74 L 50 50 L 74 50" fill="none" stroke="#7CC7D4" stroke-opacity="0.54" stroke-width="1.2"/>
+      <polygon points="62,56 68,62 62,68 56,62" fill="none" stroke="#F5DFB0" stroke-opacity="0.4" stroke-width="0.8"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#ac_bg)"/>
+  <circle cx="400" cy="360" r="350" fill="url(#ac_glow)"/>
+
+  <rect x="88" y="88" width="624" height="624" rx="10" fill="#0B1517" stroke="url(#ac_sand)" stroke-opacity="0.52" stroke-width="1.5"/>
+
+  <g clip-path="url(#ac_frameClip)">
+    <!-- Subtle courtyard geometric grid -->
+    <g stroke="#7CC7D4" stroke-opacity="0.14" stroke-width="0.9">
+      <line x1="200" y1="88" x2="200" y2="712"/>
+      <line x1="400" y1="88" x2="400" y2="712"/>
+      <line x1="600" y1="88" x2="600" y2="712"/>
+      <line x1="88" y1="244" x2="712" y2="244"/>
+      <line x1="88" y1="400" x2="712" y2="400"/>
+      <line x1="88" y1="556" x2="712" y2="556"/>
+    </g>
+
+    <!-- Twin interlocking horseshoe arches (left and right) -->
+    <path d="M 136 712 L 136 392 C 136 258, 224 176, 326 176 C 428 176, 516 258, 516 392 L 516 712 Z" fill="url(#ac_teal)" fill-opacity="0.46" stroke="url(#ac_sand)" stroke-opacity="0.7" stroke-width="1.8"/>
+    <path d="M 284 712 L 284 392 C 284 258, 372 176, 474 176 C 576 176, 664 258, 664 392 L 664 712 Z" fill="url(#ac_teal)" fill-opacity="0.46" stroke="url(#ac_sand)" stroke-opacity="0.7" stroke-width="1.8"/>
+
+    <!-- Central pointed Moroccan courtyard arch -->
+    <path d="M 228 712 L 228 424 C 228 308, 314 218, 400 162 C 486 218, 572 308, 572 424 L 572 712 Z" fill="#0E262A" fill-opacity="0.88" stroke="#F5DFB0" stroke-width="2.2"/>
+    <path d="M 252 712 L 252 430 C 252 328, 328 248, 400 198 C 472 248, 548 328, 548 430 L 548 712 Z" fill="none" stroke="#7CC7D4" stroke-opacity="0.52" stroke-width="1.2"/>
+
+    <!-- Inner geometric lantern medallion suspended inside central arch -->
+    <line x1="400" y1="162" x2="400" y2="332" stroke="#DFB474" stroke-opacity="0.72" stroke-width="1.3"/>
+    <circle cx="400" cy="404" r="78" fill="#0B191C" stroke="url(#ac_sand)" stroke-width="1.8"/>
+    <rect x="348" y="352" width="104" height="104" fill="#1E545B" fill-opacity="0.72" stroke="#F5DFB0" stroke-opacity="0.65" stroke-width="1.2"/>
+    <rect x="348" y="352" width="104" height="104" fill="#1E545B" fill-opacity="0.72" stroke="#F5DFB0" stroke-opacity="0.65" stroke-width="1.2" transform="rotate(45 400 404)"/>
+    <circle cx="400" cy="404" r="24" fill="#0B1517" stroke="#DFB474" stroke-width="1.6"/>
+    <polygon points="400,388 405,399 416,404 405,409 400,420 395,409 384,404 395,399" fill="#FFF3D6"/>
+
+    <!-- Courtyard fountain pool bars below arch -->
+    <g stroke="#DFB474" stroke-linecap="round">
+      <line x1="296" y1="564" x2="504" y2="564" stroke-opacity="0.58" stroke-width="1.8"/>
+      <line x1="322" y1="596" x2="478" y2="596" stroke-opacity="0.44" stroke-width="1.4"/>
+      <line x1="348" y1="628" x2="452" y2="628" stroke-opacity="0.34" stroke-width="1.2"/>
+      <line x1="370" y1="660" x2="430" y2="660" stroke-opacity="0.24" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- Registration frame -->
+  <rect x="36" y="36" width="728" height="728" fill="none" stroke="#7CC7D4" stroke-opacity="0.26" stroke-width="1"/>
+  <rect x="44" y="44" width="712" height="712" fill="none" stroke="#F5DFB0" stroke-opacity="0.1" stroke-width="0.75"/>
+  <use href="#ac_pin" transform="rotate(0 400 400)"/>
+  <use href="#ac_pin" transform="rotate(90 400 400)"/>
+  <use href="#ac_pin" transform="rotate(180 400 400)"/>
+  <use href="#ac_pin" transform="rotate(270 400 400)"/>
+</svg>

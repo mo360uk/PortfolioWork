@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="t_bg" cx="50%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#191F1B"/>
+      <stop offset="48%" stop-color="#0E1210"/>
+      <stop offset="100%" stop-color="#080A09"/>
+    </radialGradient>
+    <radialGradient id="t_oculusGlow" cx="50%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#F7DEAA" stop-opacity="0.48"/>
+      <stop offset="28%" stop-color="#D49B4B" stop-opacity="0.2"/>
+      <stop offset="68%" stop-color="#564427" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0A0D0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="t_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5DBA3"/>
+      <stop offset="50%" stop-color="#D49B4B"/>
+      <stop offset="100%" stop-color="#845A26"/>
+    </linearGradient>
+    <radialGradient id="t_pearl" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF6E2"/>
+      <stop offset="48%" stop-color="#E5B76C"/>
+      <stop offset="100%" stop-color="#7B5221"/>
+    </radialGradient>
+    <filter id="t_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+
+    <!-- Single unit of the 16-fold woven acoustic cupola -->
+    <g id="t_cupolaRing">
+      <circle cx="400" cy="318" r="178" fill="none" stroke="url(#t_gold)" stroke-opacity="0.34" stroke-width="1.15"/>
+      <line x1="400" y1="86" x2="400" y2="140" stroke="#F3ECE1" stroke-opacity="0.24" stroke-width="0.85"/>
+      <polygon points="400,72 404,78 400,84 396,78" fill="#D49B4B" fill-opacity="0.72"/>
+    </g>
+
+    <!-- Single unit of the inner 16-fold whisper rosette -->
+    <g id="t_innerWave">
+      <circle cx="400" cy="374" r="46" fill="none" stroke="#F3ECE1" stroke-opacity="0.3" stroke-width="0.85"/>
+    </g>
+
+    <g id="t_cornerPin">
+      <path d="M 50 74 L 50 50 L 74 50" fill="none" stroke="#D49B4B" stroke-opacity="0.52" stroke-width="1.2"/>
+      <polygon points="62,56 68,62 62,68 56,62" fill="none" stroke="#F3ECE1" stroke-opacity="0.35" stroke-width="0.8"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#t_bg)"/>
+  <circle cx="400" cy="400" r="345" fill="url(#t_oculusGlow)"/>
+
+  <!-- Outer acoustic boundary rings -->
+  <g fill="none">
+    <circle cx="400" cy="400" r="322" stroke="#D49B4B" stroke-opacity="0.2" stroke-width="1"/>
+    <circle cx="400" cy="400" r="306" stroke="#F3ECE1" stroke-opacity="0.12" stroke-width="0.75" stroke-dasharray="2 7"/>
+    <circle cx="400" cy="400" r="260" stroke="url(#t_gold)" stroke-opacity="0.48" stroke-width="1.4"/>
+  </g>
+
+  <!-- 16-fold woven acoustic cupola rings (22.5 deg steps) -->
+  <g>
+    <use href="#t_cupolaRing" transform="rotate(0 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(22.5 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(45 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(67.5 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(90 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(112.5 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(135 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(157.5 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(180 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(202.5 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(225 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(247.5 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(270 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(292.5 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(315 400 400)"/>
+    <use href="#t_cupolaRing" transform="rotate(337.5 400 400)"/>
+  </g>
+
+  <!-- Calm central oculus rim -->
+  <circle cx="400" cy="400" r="96" fill="#0E1310" fill-opacity="0.82" stroke="url(#t_gold)" stroke-width="1.8"/>
+  <circle cx="400" cy="400" r="76" fill="none" stroke="#F3ECE1" stroke-opacity="0.22" stroke-width="0.8"/>
+
+  <!-- Inner 16-fold whisper harmonic rings -->
+  <g>
+    <use href="#t_innerWave" transform="rotate(0 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(22.5 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(45 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(67.5 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(90 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(112.5 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(135 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(157.5 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(180 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(202.5 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(225 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(247.5 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(270 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(292.5 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(315 400 400)"/>
+    <use href="#t_innerWave" transform="rotate(337.5 400 400)"/>
+  </g>
+
+  <!-- Central warm light oculus pearl -->
+  <circle cx="400" cy="400" r="34" fill="#E3B26B" fill-opacity="0.32" filter="url(#t_glow)"/>
+  <circle cx="400" cy="400" r="22" fill="#0F1411" stroke="url(#t_gold)" stroke-width="1.4"/>
+  <circle cx="400" cy="400" r="11" fill="url(#t_pearl)" stroke="#FFF6E2" stroke-opacity="0.7" stroke-width="0.9"/>
+
+  <!-- Series registration frame -->
+  <rect x="36" y="36" width="728" height="728" fill="none" stroke="#D49B4B" stroke-opacity="0.26" stroke-width="1"/>
+  <rect x="44" y="44" width="712" height="712" fill="none" stroke="#F3ECE1" stroke-opacity="0.08" stroke-width="0.75"/>
+  <use href="#t_cornerPin" transform="rotate(0 400 400)"/>
+  <use href="#t_cornerPin" transform="rotate(90 400 400)"/>
+  <use href="#t_cornerPin" transform="rotate(180 400 400)"/>
+  <use href="#t_cornerPin" transform="rotate(270 400 400)"/>
+</svg>

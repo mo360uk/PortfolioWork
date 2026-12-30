@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="vq1_bg" cx="74%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#1D2E4B"/>
+      <stop offset="48%" stop-color="#101B2E"/>
+      <stop offset="100%" stop-color="#080D17"/>
+    </radialGradient>
+    <radialGradient id="vq1_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFEAC0" stop-opacity="0.44"/>
+      <stop offset="42%" stop-color="#D49B4B" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1322" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vq1_scrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#070B13" stop-opacity="0.82"/>
+      <stop offset="56%" stop-color="#090F1B" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#090F1B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vq1_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE3AD"/>
+      <stop offset="50%" stop-color="#D49B4B"/>
+      <stop offset="100%" stop-color="#8A5F26"/>
+    </linearGradient>
+    <g id="vq1_star">
+      <polygon points="0,-12 3,-3 12,0 3,3 0,12 -3,3 -12,0 -3,-3" fill="#F8DCA2"/>
+    </g>
+    <g id="vq1_pin">
+      <path d="M 48 72 L 48 48 L 72 48" fill="none" stroke="#D49B4B" stroke-opacity="0.54" stroke-width="1.3"/>
+      <polygon points="60,54 66,60 60,66 54,60" fill="none" stroke="#F3ECE1" stroke-opacity="0.34" stroke-width="0.9"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#vq1_bg)"/>
+  <circle cx="955" cy="340" r="340" fill="url(#vq1_glow)"/>
+
+  <!-- Celestial lunar orbits and horizon ripples -->
+  <g fill="none" stroke="#D49B4B">
+    <circle cx="955" cy="340" r="246" stroke-opacity="0.16" stroke-width="1"/>
+    <circle cx="955" cy="340" r="204" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 9"/>
+    <circle cx="955" cy="340" r="154" stroke-opacity="0.36" stroke-width="1.2"/>
+    <line x1="740" y1="538" x2="1170" y2="538" stroke-opacity="0.24" stroke-width="1"/>
+    <line x1="795" y1="560" x2="1115" y2="560" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="850" y1="582" x2="1060" y2="582" stroke-opacity="0.14" stroke-width="1"/>
+    <line x1="900" y1="604" x2="1010" y2="604" stroke-opacity="0.1" stroke-width="1"/>
+  </g>
+
+  <!-- Crescent moon (Qamarun) -->
+  <path d="M 998 226 A 118 118 0 1 0 1044 420 A 94 94 0 1 1 998 226 Z" fill="url(#vq1_gold)" opacity="0.94"/>
+  <path d="M 998 226 A 118 118 0 1 0 1044 420" fill="none" stroke="#FFF4D8" stroke-opacity="0.45" stroke-width="1.4"/>
+
+  <!-- Constellation stars -->
+  <use href="#vq1_star" transform="translate(1022 292) scale(1.15)"/>
+  <use href="#vq1_star" transform="translate(808 212) scale(0.65)" opacity="0.72"/>
+  <use href="#vq1_star" transform="translate(1118 220) scale(0.55)" opacity="0.65"/>
+  <use href="#vq1_star" transform="translate(1134 452) scale(0.7)" opacity="0.68"/>
+  <use href="#vq1_star" transform="translate(788 456) scale(0.5)" opacity="0.58"/>
+
+  <!-- Left legibility scrim -->
+  <rect width="1280" height="720" fill="url(#vq1_scrim)"/>
+
+  <!-- Editorial typography block -->
+  <text x="96" y="168" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="4" fill="#E3B26B">OUIJDANE NASHEED GROUP</text>
+  <rect x="96" y="192" width="76" height="2" fill="url(#vq1_gold)"/>
+
+  <text x="96" y="316" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="600" fill="#F6EFE4">Qamarun</text>
+  <text x="96" y="408" font-family="'Traditional Arabic', 'Geeza Pro', 'Arabic Typesetting', 'Segoe UI', serif" font-size="60" font-weight="700" fill="#E8C17A" text-anchor="start">&#x200F;قمر&#x200F;</text>
+
+  <g stroke="#D49B4B" stroke-opacity="0.4" stroke-width="1">
+    <line x1="96" y1="468" x2="216" y2="468"/>
+    <polygon points="230,463 235,468 230,473 225,468" fill="#D49B4B" stroke="none"/>
+  </g>
+  <text x="96" y="514" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="500" letter-spacing="1.5" fill="#B8AEA0">2025</text>
+
+  <!-- Full 16:9 registration frame -->
+  <rect x="36" y="36" width="1208" height="648" fill="none" stroke="#D49B4B" stroke-opacity="0.3" stroke-width="1"/>
+  <rect x="44" y="44" width="1192" height="632" fill="none" stroke="#F3ECE1" stroke-opacity="0.09" stroke-width="0.75"/>
+  <use href="#vq1_pin"/>
+  <use href="#vq1_pin" transform="translate(1280 0) scale(-1 1)"/>
+  <use href="#vq1_pin" transform="translate(0 720) scale(1 -1)"/>
+  <use href="#vq1_pin" transform="translate(1280 720) scale(-1 -1)"/>
+</svg>
