@@ -53,18 +53,9 @@
   <rect width="1280" height="720" fill="url(#vs3_scrim)"/>
 
   <!-- Editorial typography block -->
-  <text x="96" y="168" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="4" fill="#D99F54">ENSEMBLE SAFAA UK</text>
-  <rect x="96" y="192" width="76" height="2" fill="url(#vs3_gold)"/>
-
-  <text x="96" y="292" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="600" fill="#F6EFE4">Soul City Arts</text>
-  <text x="96" y="356" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="500" fill="#DFD5C7">Birmingham IKON Gallery</text>
-  <text x="96" y="440" font-family="'Traditional Arabic', 'Geeza Pro', 'Arabic Typesetting', 'Segoe UI', serif" font-size="48" font-weight="700" fill="#E8C17A" text-anchor="start">&#x200F;معرض أيكون · برمنغهام&#x200F;</text>
-
-  <g stroke="#D49B4B" stroke-opacity="0.4" stroke-width="1">
-    <line x1="96" y1="490" x2="216" y2="490"/>
-    <polygon points="230,485 235,490 230,495 225,490" fill="#D49B4B" stroke="none"/>
-  </g>
-  <text x="96" y="534" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="500" letter-spacing="1.5" fill="#B8AEA0">Birmingham · 2025</text>
+  <text x="96" y="314" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="600" fill="#F6EFE4">Soul City Arts</text>
+  <text x="96" y="378" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="500" fill="#DFD5C7">Birmingham IKON Gallery</text>
+  <text x="96" y="462" font-family="'Traditional Arabic', 'Geeza Pro', 'Arabic Typesetting', 'Segoe UI', serif" font-size="48" font-weight="700" fill="#E8C17A" text-anchor="start">&#x200F;معرض أيكون · برمنغهام&#x200F;</text>
 
   <rect x="36" y="36" width="1208" height="648" fill="none" stroke="#D49B4B" stroke-opacity="0.3" stroke-width="1"/>
   <rect x="44" y="44" width="1192" height="632" fill="none" stroke="#F3ECE1" stroke-opacity="0.09" stroke-width="0.75"/>

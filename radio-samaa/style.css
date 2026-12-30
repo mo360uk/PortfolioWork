@@ -10,10 +10,10 @@
   --hairline-strong: rgba(243, 236, 225, 0.16);
   --groove: #2E2821;
   --brass-edge: rgba(212, 155, 75, 0.42);
-  --slider-track: #5E5346;
+  --slider-track: #7A6E60;
   --text-primary: #F3ECE1;
   --text-secondary: #B8AEA0;
-  --text-muted: #8D8375;
+  --text-muted: #9E9486;
   --gold: #D49B4B;
   --gold-bright: #E3B26B;
   --gold-deep: #A87733;
@@ -33,10 +33,10 @@
   --font-ar-ui: 'IBM Plex Sans Arabic', 'Segoe UI', 'Geeza Pro', Tahoma, sans-serif;
 
   --sidebar-w: 240px;
-  --dock-h: 78px;
+  --dock-h: 84px;
   --mobile-header-h: 56px;
   --mobile-tabs-h: 58px;
-  --mobile-mini-h: 60px;
+  --mobile-mini-h: 64px;
 
   --radius-cover: 12px;
   --radius-card: 16px;
@@ -45,6 +45,8 @@
   --radius-sheet: 18px;
 
   --ease-lantern: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-draw: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-wave: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-breath: cubic-bezier(0.42, 0, 0.58, 1);
   --ring-breath-duration: 3600ms;
   --ring-load-duration: 1800ms;
@@ -165,7 +167,9 @@ body:not(.has-active-audio) .toast {
 }
 
 body.is-player-open .player-dock,
-body.is-player-open .mobile-tabs {
+body.is-player-open .mobile-tabs,
+body.is-player-open .mobile-header,
+body.is-player-open .sidebar {
   display: none !important;
 }
 
@@ -3566,6 +3570,1508 @@ html[lang="ar"] .story-card .card-title {
   .samaa-loader circle:nth-child(1) { opacity: 0.95; }
   .samaa-loader circle:nth-child(2) { opacity: 0.60; }
   .samaa-loader circle:nth-child(3) { opacity: 0.32; }
+}
+
+/* =========================================================================
+ * Fix 1: Accessibility, Cheap-Phone Speed, Offline, Favourites, Playlists & Words
+ * ========================================================================= */
+
+/* Respect OS font scaling & enforce minimum readable text */
+html {
+  font-size: 100%;
+}
+
+html[lang="ar"] {
+  font-size: 106.25%;
+}
+
+/* Full player must remain scrollable at 200% zoom and large text */
+.full-player {
+  height: auto;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+}
+
+.mobile-tab {
+  font-size: 0.8125rem;
+}
+
+.lang-cycle-btn {
+  min-height: 44px;
+}
+
+/* Larger elder-friendly seek/volume slider track (6px) and thumb (22px) */
+.range-slider::-webkit-slider-runnable-track {
+  height: 6px;
+}
+
+.range-slider::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+}
+
+.range-slider::-moz-range-track,
+.range-slider::-moz-range-progress {
+  height: 6px;
+}
+
+.range-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+}
+
+.full-player-transport {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.full-player-utility-right {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Offline status banner (36px height, #1F1B16 elevated surface) */
+.offline-banner {
+  min-height: 36px;
+  padding: 6px 14px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background: #1F1B16;
+  border: 1px solid var(--hairline-strong);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Toast with interactive Undo / Retry button */
+.toast.has-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toast.is-visible.has-action {
+  pointer-events: auto;
+}
+
+.toast-action-btn {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: var(--radius-btn);
+  background: var(--brass-tint-strong);
+  border: 1px solid var(--brass-edge);
+  color: var(--gold-bright);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.toast-action-btn:hover {
+  background: var(--gold);
+  color: var(--canvas);
+}
+
+/* Card heart button on videos & albums (44x44px touch target) */
+.cover-card-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-title-link:hover {
+  color: var(--gold-bright);
+}
+
+.card-fav-btn {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  z-index: 2;
+  inline-size: 44px;
+  block-size: 44px;
+  background: rgba(13, 11, 9, 0.72);
+  border: 1px solid rgba(243, 236, 225, 0.16);
+  color: var(--text-primary);
+}
+
+.card-fav-btn:hover {
+  background: rgba(13, 11, 9, 0.88);
+  border-color: var(--brass-edge);
+}
+
+.card-fav-btn.is-active {
+  color: var(--gold-bright);
+  border-color: var(--brass-edge);
+}
+
+/* Continue listening progress bar */
+.continue-progress {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--groove);
+  overflow: hidden;
+  margin-top: 4px;
+  direction: ltr;
+}
+
+.continue-progress-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 999px;
+}
+
+/* Browse filter overflow safety */
+.browse-filter-bar,
+.filter-select-row {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Favourites tabs & device-only playlists */
+.fav-tabs {
+  flex-wrap: wrap;
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.playlists-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.playlist-list,
+.playlist-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.playlist-card,
+.playlist-track-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(246, 239, 228, 0.035);
+  border: 1px solid var(--hairline);
+}
+
+.playlist-track-item {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+}
+
+.playlist-card-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.playlist-card-icon {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 10px;
+  background: var(--brass-tint);
+  color: var(--amber);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.playlist-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.playlist-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.playlist-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.playlist-form-divider {
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+}
+
+.playlist-text-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-btn);
+  background: rgba(246, 239, 228, 0.06);
+  border: 1px solid var(--hairline-strong);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.playlist-text-input:focus {
+  border-color: var(--gold);
+  outline: none;
+}
+
+.playlist-form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Qasida words drawer */
+.words-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.words-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.words-text {
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+}
+
+.words-block-ar .words-text {
+  font-family: var(--font-ar-display);
+  font-size: 1.35rem;
+  line-height: 2;
+}
+
+/* PWA install CTA & iOS 2-step guide */
+.install-cta-wrap {
+  margin-top: 4px;
+}
+
+.ios-install-guide {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(246, 239, 228, 0.035);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.search-count-live {
+  margin: 0;
+}
+
+/* Cheap-phone speed & mobile fixes (< 960px) */
+@media (max-width: 959px) {
+  .full-player-backdrop img {
+    display: none;
+  }
+
+  .mobile-header,
+  .mobile-tabs,
+  .player-dock {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(19, 16, 13, 0.97);
+  }
+
+  .player-dock-inner {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 4px;
+  }
+
+  .player-dock-extras {
+    display: flex;
+    align-items: center;
+  }
+
+  .player-dock-extras .desktop-only,
+  .player-dock-extras .desktop-only-btn {
+    display: none;
+  }
+
+  .queue-item-controls {
+    gap: 4px;
+  }
+
+  .queue-item-controls .icon-btn {
+    inline-size: 36px;
+    block-size: 36px;
+  }
+
+  .full-player-transport {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-select-row {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-inline-end: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  html[dir="rtl"] .filter-select-row {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .filter-select {
+    max-width: 100%;
+  }
+
+  .full-player-transport {
+    gap: 6px;
+  }
+
+  .full-player-transport .icon-btn:not(.skip-15-btn) {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+}
+
+/* =========================================================================
+ * Fix 2: Logo Motion, Transitions, Responsive Grids, Tap Targets, Contrast & RTL
+ * ========================================================================= */
+
+/* 1. Opening Screen (< 1.5s, pointer-events: none, CSS-guaranteed auto-hide) */
+.samaa-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--canvas);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: samaaSplashOut 200ms ease 1240ms forwards;
+}
+
+.samaa-splash-logo {
+  --logo-size: min(260px, 62vw);
+}
+
+@keyframes samaaSplashOut {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* 2. Animated Radio Samaa Brand Logo (transform, opacity, stroke-dashoffset only) */
+.samaa-logo {
+  display: block;
+  width: var(--logo-size, 300px);
+  height: var(--logo-size, 300px);
+  overflow: visible;
+  transform: none !important;
+}
+
+.samaa-logo .figure {
+  opacity: 0;
+  animation: samaaFigureIn 420ms var(--ease-draw) 0ms forwards;
+}
+
+.samaa-logo .ring {
+  fill: none;
+  stroke: var(--gold);
+  stroke-linecap: round;
+  stroke-dasharray: var(--ring-len);
+  stroke-dashoffset: var(--ring-len);
+  opacity: 0;
+}
+
+.samaa-logo .ring-1 {
+  --ring-opacity: 1;
+  animation: samaaRingDraw 520ms var(--ease-draw) 200ms forwards;
+}
+
+.samaa-logo .ring-2 {
+  --ring-opacity: 0.72;
+  animation: samaaRingDraw 540ms var(--ease-draw) 440ms forwards;
+}
+
+.samaa-logo .ring-3 {
+  --ring-opacity: 0.46;
+  animation: samaaRingDraw 560ms var(--ease-draw) 680ms forwards;
+}
+
+.samaa-logo[data-weight="ui"] .ring-2 {
+  --ring-opacity: 0.78;
+}
+
+.samaa-logo[data-weight="ui"] .ring-3 {
+  --ring-opacity: 0.56;
+}
+
+.samaa-logo .wave-group {
+  opacity: 1;
+  transition: opacity 600ms ease;
+}
+
+.samaa-logo .wave {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 4;
+  transform-origin: 0px 0px;
+  transform: scale(1);
+  opacity: 0;
+  will-change: transform, opacity;
+  --wave-peak: 0.40;
+  animation: samaaWaveOut 7200ms var(--ease-wave) infinite;
+}
+
+.samaa-logo[data-weight="ui"] .wave {
+  stroke-width: 7;
+}
+
+.samaa-logo .wave-1 {
+  animation-delay: 1200ms;
+}
+
+.samaa-logo .wave-2 {
+  animation-delay: 4800ms;
+}
+
+.samaa-logo[data-state="playing"] .wave {
+  --wave-peak: 0.48;
+  animation-duration: 5200ms;
+}
+
+.samaa-logo[data-state="playing"] .wave-1 {
+  animation-delay: 1200ms;
+}
+
+.samaa-logo[data-state="playing"] .wave-2 {
+  animation-delay: 3800ms;
+}
+
+.samaa-logo[data-skip-intro="true"] .figure {
+  animation: none;
+  opacity: 1;
+}
+
+.samaa-logo[data-skip-intro="true"] .ring {
+  animation: none;
+  stroke-dashoffset: 0;
+  opacity: var(--ring-opacity);
+}
+
+.samaa-logo[data-skip-intro="true"][data-state="playing"] .wave-1 {
+  animation-delay: 0ms;
+}
+
+.samaa-logo[data-skip-intro="true"][data-state="playing"] .wave-2 {
+  animation-delay: -2600ms;
+}
+
+.samaa-logo[data-state="paused"] .wave-group {
+  opacity: 0;
+}
+
+.samaa-logo[data-state="paused"] .wave {
+  animation-play-state: paused;
+}
+
+@keyframes samaaFigureIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes samaaRingDraw {
+  0% {
+    stroke-dashoffset: var(--ring-len);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--ring-opacity);
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: var(--ring-opacity);
+  }
+}
+
+@keyframes samaaWaveOut {
+  0% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  14% {
+    opacity: var(--wave-peak, 0.40);
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+/* Home header animated logo placement (300px desktop, 180px phone) */
+.home-scene-art-primary {
+  inset-inline-end: 36px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 300px;
+  height: 300px;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  z-index: 1;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.home-scene-copy {
+  max-width: min(620px, calc(100% - 350px));
+}
+
+.home-scene-logo {
+  --logo-size: 300px;
+}
+
+.about-brand-mark.about-brand-logo {
+  --logo-size: 96px;
+  width: 96px;
+  height: 96px;
+}
+
+.full-player-art-wrap {
+  margin-top: 24px;
+}
+
+.full-player-art-wrap.is-brand-logo {
+  width: 300px;
+  height: 300px;
+  margin-inline: auto;
+}
+
+.full-player-logo {
+  --logo-size: 300px;
+}
+
+/* 3. Soft Rounded Halo for Square Album Covers in Full Player (replaces circular clash) */
+.player-art-halo {
+  inset: -16px;
+}
+
+.player-art-halo span {
+  inset: 0 !important;
+  border-radius: 20px;
+  border: 1.5px solid rgba(212, 155, 75, 0.34);
+  background: radial-gradient(circle, rgba(212, 155, 75, 0.14) 0%, transparent 72%);
+  transform: scale(1);
+  opacity: 0.22;
+}
+
+.full-player[data-state="paused"] .player-art-halo span {
+  opacity: 0.22;
+  transform: scale(1);
+}
+
+.full-player[data-state="playing"] .player-art-halo span {
+  animation: samaaSoftHalo 3600ms var(--ease-breath) infinite;
+}
+
+@keyframes samaaSoftHalo {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(1.03);
+  }
+}
+
+/* 4. Screen, Player, Drawer, and Modal Transitions (GPU-only; backwards fill prevents fixed-position trapping) */
+#view-container.view-entering {
+  animation: samaaViewIn 220ms var(--ease-draw) backwards;
+}
+
+@keyframes samaaViewIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.full-player {
+  transition: transform 280ms var(--ease-draw), opacity 280ms var(--ease-draw);
+}
+
+.full-player.is-entering {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.full-player.is-closing {
+  opacity: 0;
+  transform: translateY(28px);
+  transition-duration: 220ms;
+  pointer-events: none;
+}
+
+.drawer-backdrop {
+  opacity: 0;
+  transition: opacity 180ms var(--ease-draw);
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+}
+
+.drawer {
+  opacity: 0;
+  transform: translateX(24px);
+  transition: transform 240ms var(--ease-draw), opacity 240ms var(--ease-draw);
+}
+
+html[dir="rtl"] .drawer {
+  transform: translateX(-24px);
+}
+
+.drawer.is-open {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.modal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.97);
+  transition: transform 200ms var(--ease-draw), opacity 200ms var(--ease-draw);
+}
+
+.modal.is-open {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* 5. Touch Press, Heart Pop, 3-Bar Now-Playing Indicator, and Opacity-Only Hover Glow */
+.btn-primary:active:not(:disabled),
+.btn-secondary:active:not(:disabled),
+.btn-frosted:active:not(:disabled),
+.btn-ghost:active:not(:disabled),
+.play-btn:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.media-card:active,
+.filter-chip:active,
+.utility-pill-btn:active,
+.mini-pill-btn:active {
+  transform: scale(0.97);
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+}
+
+.is-heart-pop {
+  animation: samaaHeartPop 260ms var(--ease-draw) 1;
+}
+
+@keyframes samaaHeartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.samaa-bars {
+  width: auto;
+  height: 14px;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+
+.samaa-bars i {
+  display: block;
+  width: 2px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--gold);
+  transform-origin: bottom center;
+  transform: scaleY(0.35);
+}
+
+[data-playing="true"] .samaa-bars i:nth-child(1),
+.player-dock[data-state="playing"] .samaa-bars i:nth-child(1) {
+  animation: samaaBarPulse 900ms ease-in-out infinite 0ms;
+}
+
+[data-playing="true"] .samaa-bars i:nth-child(2),
+.player-dock[data-state="playing"] .samaa-bars i:nth-child(2) {
+  animation: samaaBarPulse 1100ms ease-in-out infinite 180ms;
+}
+
+[data-playing="true"] .samaa-bars i:nth-child(3),
+.player-dock[data-state="playing"] .samaa-bars i:nth-child(3) {
+  animation: samaaBarPulse 1300ms ease-in-out infinite 360ms;
+}
+
+@keyframes samaaBarPulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Swap expensive box-shadow hover transitions for GPU-friendly pseudo-element opacity */
+.cover-frame {
+  transition: none;
+}
+
+.cover-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--brass-edge);
+  background: radial-gradient(circle at 50% 85%, var(--theme-glow, rgba(212, 155, 75, 0.28)), transparent 74%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 240ms var(--ease-lantern);
+}
+
+.media-card:hover .cover-frame {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+}
+
+.media-card:hover .cover-frame::before {
+  opacity: 1;
+}
+
+.featured-video-media {
+  transition: transform 200ms var(--ease-lantern);
+}
+
+.featured-video-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--brass-edge);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms var(--ease-lantern);
+}
+
+.featured-video-media:hover {
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+}
+
+.featured-video-media:hover::after {
+  opacity: 1;
+}
+
+/* 6. Contrast Fixes (UI #5) */
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-unavailable {
+  color: rgba(246, 239, 228, 0.58) !important;
+}
+
+.play-btn.is-unavailable,
+.play-btn:disabled {
+  color: rgba(246, 239, 228, 0.52);
+}
+
+.icon-btn:disabled {
+  color: rgba(246, 239, 228, 0.44);
+}
+
+.mini-pill-btn:disabled {
+  opacity: 0.52;
+}
+
+/* 7. Overflow Containment & Tap Targets >= 44px (UI #1 & #4) */
+.app-shell,
+.browse-filter-bar {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.filter-select-row {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.filter-select,
+.select-input,
+.lang-cycle-btn,
+.mobile-menu-pill,
+.filter-chip,
+.segmented-btn,
+.text-btn,
+.utility-pill-btn,
+.mini-pill-btn,
+.status-pill-link,
+.btn-compact,
+.toast-action-btn,
+.story-source,
+.story-browse-link,
+.sidebar-queue-btn {
+  min-height: 44px;
+}
+
+.filter-select {
+  height: auto;
+  max-width: 100%;
+  min-width: 0;
+  padding-block: 8px;
+}
+
+.lang-btn {
+  min-height: 40px;
+}
+
+.nav-item {
+  min-height: 38px;
+}
+
+.sidebar-col-item {
+  min-height: 34px;
+}
+
+.drawer-menu .nav-item,
+.drawer-menu .sidebar-col-item,
+.drawer-menu .lang-btn {
+  min-height: 44px;
+}
+
+.player-dock-controls .icon-btn {
+  inline-size: 44px;
+  block-size: 44px;
+  width: 44px;
+  height: 44px;
+}
+
+.player-dock-seek .range-slider {
+  height: 36px;
+}
+
+/* 8. Arabic True RTL Mirror & Non-Inflated Root Font Size (UI #3) */
+html[lang="ar"] {
+  font-size: 100%;
+}
+
+html[lang="ar"] body {
+  font-size: 1rem;
+}
+
+html[dir="rtl"] .search-browse-tile img {
+  transform: rotate(-10deg);
+}
+
+html[dir="rtl"] .search-browse-tile {
+  background:
+    radial-gradient(circle at 15% 30%, var(--theme-glow) 0%, transparent 65%),
+    linear-gradient(225deg, var(--theme-bg, #1C1712) 0%, rgba(12, 10, 9, 0.92) 100%);
+}
+
+html[dir="rtl"] .home-scene {
+  background:
+    radial-gradient(ellipse 68% 82% at 18% 28%, rgba(212, 155, 75, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 58% 76% at 82% 86%, rgba(44, 78, 122, 0.36) 0%, transparent 66%),
+    linear-gradient(225deg, #111828 0%, #17120D 52%, #0E1B1F 100%);
+}
+
+html[dir="rtl"] .talks-header {
+  background:
+    radial-gradient(ellipse 65% 80% at 15% 30%, var(--theme-glow) 0%, transparent 65%),
+    linear-gradient(215deg, var(--theme-bg) 0%, #0E1411 100%);
+}
+
+html[dir="rtl"] .detail-header {
+  background:
+    radial-gradient(ellipse 65% 80% at 85% 20%, var(--theme-glow) 0%, transparent 68%),
+    linear-gradient(200deg, var(--theme-bg, #181410) 0%, rgba(12, 10, 9, 0.45) 100%);
+}
+
+html[dir="rtl"] .featured-video-card {
+  background:
+    radial-gradient(ellipse 60% 90% at 15% 30%, var(--theme-glow, rgba(212, 155, 75, 0.24)) 0%, transparent 70%),
+    linear-gradient(225deg, var(--theme-bg, var(--surface)) 0%, rgba(16, 13, 10, 0.94) 100%);
+}
+
+html[dir="rtl"] .player-dock {
+  background:
+    radial-gradient(ellipse 40% 100% at 88% 50%, var(--theme-glow, rgba(212, 155, 75, 0.16)) 0%, transparent 72%),
+    rgba(22, 19, 16, 0.90);
+}
+
+html[dir="rtl"] .full-player-backdrop {
+  background:
+    radial-gradient(circle at 70% 42%, var(--theme-glow, rgba(212, 155, 75, 0.3)) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(13, 11, 9, 0.32) 0%, #0D0B09 90%);
+}
+
+html[dir="rtl"] .cover-frame::after {
+  background: radial-gradient(circle at 70% 20%, var(--theme-accent, #E3B26B), transparent 72%);
+}
+
+/* 9. Desktop Fill, Responsive Card Grids (200-265px), 2-Line Clamp, No Orphan Rows (UI #8) */
+.view-container {
+  max-width: 1440px;
+}
+
+.card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.card-grid-collections {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card-grid-home-videos {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card-grid-ensembles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card-grid-videos {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.media-card .card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-meta-muted {
+  color: var(--text-muted);
+}
+
+/* 10. Full Player Desktop Alignment (UI #7) */
+.full-player-top .btn-ghost {
+  margin-inline-start: -12px;
+}
+
+.full-player-transport {
+  justify-content: center;
+  gap: 16px;
+}
+
+/* 11. Track Rows Fixed 44px Lead Column (UI #9) */
+.track-row,
+.track-row.is-unavailable {
+  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+}
+
+.track-row.is-unavailable .track-row-lead {
+  justify-content: center;
+}
+
+.track-index {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.track-meta-col {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* 12. Search Tiles Top-Start Alignment & Small Polish (UI #10 & #11) */
+.search-browse-tile {
+  align-items: flex-start;
+  padding: 14px;
+}
+
+.empty-state-mark {
+  opacity: 0.55;
+}
+
+.story-source {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.story-source:hover {
+  color: var(--text-secondary);
+  text-decoration: underline;
+}
+
+/* Responsive Breakpoints: 1024px–1279px */
+@media (max-width: 1279px) and (min-width: 960px) {
+  .main-content {
+    padding-inline: 32px;
+  }
+
+  .home-scene {
+    padding: 36px 32px;
+  }
+
+  .home-scene-art-primary {
+    inset-inline-end: 24px;
+    width: 220px;
+    height: 220px;
+  }
+
+  .home-scene-logo {
+    --logo-size: 220px;
+  }
+
+  .home-scene-copy {
+    max-width: calc(100% - 256px);
+  }
+
+  .card-grid-home-videos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-grid-collections {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* Responsive Breakpoints: Tablet & Phone (< 960px, incl. 768, 390, 320) */
+@media (max-width: 959px) {
+  .about-shortcuts-card {
+    display: none;
+  }
+
+  .home-scene {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    min-height: 0;
+  }
+
+  .home-scene-art-primary {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: 180px;
+    height: 180px;
+    margin-inline: auto;
+    opacity: 1;
+    z-index: 1;
+  }
+
+  .home-scene-copy {
+    max-width: 100%;
+  }
+
+  .home-scene-logo {
+    --logo-size: 180px;
+  }
+
+  .full-player-stage {
+    height: auto;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .full-player-art-wrap:not(.is-brand-logo) {
+    width: min(330px, 38dvh, calc(100vw - 48px));
+    margin: 24px auto 0;
+  }
+
+  .full-player-art-wrap.is-brand-logo {
+    width: 220px;
+    height: 220px;
+    margin: 24px auto 0;
+  }
+
+  .full-player-logo {
+    --logo-size: 220px;
+  }
+
+  .full-player-controls-col {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .full-player-transport {
+    gap: 8px;
+  }
+
+  /* Mobile mini dock: Info + Save (#mini-fav-btn) + Play (#mini-play-btn), gap 8px */
+  .player-dock-inner {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
+  .player-dock-extras {
+    order: 2;
+  }
+
+  .player-dock-center {
+    order: 3;
+  }
+
+  html[dir="rtl"] .player-dock {
+    background: rgba(19, 16, 13, 0.97);
+  }
+
+  .drawer {
+    transform: translateY(28px);
+  }
+
+  html[dir="rtl"] .drawer {
+    transform: translateY(28px);
+  }
+
+  .drawer.is-open {
+    transform: translateY(0);
+  }
+
+  .card-grid-home-videos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-grid-collections {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card-grid-ensembles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .search-browse-tile {
+    align-items: flex-start;
+    padding: 14px;
+  }
+}
+
+/* Phone (< 768px, incl. 390 and 320): Home snap rails & 1fr Videos */
+@media (max-width: 767px) {
+  .home-rail-square {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 156px;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .home-rail-video {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(260px, 78vw);
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .home-rail-square::-webkit-scrollbar,
+  .home-rail-video::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-rail-square > *,
+  .home-rail-video > * {
+    scroll-snap-align: start;
+  }
+
+  .card-grid-videos,
+  .card-grid-ensembles:not(.home-rail-video) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+/* Tight Phone (<= 480px): keep track row alignment consistent */
+@media (max-width: 480px) {
+  .track-row,
+  .track-row.is-unavailable {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    padding-block: 8px;
+    padding-inline: 4px;
+    gap: 8px;
+  }
+
+  .track-row.is-unavailable .track-row-lead {
+    display: flex;
+  }
+
+  .track-meta-col {
+    display: none;
+  }
+}
+
+/* Extra-Narrow Phone Safety (320px - 360px) */
+@media (max-width: 360px) {
+  .main-content {
+    padding-inline: 12px;
+  }
+
+  .mobile-header {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+
+  .mobile-brand-link {
+    gap: 6px;
+  }
+
+  .mobile-brand-link .brand-name {
+    font-size: 0.98rem;
+  }
+
+  .lang-cycle-btn {
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 0.75rem;
+  }
+
+  .mobile-menu-pill {
+    padding: 0 9px;
+    font-size: 0.75rem;
+  }
+
+  .home-scene {
+    padding: 20px 14px;
+  }
+
+  .search-browse-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 13. Reduced Motion: Finished Static Logo & Zero Hover/Press Jumps (MOTION #6) */
+@media (prefers-reduced-motion: reduce) {
+  .samaa-splash {
+    display: none !important;
+  }
+
+  .samaa-logo .figure {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .samaa-logo .ring {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: var(--ring-opacity) !important;
+  }
+
+  .samaa-logo .wave-group,
+  .samaa-logo .wave {
+    animation: none !important;
+    opacity: 0 !important;
+    transform: none !important;
+  }
+
+  .samaa-bars i {
+    animation: none !important;
+    transform: scaleY(0.65) !important;
+  }
+
+  #view-container.view-entering,
+  .is-heart-pop {
+    animation: none !important;
+  }
+
+  .full-player,
+  .full-player.is-entering,
+  .full-player.is-closing,
+  .drawer,
+  .drawer.is-open,
+  .modal,
+  .modal.is-open,
+  .drawer-backdrop {
+    transition: none !important;
+  }
+
+  .media-card:hover,
+  .media-card:active,
+  .search-browse-tile:hover,
+  .featured-video-media:hover,
+  .video-facade-btn:hover .video-play-circle,
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-frosted:active,
+  .btn-ghost:active,
+  .play-btn:active,
+  .icon-btn:active,
+  .filter-chip:active,
+  .utility-pill-btn:active,
+  .mini-pill-btn:active {
+    transform: none !important;
+  }
+}
+
+/* Player buttons always stay on one row and never fall off a phone screen */
+.full-player-transport { flex-wrap: nowrap; }
+.full-player-utility-right { flex-wrap: nowrap; }
+.full-player-utility-right > * { white-space: nowrap; }
+
+/* Physical top-right heart on video covers so it never crowds left-aligned SVG titles in RTL */
+.cover-frame-video .card-fav-btn {
+  right: 10px;
+  left: auto;
+}
+
+/* Crisp custom chevron & spacing on select dropdowns (LTR & RTL) */
+.filter-select,
+.select-input {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-inline: 14px 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23B8AEA0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 12px;
+}
+
+html[dir="rtl"] .filter-select,
+html[dir="rtl"] .select-input {
+  background-position: left 12px center;
+}
+
+/* Tighten History source links on desktop mouse layouts while keeping 44px on touch screens */
+@media (min-width: 960px) {
+  .story-source,
+  .story-browse-link {
+    min-height: 30px;
+  }
+}
+
+@media (min-width: 768px) {
+  .full-player-utility-row { flex-wrap: nowrap; gap: 10px; }
+  .full-player-utility-right .utility-pill-btn { padding-inline: 11px; font-size: 0.8rem; }
+}
+
+@media (max-width: 959px) {
+  /* Remove remaining blur layers on mobile for cheap-phone smoothness */
+  .btn-frosted,
+  .player-popover,
+  .drawer-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .player-popover {
+    background: #161310;
+  }
+
+  /* Wrap search filter chips on phone so Talks is never clipped off-screen */
+  .search-filter-chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-inline-end: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  html[dir="rtl"] .search-filter-chips {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .full-player-transport { width: 100%; justify-content: space-between; gap: 0; }
+  .full-player-transport .icon-btn,
+  .full-player-transport .icon-btn:not(.skip-15-btn) { width: 44px; min-width: 0; height: 44px; }
+  .full-player-utility-row { flex-wrap: nowrap; gap: 6px; width: 100%; justify-content: space-between; }
+  .full-player-utility-left { flex: 0 0 44px; }
+  .full-player-utility-right { gap: 6px; min-width: 0; }
+  .full-player-utility-right button { padding-inline: 10px; font-size: 0.8rem; }
+}
+
+@media (max-width: 767px) and (max-height: 720px) {
+  .full-player-art-wrap.is-brand-logo { width: 150px; height: 150px; }
+  .full-player-stage { gap: 8px; }
+  .full-player-notes { display: none; }
+  .full-player-logo { --logo-size: 150px; }
+}
+
+@media (max-width: 480px) {
+  .track-sub-soon {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .full-player-stage, .full-player-controls-col { min-width: 0; max-width: 100%; }
+  .full-player-stage { grid-template-columns: minmax(0, 1fr); }
+  .full-player-utility-row { gap: 4px; }
+  .full-player-utility-right { gap: 4px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .full-player-utility-right::-webkit-scrollbar { display: none; }
+  .full-player-utility-right button { padding-inline: 8px; font-size: 0.78rem; gap: 4px; flex-shrink: 0; }
+}
+
+@media (max-width: 359px) {
+  .full-player-transport .icon-btn,
+  .full-player-transport .icon-btn:not(.skip-15-btn) { width: 38px; }
+}
+
+@media (max-width: 345px) {
+  .full-player-utility-right button svg { display: none; }
 }
 
 /* Closed panels must stay closed whatever display value a component sets */

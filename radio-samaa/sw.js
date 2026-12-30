@@ -1,5 +1,9 @@
 /* Radio Samaa Service Worker: caches the app shell only, never audio or video recordings. */
-const SHELL_CACHE = 'radio-samaa-shell-v9';
+const SHELL_CACHE = 'radio-samaa-shell-v12';
+const RUNTIME_CACHE = 'radio-samaa-runtime-v12';
+const MAX_RUNTIME_ENTRIES = 80;
+
+/* Lean upfront shell precache (core shell + share/touch PNGs); covers are cached lazily on fetch. */
 const APP_SHELL = [
   './',
   './index.html',
@@ -8,49 +12,32 @@ const APP_SHELL = [
   './catalogue.js',
   './catalogue.json',
   './manifest.webmanifest',
-  './favicon.svg',
-  './app_icon.svg',
-  './icon.svg',
-  './icon-maskable.svg',
-  './logo_mark.svg',
-  './logo_mark_ui.svg',
-  './logo_mark_small.svg',
-  './og_share_card.svg',
-  './icon-192.png',
-  './icon-512.png',
-  './cover_qasida.svg',
-  './cover_burda.svg',
-  './cover_mawlid.svg',
-  './cover_layla.svg',
-  './cover_archive.svg',
-  './cover_archive_80s90s.svg',
-  './cover_archive_1.svg',
-  './cover_archive_casa.svg',
-  './cover_talks.svg',
-  './cover_soundtest.svg',
-  './cover_video_qasida.svg',
-  './cover_video_mawlid.svg',
-  './cover_video_burda.svg',
-  './cover_v_ouijdane_qamarun.svg',
-  './cover_v_ouijdane_ya_imam_al_rusli.svg',
-  './cover_v_ouijdane_qamarun_vocals.svg',
-  './cover_v_ouijdane_kun_ma_allah.svg',
-  './cover_v_safaa_tashawwaqat_ruhi.svg',
-  './cover_v_safaa_rufiat_astaru.svg',
-  './cover_v_safaa_ikon_gallery.svg',
-  './cover_v_safaa_wahdartana.svg',
-  './cover_v_safaa_ya_arusal_hadra.svg',
-  './cover_v_safaa_al_fiyashiyya.svg',
-  './cover_v_safaa_hadhi_layla.svg'
+  './apple-touch-icon.png',
+  './og_share_card.png'
 ];
 
 const MEDIA_EXT_RE = /\.(mp3|m4a|aac|ogg|opus|wav|flac|mp4|webm|m3u8|ts)(\?.*)?$/i;
 const NETWORK_FIRST_RE = /\/(index\.html|style\.css|app\.js|catalogue\.js|catalogue\.json|manifest\.webmanifest)?$/i;
 
+function trimCache(cacheName, maxItems) {
+  return caches.open(cacheName).then((cache) =>
+    cache.keys().then((keys) => {
+      if (keys.length <= maxItems) return null;
+      return Promise.all(keys.slice(0, keys.length - maxItems).map((k) => cache.delete(k)));
+    })
+  ).catch(() => {});
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then((cache) =>
-      Promise.allSettled(APP_SHELL.map((asset) => cache.add(asset)))
+      Promise.allSettled(
+        APP_SHELL.map((asset) =>
+          fetch(new Request(asset, { cache: 'no-cache' }))
+            .then((res) => (res && res.status === 200 ? cache.put(asset, res) : null))
+            .catch(() => null)
+        )
+      )
     )
   );
   self.skipWaiting();
@@ -59,7 +46,11 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== SHELL_CACHE).map((key) => caches.delete(key)))
+      Promise.all(
+        keys
+          .filter((key) => key !== SHELL_CACHE && key !== RUNTIME_CACHE)
+          .map((key) => caches.delete(key))
+      )
     )
   );
   self.clients.claim();
@@ -82,10 +73,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  /* Network first for HTML, CSS, JS, manifest, and catalogue so updates reach installed phones cleanly. */
+  /* Network first (bypassing HTTP cache) for HTML, CSS, JS, manifest, and catalogue. */
   if (req.mode === 'navigate' || NETWORK_FIRST_RE.test(url.pathname)) {
     event.respondWith(
-      fetch(req)
+      fetch(req.url, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.status === 200 && res.type === 'basic') {
             const copy = res.clone();
@@ -93,23 +84,33 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+        .catch(() =>
+          caches.match(req).then((cached) => {
+            if (cached) return cached;
+            if (req.mode === 'navigate') {
+              return caches.match('./index.html').then((idx) => idx || new Response('', { status: 503 }));
+            }
+            return new Response('', { status: 503 });
+          })
+        )
     );
     return;
   }
 
-  /* Stale while revalidate for static SVG artwork and icons. */
+  /* Stale while revalidate for static artwork and icons, stored in bounded runtime cache. */
   event.respondWith(
-    caches.open(SHELL_CACHE).then((cache) =>
+    caches.open(RUNTIME_CACHE).then((cache) =>
       cache.match(req).then((cached) => {
-        const networkPromise = fetch(req)
+        const networkPromise = fetch(req.url, { cache: 'no-cache' })
           .then((res) => {
             if (res && res.status === 200 && res.type === 'basic') {
-              cache.put(req, res.clone()).catch(() => {});
+              cache.put(req, res.clone())
+                .then(() => trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES))
+                .catch(() => {});
             }
             return res;
           })
-          .catch(() => cached);
+          .catch(() => cached || new Response('', { status: 503 }));
         return cached || networkPromise;
       })
     )

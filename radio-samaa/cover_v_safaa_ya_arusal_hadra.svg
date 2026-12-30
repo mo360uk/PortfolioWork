@@ -57,17 +57,8 @@
   <rect width="1280" height="720" fill="url(#vs5_scrim)"/>
 
   <!-- Editorial typography block -->
-  <text x="96" y="168" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="4" fill="#D99F54">ENSEMBLE SAFAA UK</text>
-  <rect x="96" y="192" width="76" height="2" fill="url(#vs5_gold)"/>
-
-  <text x="96" y="308" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="600" fill="#F6EFE4">Yâ ‘arûsal hadra</text>
-  <text x="96" y="404" font-family="'Traditional Arabic', 'Geeza Pro', 'Arabic Typesetting', 'Segoe UI', serif" font-size="56" font-weight="700" fill="#E8C17A" text-anchor="start">&#x200F;يا عروس الحضرة&#x200F;</text>
-
-  <g stroke="#DA9F47" stroke-opacity="0.4" stroke-width="1">
-    <line x1="96" y1="468" x2="216" y2="468"/>
-    <polygon points="230,463 235,468 230,473 225,468" fill="#DA9F47" stroke="none"/>
-  </g>
-  <text x="96" y="514" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="500" letter-spacing="1.5" fill="#B8AEA0">2025</text>
+  <text x="96" y="340" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="600" fill="#F6EFE4">Yâ ‘arûsal hadra</text>
+  <text x="96" y="436" font-family="'Traditional Arabic', 'Geeza Pro', 'Arabic Typesetting', 'Segoe UI', serif" font-size="56" font-weight="700" fill="#E8C17A" text-anchor="start">&#x200F;يا عروس الحضرة&#x200F;</text>
 
   <rect x="36" y="36" width="1208" height="648" fill="none" stroke="#DA9F47" stroke-opacity="0.3" stroke-width="1"/>
   <rect x="44" y="44" width="1192" height="632" fill="none" stroke="#F3ECE1" stroke-opacity="0.09" stroke-width="0.75"/>

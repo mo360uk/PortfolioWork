@@ -423,7 +423,7 @@
     {
       "id": "ouijdane-nasheed-group",
       "title": "Ouijdane Nasheed Group",
-      "title_ar": "Ouijdane Nasheed Group",
+      "title_ar": "فرقة وجدان للإنشاد",
       "title_fr": "Ouijdane Nasheed Group",
       "place": null,
       "cover": "cover_video_mawlid.svg",
@@ -433,7 +433,7 @@
     {
       "id": "ensemble-safaa-uk",
       "title": "Ensemble Safaa UK",
-      "title_ar": "Ensemble Safaa UK",
+      "title_ar": "فرقة صفاء المملكة المتحدة",
       "title_fr": "Ensemble Safaa (Royaume-Uni)",
       "place": "Birmingham, UK",
       "cover": "cover_video_burda.svg",
@@ -542,7 +542,7 @@
     {
       "id": "safaa-rufiat-astaru-l-bayni",
       "title": "Rufi'at Astaru'l Bayni",
-      "title_ar": "رفعت استار البين",
+      "title_ar": "رفعت أستار البين",
       "title_fr": "Rufi'at Astaru'l Bayni",
       "rawTitle": "Ensemble Safaa UK Official | Qasida | Rufi‘at –Astâru’l Bayni | رفعت استار البين",
       "group": "ensemble-safaa-uk",
@@ -561,7 +561,7 @@
     {
       "id": "safaa-soul-city-arts-ikon-gallery",
       "title": "Ensemble Safaa UK and Soul City Arts, Birmingham IKON Gallery",
-      "title_ar": "Ensemble Safaa UK وSoul City Arts، معرض أيكون برمنغهام",
+      "title_ar": "فرقة صفاء المملكة المتحدة وسول سيتي آرتس، معرض أيكون برمنغهام",
       "title_fr": "Ensemble Safaa UK et Soul City Arts, IKON Gallery de Birmingham",
       "rawTitle": "Ensemble Safaa UK x Soul City Arts - Birmingham IKON Gallery",
       "group": "ensemble-safaa-uk",
@@ -618,7 +618,7 @@
     {
       "id": "safaa-al-fiyashiyya",
       "title": "Al Fiyashiyya",
-      "title_ar": "القَصِيدَةُ الْفِيأَشِيَّة",
+      "title_ar": "القصيدة الفياشية",
       "title_fr": "Al Fiyashiyya",
       "rawTitle": "Ensemble Safaa UK Official | Qasida | Al-Fiyashiyya | القَصِيدَةُ الْفِيأَشِيَّة",
       "group": "ensemble-safaa-uk",
@@ -637,7 +637,7 @@
     {
       "id": "safaa-sacred-harmonies-hadhi-layla-part-1",
       "title": "Sacred Harmonies: Hādhi Laylā qad badat (Part 1)",
-      "title_ar": "هَٰذِه لَيْلَىٰ قَدْ بَدَتْ (الجزء 1)",
+      "title_ar": "هذه ليلى قد بدت (الجزء 1)",
       "title_fr": "Sacred Harmonies : Hādhi Laylā qad badat (Partie 1)",
       "rawTitle": "Part 1 | Sacred Harmonies - Hādhi Laylā qad badat | هَٰذِه لَيْلَىٰ قَدْ بَدَتْ",
       "group": "ensemble-safaa-uk",
