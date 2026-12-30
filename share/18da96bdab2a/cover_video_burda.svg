@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="vb_bg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#17100B"/>
+      <stop offset="55%" stop-color="#100C08"/>
+      <stop offset="100%" stop-color="#0A0806"/>
+    </linearGradient>
+    <radialGradient id="vb_glow" cx="50%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#F8D89A" stop-opacity="0.48"/>
+      <stop offset="32%" stop-color="#D49B4B" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#100C08" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vb_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4D79D"/>
+      <stop offset="50%" stop-color="#D49B4B"/>
+      <stop offset="100%" stop-color="#865322"/>
+    </linearGradient>
+    <pattern id="vb_sebka" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 22 0 L 44 22 L 22 44 L 0 22 Z" fill="none" stroke="#D49B4B" stroke-opacity="0.16" stroke-width="0.9"/>
+      <path d="M 22 8 L 36 22 L 22 36 L 8 22 Z" fill="none" stroke="#F3ECE1" stroke-opacity="0.09" stroke-width="0.7"/>
+    </pattern>
+    <g id="vb_pin">
+      <path d="M 48 72 L 48 48 L 72 48" fill="none" stroke="#D49B4B" stroke-opacity="0.52" stroke-width="1.3"/>
+      <polygon points="60,54 66,60 60,66 54,60" fill="none" stroke="#F3ECE1" stroke-opacity="0.35" stroke-width="0.9"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#vb_bg)"/>
+
+  <!-- Wide courtyard sebka wings -->
+  <rect x="96" y="88" width="1088" height="232" fill="url(#vb_sebka)"/>
+  <rect x="96" y="88" width="1088" height="544" fill="none" stroke="url(#vb_gold)" stroke-opacity="0.4" stroke-width="1.3"/>
+  <rect x="108" y="100" width="1064" height="520" fill="none" stroke="#F3ECE1" stroke-opacity="0.14" stroke-width="0.8"/>
+
+  <!-- Side colonnade arches -->
+  <path d="M 156 632 L 156 364 C 156 264, 214 218, 280 218 C 346 218, 404 264, 404 364 L 404 632 Z" fill="#120D09" fill-opacity="0.76" stroke="url(#vb_gold)" stroke-opacity="0.5" stroke-width="1.5"/>
+  <path d="M 876 632 L 876 364 C 876 264, 934 218, 1000 218 C 1066 218, 1124 264, 1124 364 L 1124 632 Z" fill="#120D09" fill-opacity="0.76" stroke="url(#vb_gold)" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <!-- Central sanctuary horseshoe arch fully contained inside 16:9 frame -->
+  <path d="M 442 632 L 442 362 C 398 330, 396 232, 468 174 C 516 134, 586 120, 640 108 C 694 120, 764 134, 812 174 C 884 232, 882 330, 838 362 L 838 632 Z" fill="#150F0A" stroke="url(#vb_gold)" stroke-width="2.2"/>
+  <path d="M 484 632 L 484 374 C 450 348, 448 268, 506 216 C 546 180, 594 166, 640 154 C 686 166, 734 180, 774 216 C 832 268, 830 348, 796 374 L 796 632 Z" fill="#110C08" stroke="#F3ECE1" stroke-opacity="0.34" stroke-width="1.1"/>
+
+  <!-- Warm sanctuary lantern glow -->
+  <circle cx="640" cy="360" r="220" fill="url(#vb_glow)"/>
+  <line x1="640" y1="154" x2="640" y2="292" stroke="url(#vb_gold)" stroke-width="1.4"/>
+  <g>
+    <rect x="606" y="326" width="68" height="68" fill="#18110B" stroke="url(#vb_gold)" stroke-width="1.6"/>
+    <rect x="606" y="326" width="68" height="68" fill="#18110B" stroke="url(#vb_gold)" stroke-width="1.6" transform="rotate(45 640 360)"/>
+    <circle cx="640" cy="360" r="14" fill="#FFF3D9" stroke="#D49B4B" stroke-width="1.5"/>
+  </g>
+  <line x1="640" y1="410" x2="640" y2="490" stroke="url(#vb_gold)" stroke-opacity="0.6" stroke-width="1.1"/>
+  <polygon points="640,490 648,506 640,528 632,506" fill="#251A10" stroke="url(#vb_gold)" stroke-width="1.1"/>
+
+  <!-- Threshold line -->
+  <line x1="156" y1="632" x2="1124" y2="632" stroke="url(#vb_gold)" stroke-opacity="0.55" stroke-width="1.4"/>
+
+  <!-- Full 16:9 registration frame -->
+  <rect x="36" y="36" width="1208" height="648" fill="none" stroke="#D49B4B" stroke-opacity="0.28" stroke-width="1"/>
+  <rect x="44" y="44" width="1192" height="632" fill="none" stroke="#F3ECE1" stroke-opacity="0.08" stroke-width="0.75"/>
+  <use href="#vb_pin"/>
+  <use href="#vb_pin" transform="translate(1280 0) scale(-1 1)"/>
+  <use href="#vb_pin" transform="translate(0 720) scale(1 -1)"/>
+  <use href="#vb_pin" transform="translate(1280 720) scale(-1 -1)"/>
+</svg>

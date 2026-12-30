@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="b_bg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#17100B"/>
+      <stop offset="55%" stop-color="#100C08"/>
+      <stop offset="100%" stop-color="#0A0806"/>
+    </linearGradient>
+    <radialGradient id="b_sanctuaryGlow" cx="50%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#F8D89A" stop-opacity="0.54"/>
+      <stop offset="28%" stop-color="#D49B4B" stop-opacity="0.26"/>
+      <stop offset="65%" stop-color="#874F20" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#100C08" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="b_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4D79D"/>
+      <stop offset="50%" stop-color="#D49B4B"/>
+      <stop offset="100%" stop-color="#865322"/>
+    </linearGradient>
+    <linearGradient id="b_archFill" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#291D12" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#1A130C" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0E0B08" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="b_floorLight" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#E3B26B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0A0806" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="b_blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="b_softBlur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <pattern id="b_sebka" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 22 0 L 44 22 L 22 44 L 0 22 Z" fill="none" stroke="#D49B4B" stroke-opacity="0.16" stroke-width="0.9"/>
+      <path d="M 22 8 L 36 22 L 22 36 L 8 22 Z" fill="none" stroke="#F3ECE1" stroke-opacity="0.09" stroke-width="0.7"/>
+    </pattern>
+
+    <clipPath id="b_alfizClip">
+      <rect x="116" y="92" width="568" height="310"/>
+    </clipPath>
+
+    <g id="b_lanternRay">
+      <polygon points="400,322 411,366 400,378 389,366" fill="#2B1D10" stroke="url(#b_gold)" stroke-width="1"/>
+      <polygon points="400,322 411,366 400,378" fill="#F2CB7D" fill-opacity="0.26"/>
+    </g>
+
+    <g id="b_cornerPin">
+      <path d="M 50 74 L 50 50 L 74 50" fill="none" stroke="#D49B4B" stroke-opacity="0.52" stroke-width="1.2"/>
+      <polygon points="62,56 68,62 62,68 56,62" fill="none" stroke="#F3ECE1" stroke-opacity="0.35" stroke-width="0.8"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#b_bg)"/>
+
+  <!-- Carved spandrel sebka lattice inside alfiz header -->
+  <g clip-path="url(#b_alfizClip)">
+    <rect x="116" y="92" width="568" height="310" fill="url(#b_sebka)"/>
+  </g>
+
+  <!-- Alfiz rectangular plaster surround -->
+  <rect x="116" y="92" width="568" height="612" fill="none" stroke="url(#b_gold)" stroke-opacity="0.45" stroke-width="1.4"/>
+  <rect x="128" y="104" width="544" height="588" fill="none" stroke="#F3ECE1" stroke-opacity="0.16" stroke-width="0.8"/>
+
+  <!-- Outer horseshoe arch silhouette filling over sebka -->
+  <path d="M 184 704 L 184 396 C 134 360, 130 250, 212 184 C 266 140, 342 126, 400 112 C 458 126, 534 140, 588 184 C 670 250, 666 360, 616 396 L 616 704 Z" fill="url(#b_archFill)" stroke="url(#b_gold)" stroke-width="2.2"/>
+
+  <!-- Twin architectural column shafts and capitals -->
+  <g stroke="url(#b_gold)" fill="#150F0A">
+    <rect x="150" y="396" width="34" height="278" stroke-width="1.2"/>
+    <rect x="616" y="396" width="34" height="278" stroke-width="1.2"/>
+    <line x1="167" y1="410" x2="167" y2="660" stroke="#F3ECE1" stroke-opacity="0.22" stroke-width="0.8"/>
+    <line x1="633" y1="410" x2="633" y2="660" stroke="#F3ECE1" stroke-opacity="0.22" stroke-width="0.8"/>
+    <polygon points="142,396 192,396 184,418 150,418" stroke-width="1.2"/>
+    <polygon points="608,396 658,396 650,418 616,418" stroke-width="1.2"/>
+  </g>
+
+  <!-- Nested carved arch 2 -->
+  <path d="M 222 704 L 222 408 C 178 376, 174 282, 246 222 C 292 182, 352 168, 400 154 C 448 168, 508 182, 554 222 C 626 282, 622 376, 578 408 L 578 704 Z" fill="#130E09" fill-opacity="0.72" stroke="url(#b_gold)" stroke-opacity="0.82" stroke-width="1.6"/>
+
+  <!-- Nested carved arch 3 (innermost glowing sanctuary) -->
+  <path d="M 260 704 L 260 420 C 224 392, 222 312, 278 260 C 316 226, 362 212, 400 200 C 438 212, 484 226, 522 260 C 578 312, 576 392, 540 420 L 540 704 Z" fill="#110C08" stroke="#F3ECE1" stroke-opacity="0.34" stroke-width="1.1"/>
+
+  <!-- Sanctuary radial lamplight and floor reflection -->
+  <circle cx="400" cy="390" r="245" fill="url(#b_sanctuaryGlow)"/>
+  <polygon points="260,640 540,640 578,704 222,704" fill="url(#b_floorLight)"/>
+
+  <!-- Delicate geometric threshold steps -->
+  <g fill="none" stroke="url(#b_gold)">
+    <line x1="260" y1="640" x2="540" y2="640" stroke-opacity="0.45" stroke-width="1"/>
+    <line x1="222" y1="672" x2="578" y2="672" stroke-opacity="0.32" stroke-width="1"/>
+    <line x1="150" y1="704" x2="650" y2="704" stroke-opacity="0.55" stroke-width="1.4"/>
+  </g>
+
+  <!-- Hanging lantern chain from arch apex -->
+  <g stroke="url(#b_gold)" fill="#18120B">
+    <line x1="400" y1="200" x2="400" y2="322" stroke-width="1.4"/>
+    <polygon points="400,224 406,232 400,240 394,232" stroke-width="1"/>
+    <polygon points="400,262 408,272 400,282 392,272" stroke-width="1.1"/>
+    <circle cx="400" cy="304" r="4.5" fill="#E3B26B"/>
+  </g>
+
+  <!-- Suspended 8-fold geometric sanctuary lantern -->
+  <circle cx="400" cy="390" r="78" fill="#E3B26B" fill-opacity="0.22" filter="url(#b_blur)"/>
+  <g>
+    <circle cx="400" cy="390" r="70" fill="none" stroke="#D49B4B" stroke-opacity="0.38" stroke-width="1"/>
+    <use href="#b_lanternRay" transform="rotate(0 400 390)"/>
+    <use href="#b_lanternRay" transform="rotate(45 400 390)"/>
+    <use href="#b_lanternRay" transform="rotate(90 400 390)"/>
+    <use href="#b_lanternRay" transform="rotate(135 400 390)"/>
+    <use href="#b_lanternRay" transform="rotate(180 400 390)"/>
+    <use href="#b_lanternRay" transform="rotate(225 400 390)"/>
+    <use href="#b_lanternRay" transform="rotate(270 400 390)"/>
+    <use href="#b_lanternRay" transform="rotate(315 400 390)"/>
+    <rect x="366" y="356" width="68" height="68" fill="#18110B" fill-opacity="0.7" stroke="url(#b_gold)" stroke-width="1.4"/>
+    <rect x="366" y="356" width="68" height="68" fill="#18110B" fill-opacity="0.7" stroke="url(#b_gold)" stroke-width="1.4" transform="rotate(45 400 390)"/>
+    <circle cx="400" cy="390" r="24" fill="#F8D89A" fill-opacity="0.45" filter="url(#b_softBlur)"/>
+    <circle cx="400" cy="390" r="14" fill="#FFF3D9" stroke="#D49B4B" stroke-width="1.5"/>
+  </g>
+
+  <!-- Vertical light tassel below lantern -->
+  <line x1="400" y1="460" x2="400" y2="546" stroke="url(#b_gold)" stroke-opacity="0.6" stroke-width="1.1"/>
+  <polygon points="400,546 408,562 400,584 392,562" fill="#251A10" stroke="url(#b_gold)" stroke-width="1.1"/>
+
+  <!-- Series registration frame -->
+  <rect x="36" y="36" width="728" height="728" fill="none" stroke="#D49B4B" stroke-opacity="0.26" stroke-width="1"/>
+  <rect x="44" y="44" width="712" height="712" fill="none" stroke="#F3ECE1" stroke-opacity="0.08" stroke-width="0.75"/>
+  <use href="#b_cornerPin" transform="rotate(0 400 400)"/>
+  <use href="#b_cornerPin" transform="rotate(90 400 400)"/>
+  <use href="#b_cornerPin" transform="rotate(180 400 400)"/>
+  <use href="#b_cornerPin" transform="rotate(270 400 400)"/>
+</svg>

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="a_bg" cx="50%" cy="50%" r="74%">
+      <stop offset="0%" stop-color="#1E1812"/>
+      <stop offset="55%" stop-color="#130F0C"/>
+      <stop offset="100%" stop-color="#0B0907"/>
+    </radialGradient>
+    <linearGradient id="a_lampWash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6D79A" stop-opacity="0.22"/>
+      <stop offset="46%" stop-color="#D49B4B" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#090706" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="a_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3D496"/>
+      <stop offset="50%" stop-color="#D49B4B"/>
+      <stop offset="100%" stop-color="#7E5220"/>
+    </linearGradient>
+    <linearGradient id="a_clay" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A66542"/>
+      <stop offset="100%" stop-color="#5A331E"/>
+    </linearGradient>
+    <linearGradient id="a_stone" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312921"/>
+      <stop offset="100%" stop-color="#1B1612"/>
+    </linearGradient>
+
+    <clipPath id="a_tileClip">
+      <rect x="94" y="94" width="612" height="612"/>
+    </clipPath>
+
+    <!-- Single Zellige 8-point star tile centered at (0,0), pitch 204 -->
+    <g id="a_starTile">
+      <!-- Outer bevelled squares -->
+      <rect x="-58" y="-58" width="116" height="116" fill="url(#a_stone)" stroke="url(#a_gold)" stroke-width="1.5"/>
+      <rect x="-58" y="-58" width="116" height="116" fill="url(#a_stone)" stroke="url(#a_gold)" stroke-width="1.5" transform="rotate(45)"/>
+      <!-- Inner carved terracotta octagram -->
+      <rect x="-42" y="-42" width="84" height="84" fill="url(#a_clay)" fill-opacity="0.72" stroke="#F3ECE1" stroke-opacity="0.34" stroke-width="0.9"/>
+      <rect x="-42" y="-42" width="84" height="84" fill="url(#a_clay)" fill-opacity="0.72" stroke="#F3ECE1" stroke-opacity="0.34" stroke-width="0.9" transform="rotate(45)"/>
+      <!-- Inner recessed dark octagon -->
+      <rect x="-22" y="-22" width="44" height="44" fill="#140F0B" stroke="url(#a_gold)" stroke-width="1.1"/>
+      <rect x="-22" y="-22" width="44" height="44" fill="#140F0B" stroke="url(#a_gold)" stroke-width="1.1" transform="rotate(45)"/>
+      <!-- Ceramic centre boss -->
+      <circle cx="0" cy="0" r="9" fill="#D49B4B" fill-opacity="0.88" stroke="#FFF2D6" stroke-opacity="0.55" stroke-width="0.8"/>
+    </g>
+
+    <!-- Central hero star tile with brighter brass highlight -->
+    <g id="a_starHero">
+      <rect x="-58" y="-58" width="116" height="116" fill="#2A2016" stroke="#F3D496" stroke-width="1.9"/>
+      <rect x="-58" y="-58" width="116" height="116" fill="#2A2016" stroke="#F3D496" stroke-width="1.9" transform="rotate(45)"/>
+      <rect x="-42" y="-42" width="84" height="84" fill="#B8763C" fill-opacity="0.78" stroke="#FFF2D6" stroke-opacity="0.55" stroke-width="1"/>
+      <rect x="-42" y="-42" width="84" height="84" fill="#B8763C" fill-opacity="0.78" stroke="#FFF2D6" stroke-opacity="0.55" stroke-width="1" transform="rotate(45)"/>
+      <rect x="-22" y="-22" width="44" height="44" fill="#18120B" stroke="#F5D99F" stroke-width="1.3"/>
+      <rect x="-22" y="-22" width="44" height="44" fill="#18120B" stroke="#F5D99F" stroke-width="1.3" transform="rotate(45)"/>
+      <circle cx="0" cy="0" r="11" fill="#FFF1D1" stroke="#D49B4B" stroke-width="1.4"/>
+    </g>
+
+    <!-- Interstitial Zellige notched cross (salib) centered at (0,0) -->
+    <g id="a_crossTile">
+      <polygon points="0,-46 16,-16 46,0 16,16 0,46 -16,16 -46,0 -16,-16" fill="#1D1813" stroke="url(#a_gold)" stroke-opacity="0.78" stroke-width="1.2"/>
+      <polygon points="0,-30 10,-10 30,0 10,10 0,30 -10,10 -30,0 -10,-10" fill="#D49B4B" fill-opacity="0.16" stroke="#F3ECE1" stroke-opacity="0.3" stroke-width="0.75"/>
+      <circle cx="0" cy="0" r="4" fill="#E3B26B"/>
+    </g>
+
+    <g id="a_cornerPin">
+      <path d="M 50 74 L 50 50 L 74 50" fill="none" stroke="#D49B4B" stroke-opacity="0.52" stroke-width="1.2"/>
+      <polygon points="62,56 68,62 62,68 56,62" fill="none" stroke="#F3ECE1" stroke-opacity="0.35" stroke-width="0.8"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#a_bg)"/>
+
+  <!-- Double architectural mosaic bezel -->
+  <rect x="82" y="82" width="636" height="636" fill="#100C09" stroke="url(#a_gold)" stroke-opacity="0.58" stroke-width="1.6"/>
+  <rect x="94" y="94" width="612" height="612" fill="#14100C" stroke="#F3ECE1" stroke-opacity="0.2" stroke-width="0.9"/>
+
+  <!-- 3x3 Zellige Star and Cross Tessellation -->
+  <g clip-path="url(#a_tileClip)">
+    <!-- Subtle grout lattice lines -->
+    <g stroke="#D49B4B" stroke-opacity="0.14" stroke-width="0.8">
+      <line x1="196" y1="94" x2="196" y2="706"/>
+      <line x1="400" y1="94" x2="400" y2="706"/>
+      <line x1="604" y1="94" x2="604" y2="706"/>
+      <line x1="94" y1="196" x2="706" y2="196"/>
+      <line x1="94" y1="400" x2="706" y2="400"/>
+      <line x1="94" y1="604" x2="706" y2="604"/>
+    </g>
+
+    <!-- 9 Star tiles (3x3 exact grid) -->
+    <use href="#a_starTile" transform="translate(196 196)"/>
+    <use href="#a_starTile" transform="translate(400 196)"/>
+    <use href="#a_starTile" transform="translate(604 196)"/>
+    <use href="#a_starTile" transform="translate(196 400)"/>
+    <use href="#a_starHero" transform="translate(400 400)"/>
+    <use href="#a_starTile" transform="translate(604 400)"/>
+    <use href="#a_starTile" transform="translate(196 604)"/>
+    <use href="#a_starTile" transform="translate(400 604)"/>
+    <use href="#a_starTile" transform="translate(604 604)"/>
+
+    <!-- 16 Interstitial crosses (4 interior + 8 edge halves + 4 corners) -->
+    <use href="#a_crossTile" transform="translate(298 298)"/>
+    <use href="#a_crossTile" transform="translate(502 298)"/>
+    <use href="#a_crossTile" transform="translate(298 502)"/>
+    <use href="#a_crossTile" transform="translate(502 502)"/>
+
+    <use href="#a_crossTile" transform="translate(298 94)"/>
+    <use href="#a_crossTile" transform="translate(502 94)"/>
+    <use href="#a_crossTile" transform="translate(298 706)"/>
+    <use href="#a_crossTile" transform="translate(502 706)"/>
+    <use href="#a_crossTile" transform="translate(94 298)"/>
+    <use href="#a_crossTile" transform="translate(94 502)"/>
+    <use href="#a_crossTile" transform="translate(706 298)"/>
+    <use href="#a_crossTile" transform="translate(706 502)"/>
+
+    <use href="#a_crossTile" transform="translate(94 94)"/>
+    <use href="#a_crossTile" transform="translate(706 94)"/>
+    <use href="#a_crossTile" transform="translate(94 706)"/>
+    <use href="#a_crossTile" transform="translate(706 706)"/>
+
+    <!-- Diagonal museum lamplight wash -->
+    <rect x="94" y="94" width="612" height="612" fill="url(#a_lampWash)"/>
+  </g>
+
+  <!-- Crisp inner frame overlay -->
+  <rect x="94" y="94" width="612" height="612" fill="none" stroke="url(#a_gold)" stroke-opacity="0.65" stroke-width="1.4"/>
+
+  <!-- Series registration frame -->
+  <rect x="36" y="36" width="728" height="728" fill="none" stroke="#D49B4B" stroke-opacity="0.26" stroke-width="1"/>
+  <rect x="44" y="44" width="712" height="712" fill="none" stroke="#F3ECE1" stroke-opacity="0.08" stroke-width="0.75"/>
+  <use href="#a_cornerPin" transform="rotate(0 400 400)"/>
+  <use href="#a_cornerPin" transform="rotate(90 400 400)"/>
+  <use href="#a_cornerPin" transform="rotate(180 400 400)"/>
+  <use href="#a_cornerPin" transform="rotate(270 400 400)"/>
+</svg>

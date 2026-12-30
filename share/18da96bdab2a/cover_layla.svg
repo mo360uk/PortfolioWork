@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="l_bg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#0A1012"/>
+      <stop offset="56%" stop-color="#11191B"/>
+      <stop offset="56.2%" stop-color="#0C1113"/>
+      <stop offset="100%" stop-color="#070A0B"/>
+    </linearGradient>
+    <radialGradient id="l_moonAura" cx="50%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#F7DFAC" stop-opacity="0.42"/>
+      <stop offset="35%" stop-color="#D49B4B" stop-opacity="0.16"/>
+      <stop offset="72%" stop-color="#223539" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0A1012" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="l_crescentFill" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FAF0DC"/>
+      <stop offset="55%" stop-color="#E5B76C"/>
+      <stop offset="100%" stop-color="#B97F36"/>
+    </linearGradient>
+    <linearGradient id="l_horizonLine" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#D49B4B" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#D49B4B" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#FFF0CF" stop-opacity="0.9"/>
+      <stop offset="78%" stop-color="#D49B4B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#D49B4B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="l_waterBeam" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F4D392" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#D49B4B" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#070A0B" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="l_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+
+    <clipPath id="l_skyClip">
+      <rect x="44" y="44" width="712" height="404"/>
+    </clipPath>
+    <clipPath id="l_waterClip">
+      <rect x="44" y="448" width="712" height="308"/>
+    </clipPath>
+
+    <g id="l_cornerPin">
+      <path d="M 50 74 L 50 50 L 74 50" fill="none" stroke="#D49B4B" stroke-opacity="0.52" stroke-width="1.2"/>
+      <polygon points="62,56 68,62 62,68 56,62" fill="none" stroke="#F3ECE1" stroke-opacity="0.35" stroke-width="0.8"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#l_bg)"/>
+  <circle cx="400" cy="256" r="330" fill="url(#l_moonAura)"/>
+
+  <!-- Upper sky astrolabe arcs and subtle geometric starfield -->
+  <g clip-path="url(#l_skyClip)" fill="none">
+    <circle cx="400" cy="248" r="146" stroke="#D49B4B" stroke-opacity="0.28" stroke-width="1"/>
+    <circle cx="400" cy="248" r="204" stroke="#F3ECE1" stroke-opacity="0.13" stroke-width="0.8" stroke-dasharray="3 8"/>
+    <circle cx="400" cy="248" r="266" stroke="#D49B4B" stroke-opacity="0.16" stroke-width="0.9"/>
+    <!-- Vertical meridian axis -->
+    <line x1="400" y1="68" x2="400" y2="448" stroke="#D49B4B" stroke-opacity="0.2" stroke-width="0.8"/>
+    <!-- Symmetrical celestial diamond markers -->
+    <polygon points="212,180 218,186 212,192 206,186" fill="#F3ECE1" fill-opacity="0.5"/>
+    <polygon points="588,180 594,186 588,192 582,186" fill="#F3ECE1" fill-opacity="0.5"/>
+    <polygon points="154,316 159,321 154,326 149,321" fill="#D49B4B" fill-opacity="0.55"/>
+    <polygon points="646,316 651,321 646,326 641,321" fill="#D49B4B" fill-opacity="0.55"/>
+    <circle cx="268" cy="118" r="2.2" fill="#F3ECE1" fill-opacity="0.55"/>
+    <circle cx="532" cy="118" r="2.2" fill="#F3ECE1" fill-opacity="0.55"/>
+    <circle cx="242" cy="364" r="2" fill="#E3B26B" fill-opacity="0.45"/>
+    <circle cx="558" cy="364" r="2" fill="#E3B26B" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Luminous geometric crescent moon (exact circle intersection) -->
+  <path d="M 316.86 200 A 96 96 0 1 0 483.14 200 A 84 84 0 1 1 316.86 200 Z" fill="#E3B26B" fill-opacity="0.34" filter="url(#l_glow)"/>
+  <path d="M 316.86 200 A 96 96 0 1 0 483.14 200 A 84 84 0 1 1 316.86 200 Z" fill="url(#l_crescentFill)" stroke="#FFF5DF" stroke-opacity="0.6" stroke-width="1"/>
+
+  <!-- 8-point night star cradled inside the crescent -->
+  <g transform="translate(400 202)">
+    <polygon points="0,-32 6,-6 32,0 6,6 0,32 -6,6 -32,0 -6,-6" fill="#FAF0DC"/>
+    <polygon points="0,-18 4,-4 18,0 4,4 0,18 -4,4 -18,0 -4,-4" fill="#D49B4B" transform="rotate(45)"/>
+  </g>
+
+  <!-- Courtyard water reflection plane -->
+  <g clip-path="url(#l_waterClip)">
+    <!-- Reflected vertical light column -->
+    <polygon points="316,448 484,448 548,756 252,756" fill="url(#l_waterBeam)"/>
+
+    <!-- Concentric elliptical water ripples centered on horizon -->
+    <g fill="none">
+      <ellipse cx="400" cy="448" rx="92" ry="26" stroke="#F5DFB0" stroke-opacity="0.52" stroke-width="1.2"/>
+      <ellipse cx="400" cy="448" rx="146" ry="52" stroke="#D49B4B" stroke-opacity="0.44" stroke-width="1.15"/>
+      <ellipse cx="400" cy="448" rx="204" ry="86" stroke="#D49B4B" stroke-opacity="0.34" stroke-width="1.1"/>
+      <ellipse cx="400" cy="448" rx="264" ry="128" stroke="#F3ECE1" stroke-opacity="0.2" stroke-width="0.95"/>
+      <ellipse cx="400" cy="448" rx="324" ry="178" stroke="#D49B4B" stroke-opacity="0.22" stroke-width="0.9"/>
+      <ellipse cx="400" cy="448" rx="382" ry="236" stroke="#F3ECE1" stroke-opacity="0.12" stroke-width="0.8"/>
+      <ellipse cx="400" cy="448" rx="438" ry="298" stroke="#D49B4B" stroke-opacity="0.12" stroke-width="0.8"/>
+    </g>
+
+    <!-- Rhythmic horizontal shimmer bars -->
+    <g stroke-linecap="round">
+      <line x1="308" y1="472" x2="492" y2="472" stroke="#FCE3AD" stroke-opacity="0.65" stroke-width="1.8"/>
+      <line x1="332" y1="498" x2="468" y2="498" stroke="#E3B26B" stroke-opacity="0.55" stroke-width="1.5"/>
+      <line x1="350" y1="528" x2="450" y2="528" stroke="#D49B4B" stroke-opacity="0.48" stroke-width="1.3"/>
+      <line x1="364" y1="562" x2="436" y2="562" stroke="#D49B4B" stroke-opacity="0.4" stroke-width="1.2"/>
+      <line x1="374" y1="600" x2="426" y2="600" stroke="#F3ECE1" stroke-opacity="0.3" stroke-width="1"/>
+      <line x1="382" y1="642" x2="418" y2="642" stroke="#D49B4B" stroke-opacity="0.26" stroke-width="1"/>
+      <line x1="390" y1="686" x2="410" y2="686" stroke="#D49B4B" stroke-opacity="0.2" stroke-width="0.9"/>
+    </g>
+
+    <!-- Reflected vertical axis -->
+    <line x1="400" y1="448" x2="400" y2="736" stroke="#D49B4B" stroke-opacity="0.22" stroke-width="0.8"/>
+  </g>
+
+  <!-- Crisp golden horizon bar -->
+  <line x1="76" y1="448" x2="724" y2="448" stroke="url(#l_horizonLine)" stroke-width="2"/>
+  <polygon points="400,441 407,448 400,455 393,448" fill="#FFF2D6"/>
+
+  <!-- Series registration frame -->
+  <rect x="36" y="36" width="728" height="728" fill="none" stroke="#D49B4B" stroke-opacity="0.26" stroke-width="1"/>
+  <rect x="44" y="44" width="712" height="712" fill="none" stroke="#F3ECE1" stroke-opacity="0.08" stroke-width="0.75"/>
+  <use href="#l_cornerPin" transform="rotate(0 400 400)"/>
+  <use href="#l_cornerPin" transform="rotate(90 400 400)"/>
+  <use href="#l_cornerPin" transform="rotate(180 400 400)"/>
+  <use href="#l_cornerPin" transform="rotate(270 400 400)"/>
+</svg>

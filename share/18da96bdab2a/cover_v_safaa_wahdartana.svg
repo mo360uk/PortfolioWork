@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="vs4_bg" cx="76%" cy="50%" r="74%">
+      <stop offset="0%" stop-color="#312814"/>
+      <stop offset="50%" stop-color="#19150B"/>
+      <stop offset="100%" stop-color="#0C0A06"/>
+    </radialGradient>
+    <radialGradient id="vs4_glow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#FAE0A4" stop-opacity="0.44"/>
+      <stop offset="40%" stop-color="#C89B42" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#17130A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vs4_scrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0C0A06" stop-opacity="0.88"/>
+      <stop offset="58%" stop-color="#16120A" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#16120A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vs4_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8DFA3"/>
+      <stop offset="50%" stop-color="#CFA049"/>
+      <stop offset="100%" stop-color="#7E5B20"/>
+    </linearGradient>
+    <g id="vs4_kite">
+      <polygon points="955,142 982,216 955,274 928,216" fill="#1F190D" stroke="url(#vs4_gold)" stroke-width="1.3"/>
+      <polygon points="955,168 970,216 955,248 940,216" fill="#D49B4B" fill-opacity="0.18" stroke="#F8DFA3" stroke-opacity="0.34" stroke-width="0.8"/>
+    </g>
+    <g id="vs4_pin">
+      <path d="M 48 72 L 48 48 L 72 48" fill="none" stroke="#CFA049" stroke-opacity="0.54" stroke-width="1.3"/>
+      <polygon points="60,54 66,60 60,66 54,60" fill="none" stroke="#F3ECE1" stroke-opacity="0.34" stroke-width="0.9"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#vs4_bg)"/>
+  <circle cx="955" cy="360" r="320" fill="url(#vs4_glow)"/>
+
+  <!-- 10-fold Moroccan zellige rosette star -->
+  <g fill="none">
+    <circle cx="955" cy="360" r="244" stroke="#CFA049" stroke-opacity="0.22" stroke-width="1"/>
+    <circle cx="955" cy="360" r="224" stroke="#F3ECE1" stroke-opacity="0.12" stroke-width="0.8" stroke-dasharray="4 7"/>
+    <circle cx="955" cy="360" r="102" stroke="#CFA049" stroke-opacity="0.48" stroke-width="1.4"/>
+  </g>
+  <g>
+    <use href="#vs4_kite" transform="rotate(0 955 360)"/>
+    <use href="#vs4_kite" transform="rotate(36 955 360)"/>
+    <use href="#vs4_kite" transform="rotate(72 955 360)"/>
+    <use href="#vs4_kite" transform="rotate(108 955 360)"/>
+    <use href="#vs4_kite" transform="rotate(144 955 360)"/>
+    <use href="#vs4_kite" transform="rotate(180 955 360)"/>
+    <use href="#vs4_kite" transform="rotate(216 955 360)"/>
+    <use href="#vs4_kite" transform="rotate(252 955 360)"/>
+    <use href="#vs4_kite" transform="rotate(288 955 360)"/>
+    <use href="#vs4_kite" transform="rotate(324 955 360)"/>
+  </g>
+  <circle cx="955" cy="360" r="66" fill="#17130A" stroke="url(#vs4_gold)" stroke-width="2"/>
+  <polygon points="955,310 968,342 1002,345 976,367 984,400 955,382 926,400 934,367 908,345 942,342" fill="#2A2211" stroke="url(#vs4_gold)" stroke-width="1.3"/>
+  <circle cx="955" cy="360" r="12" fill="#F8DFA3"/>
+
+  <rect width="1280" height="720" fill="url(#vs4_scrim)"/>
+
+  <!-- Editorial typography block -->
+  <text x="96" y="168" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="4" fill="#D99F54">ENSEMBLE SAFAA UK</text>
+  <rect x="96" y="192" width="76" height="2" fill="url(#vs4_gold)"/>
+
+  <text x="96" y="294" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="600" fill="#F6EFE4">Wahdartana</text>
+  <text x="96" y="362" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="600" fill="#F6EFE4">Wahadarnahar</text>
+  <text x="96" y="446" font-family="'Traditional Arabic', 'Geeza Pro', 'Arabic Typesetting', 'Segoe UI', serif" font-size="48" font-weight="700" fill="#E8C17A" text-anchor="start">&#x200F;أحضرت أنا واحد النهار&#x200F;</text>
+
+  <g stroke="#CFA049" stroke-opacity="0.4" stroke-width="1">
+    <line x1="96" y1="496" x2="216" y2="496"/>
+    <polygon points="230,491 235,496 230,501 225,496" fill="#CFA049" stroke="none"/>
+  </g>
+  <text x="96" y="540" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="500" letter-spacing="1.5" fill="#B8AEA0">2025</text>
+
+  <rect x="36" y="36" width="1208" height="648" fill="none" stroke="#CFA049" stroke-opacity="0.3" stroke-width="1"/>
+  <rect x="44" y="44" width="1192" height="632" fill="none" stroke="#F3ECE1" stroke-opacity="0.09" stroke-width="0.75"/>
+  <use href="#vs4_pin"/>
+  <use href="#vs4_pin" transform="translate(1280 0) scale(-1 1)"/>
+  <use href="#vs4_pin" transform="translate(0 720) scale(1 -1)"/>
+  <use href="#vs4_pin" transform="translate(1280 720) scale(-1 -1)"/>
+</svg>
