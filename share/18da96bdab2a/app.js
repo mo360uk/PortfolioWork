@@ -274,11 +274,9 @@
       favouritesEmpty: 'No saved recordings yet. Tap the heart icon on any track to keep it here.',
       recentlyPlayed: 'Recently played',
       aboutTitle: 'About {name}',
-      aboutGiftHeading: 'A free gift',
-      aboutGiftBody1: '{name} was made as a free gift by Mo360 Immersive Studio.',
-      aboutGiftBody2: 'There are no adverts, no fees, no sign up forms, and no tracking. All audio and video recordings belong to their respective owners. Recordings will appear here once they are added.',
-      aboutPrivacyHeading: 'Respectful stewardship',
-      aboutPrivacyBody: 'The owners decide what is shared publicly. Private or restricted recordings stay out of sight, and unknown details remain honestly unmarked rather than guessed.',
+      aboutAppHeading: 'About the app',
+      aboutAppBody1: '{name} brings together Moroccan samaa, classical praise poetry, Sufi talks and video gatherings in one calm place, in English, Arabic and French.',
+      aboutAppBody2: 'There are no adverts, no fees, no sign up forms, and no tracking. All audio and video recordings belong to their respective owners. Recordings will appear here once they are added.',
       aboutShortcutsHeading: 'Keyboard shortcuts',
       aboutShortcutsNote: 'Arrow keys adjust seeking and volume when the full player is open or the player bar is focused.',
       shortcutSpace: 'Play or pause',
@@ -484,11 +482,9 @@
       favouritesEmpty: 'لا توجد تسجيلات محفوظة بعد. اضغط على رمز القلب لحفظ أي تسجيل هنا.',
       recentlyPlayed: 'استمعت إليه مؤخراً',
       aboutTitle: 'حول {name}',
-      aboutGiftHeading: 'هدية مجانية',
-      aboutGiftBody1: 'أُعدّ {name} هديةً مجانية من Mo360 Immersive Studio.',
-      aboutGiftBody2: 'لا توجد إعلانات ولا رسوم ولا حسابات ولا أدوات تتبع. جميع التسجيلات الصوتية والمرئية تعود إلى أصحابها، وستظهر التسجيلات هنا فور إضافتها.',
-      aboutPrivacyHeading: 'أمانة الفهرسة والخصوصية',
-      aboutPrivacyBody: 'يحدد أصحاب المكتبة ما يُنشر للعامة، ولا يظهر أي تسجيل خاص أو مقيد في القوائم أو نتائج البحث. أما التفاصيل غير المؤكدة فتُترك من دون تخمين إلى أن تُفهرس بدقة.',
+      aboutAppHeading: 'عن التطبيق',
+      aboutAppBody1: 'يجمع {name} السماع المغربي وقصائد المديح والدروس الصوفية والمجالس المرئية في مكان واحد هادئ، بالعربية والإنجليزية والفرنسية.',
+      aboutAppBody2: 'لا توجد إعلانات ولا رسوم ولا حسابات ولا أدوات تتبع. جميع التسجيلات الصوتية والمرئية تعود إلى أصحابها، وستظهر التسجيلات هنا فور إضافتها.',
       aboutShortcutsHeading: 'اختصارات لوحة المفاتيح',
       aboutShortcutsNote: 'يعمل سهما اليمين واليسار وسهما الأعلى والأسفل داخل المشغل الكامل أو عند التركيز على شريط التشغيل.',
       shortcutSpace: 'التشغيل أو الإيقاف المؤقت',
@@ -694,11 +690,9 @@
       favouritesEmpty: 'Aucun favori pour le moment. Touchez le cœur sur un titre pour le garder ici.',
       recentlyPlayed: 'Écoutés récemment',
       aboutTitle: 'À propos de {name}',
-      aboutGiftHeading: 'Un don gratuit',
-      aboutGiftBody1: '{name} a été créé comme un don gratuit par Mo360 Immersive Studio.',
-      aboutGiftBody2: 'L\'application ne contient ni publicité, ni frais, ni inscription, ni traceurs. Tous les enregistrements audio et vidéo appartiennent à leurs ayants droit. Les enregistrements apparaîtront ici dès qu\'ils seront ajoutés.',
-      aboutPrivacyHeading: 'Gestion respectueuse',
-      aboutPrivacyBody: 'Les propriétaires choisissent ce qui est partagé publiquement. Les enregistrements réservés ou restreints n\'apparaissent jamais dans la bibliothèque ni dans la recherche. Les informations non confirmées ne sont jamais inventées.',
+      aboutAppHeading: 'À propos de l\'application',
+      aboutAppBody1: '{name} réunit le samâa marocain, la poésie de louange classique, les causeries soufies et les rencontres en vidéo dans un même lieu paisible, en français, en arabe et en anglais.',
+      aboutAppBody2: 'L\'application ne contient ni publicité, ni frais, ni inscription, ni traceurs. Tous les enregistrements audio et vidéo appartiennent à leurs ayants droit. Les enregistrements apparaîtront ici dès qu\'ils seront ajoutés.',
       aboutShortcutsHeading: 'Raccourcis clavier',
       aboutShortcutsNote: 'Les flèches fonctionnent lorsque le lecteur complet est ouvert ou que la barre de lecture est active.',
       shortcutSpace: 'Lancer ou mettre en pause',
@@ -4415,14 +4409,9 @@
           '</div>' +
 
           '<div class="prose-card">' +
-            '<h2 class="section-heading">' + escapeHtml(t('aboutGiftHeading')) + '</h2>' +
-            '<p>' + escapeHtml(t('aboutGiftBody1', { name: appName })) + '</p>' +
-            '<p>' + escapeHtml(t('aboutGiftBody2')) + '</p>' +
-          '</div>' +
-
-          '<div class="prose-card">' +
-            '<h2 class="section-heading">' + escapeHtml(t('aboutPrivacyHeading')) + '</h2>' +
-            '<p>' + escapeHtml(t('aboutPrivacyBody')) + '</p>' +
+            '<h2 class="section-heading">' + escapeHtml(t('aboutAppHeading')) + '</h2>' +
+            '<p>' + escapeHtml(t('aboutAppBody1', { name: appName })) + '</p>' +
+            '<p>' + escapeHtml(t('aboutAppBody2')) + '</p>' +
           '</div>' +
 
           (soundTest ? (

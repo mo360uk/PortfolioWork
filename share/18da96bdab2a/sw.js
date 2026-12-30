@@ -1,5 +1,5 @@
 /* Radio Samaa Service Worker: caches the app shell only, never audio or video recordings. */
-const SHELL_CACHE = 'radio-samaa-shell-v8';
+const SHELL_CACHE = 'radio-samaa-shell-v9';
 const APP_SHELL = [
   './',
   './index.html',
