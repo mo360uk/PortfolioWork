@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Abd El Latif Foundation</title>
+  <style>
+    :root {
+      --beige: #F8F3E8;
+      --beige-deep: #EFE5CF;
+      --green: #0F4C45;
+      --green-dark: #0A332F;
+      --ink: #17211F;
+      --gold-text: #7A5516;
+      --gold-light: #F6E3A6;
+      --gold-mid: #C49A45;
+      --gold-dark: #8F6420;
+      --gold-h: linear-gradient(90deg, #8F6420 0%, #C49A45 24%, #F6E3A6 50%, #C49A45 76%, #8F6420 100%);
+      --gold-v: linear-gradient(180deg, #8F6420 0%, #C49A45 22%, #F6E3A6 48%, #C49A45 76%, #8F6420 100%);
+      --gold-diag: linear-gradient(135deg, #8F6420 0%, #C49A45 25%, #F6E3A6 50%, #C49A45 75%, #8F6420 100%);
+      --font-serif: "Cormorant Garamond", Garamond, "EB Garamond", "Times New Roman", serif;
+      --font-sans: "Gill Sans", "Gill Sans MT", Optima, Calibri, sans-serif;
+      --font-ar: "Sakkal Majalla", "Geeza Pro", "Noto Naskh Arabic", "Traditional Archaic", "Traditional Arabic", serif;
+      --star-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23F6E3A6' stroke-opacity='0.068' stroke-width='0.9'%3E%3Crect x='39' y='39' width='42' height='42'/%3E%3Crect x='39' y='39' width='42' height='42' transform='rotate(45 60 60)'/%3E%3Crect x='-15' y='-15' width='30' height='30' transform='rotate(45 0 0)'/%3E%3Crect x='105' y='-15' width='30' height='30' transform='rotate(45 120 0)'/%3E%3Crect x='-15' y='105' width='30' height='30' transform='rotate(45 0 120)'/%3E%3Crect x='105' y='105' width='30' height='30' transform='rotate(45 120 120)'/%3E%3C/g%3E%3C/svg%3E");
+      --container: 72rem;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--green-dark);
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--beige);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a, button {
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold-mid);
+      outline-offset: 4px;
+    }
+
+    .bg-green :focus-visible,
+    .site-footer :focus-visible {
+      outline-color: var(--gold-light);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 0.75rem 1.25rem;
+      background: var(--green-dark);
+      color: var(--beige);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--gold-light);
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    /* Arabic script: never letter spaced */
+    [lang="ar"], .ar {
+      font-family: var(--font-ar);
+      letter-spacing: 0 !important;
+      word-spacing: normal;
+      text-transform: none;
+      font-variant: normal;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.55;
+    }
+
+    /* Containers */
+    .wrap {
+      width: min(100% - 2.5rem, var(--container));
+      margin-inline: auto;
+    }
+
+    .wrap-narrow {
+      width: min(100% - 2.5rem, 48rem);
+      margin-inline: auto;
+    }
+
+    /* Small sans labels */
+    .label {
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      line-height: 1.5;
+      color: var(--gold-text);
+    }
+
+    .bg-green .label,
+    .site-footer .label {
+      color: var(--gold-light);
+    }
+
+    /* Headings */
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.16;
+      letter-spacing: 0.01em;
+    }
+
+    h2 {
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      color: var(--green);
+    }
+
+    .bg-green h2 {
+      color: var(--beige);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    /* Signature broad gold band with fine double lines inlaid between sections */
+    .gold-band {
+      position: relative;
+      padding: 4px 0;
+      background: linear-gradient(
+        180deg,
+        var(--band-top, var(--beige)) 0 50%,
+        var(--band-bottom, var(--beige)) 50% 100%
+      );
+      overflow: hidden;
+    }
+
+    .gold-band--hero-story {
+      --band-top: #F4EBDA;
+      --band-bottom: var(--beige-deep);
+    }
+
+    .gold-band--story-schol {
+      --band-top: var(--beige-deep);
+      --band-bottom: var(--beige);
+    }
+
+    .gold-band--beige-green {
+      --band-top: var(--beige);
+      --band-bottom: var(--green);
+    }
+
+    .gold-band--green-beige {
+      --band-top: var(--green);
+      --band-bottom: var(--beige);
+    }
+
+    .gold-band--green-deep {
+      --band-top: var(--green);
+      --band-bottom: var(--beige-deep);
+    }
+
+    .gold-band--deep-dark {
+      --band-top: var(--beige-deep);
+      --band-bottom: var(--green-dark);
+    }
+
+    .gold-band__top,
+    .gold-band__bottom {
+      height: 1px;
+      width: 100%;
+      background: var(--gold-h);
+      opacity: 0.92;
+    }
+
+    .gold-band__core {
+      position: relative;
+      height: 8px;
+      margin: 4px 0;
+      background: var(--gold-h);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 249, 228, 0.58),
+        inset 0 -1px 0 rgba(102, 69, 17, 0.45);
+      overflow: hidden;
+    }
+
+    /* Very slow light sheen across gold strips */
+    .gold-band__core::after,
+    .hero-ribbon__bar::after,
+    .steps-track::after,
+    .gold-rule::after,
+    .folio__bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        transparent 38%,
+        rgba(255, 251, 236, 0.62) 50%,
+        transparent 62%,
+        transparent 100%
+      );
+      transform: translateX(-120%);
+      animation: goldSheenH 13s linear infinite;
+      pointer-events: none;
+    }
+
+    .hero-ribbon__bar::after {
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 35%,
+        rgba(255, 251, 236, 0.65) 50%,
+        transparent 65%,
+        transparent 100%
+      );
+      transform: translateY(-120%);
+      animation: goldSheenV 15s linear infinite;
+    }
+
+    @keyframes goldSheenH {
+      0% { transform: translateX(-120%); }
+      38% { transform: translateX(120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    @keyframes goldSheenV {
+      0% { transform: translateY(-120%); }
+      40% { transform: translateY(120%); }
+      100% { transform: translateY(120%); }
+    }
+
+    /* Slim gold hairline divider */
+    .gold-rule {
+      position: relative;
+      height: 2px;
+      width: 4.5rem;
+      background: var(--gold-h);
+      overflow: hidden;
+    }
+
+    .gold-rule--center {
+      margin-inline: auto;
+    }
+
+    /* Topmost royal gold trim */
+    .top-trim {
+      height: 4px;
+      width: 100%;
+      background: var(--gold-h);
+    }
+
+    /* ============================================================
+       1. HERO
+       ============================================================ */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 18%, #FBF7EE 0%, var(--beige) 62%, #F4EBDA 100%);
+      padding: clamp(3.5rem, 8vw, 6.75rem) 0 clamp(3.5rem, 7.5vw, 6rem);
+      overflow: hidden;
+    }
+
+    /* Slim vertical gold ribbon down the hero side */
+    .hero-ribbon {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: clamp(0.625rem, 2.8vw, 2.75rem);
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .hero-ribbon__bar {
+      position: relative;
+      width: clamp(4px, 0.55vw, 7px);
+      background: var(--gold-v);
+      box-shadow:
+        inset 1px 0 0 rgba(255, 249, 228, 0.5),
+        inset -1px 0 0 rgba(102, 69, 17, 0.4);
+      overflow: hidden;
+    }
+
+    .hero-ribbon__line {
+      width: 1px;
+      background: var(--gold-v);
+      opacity: 0.85;
+    }
+
+    .hero__inner {
+      width: min(100% - 3.75rem, 52rem);
+      margin-inline: auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Concentric metallic gold seal ring */
+    .hero__seal-ring {
+      position: relative;
+      padding: 2px;
+      border-radius: 50%;
+      background: var(--gold-diag);
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+      box-shadow: 0 10px 28px rgba(15, 76, 69, 0.12);
+    }
+
+    .hero__seal-inner {
+      padding: clamp(0.5rem, 1.2vw, 0.75rem);
+      border-radius: 50%;
+      background-color: var(--beige);
+      border: 1px solid rgba(143, 100, 32, 0.35);
+    }
+
+    .hero__seal {
+      width: clamp(7.5rem, 15vw, 11rem);
+      height: auto;
+    }
+
+    .hero__title {
+      font-size: clamp(2.15rem, 5.4vw, 4.4rem);
+      color: var(--green);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      max-width: 18ch;
+    }
+
+    .hero__ar {
+      margin-top: 0.65rem;
+      font-size: clamp(1.6rem, 3.1vw, 2.5rem);
+      color: var(--gold-text);
+      font-weight: 400;
+    }
+
+    .hero__divider {
+      margin: clamp(1.5rem, 3vw, 2.25rem) auto;
+      width: clamp(4.5rem, 10vw, 7rem);
+    }
+
+    .hero__lead {
+      font-size: clamp(1.2rem, 2.15vw, 1.65rem);
+      line-height: 1.5;
+      color: var(--ink);
+      max-width: 34ch;
+      font-weight: 400;
+    }
+
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: clamp(2rem, 4vw, 2.75rem);
+      padding: 0.95rem 2.2rem;
+      background-color: var(--green);
+      color: var(--beige);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--gold-mid);
+      box-shadow: inset 0 0 0 3px var(--green), inset 0 0 0 4px rgba(246, 227, 166, 0.38);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hero__cta:hover {
+      background-color: var(--green-dark);
+      border-color: var(--gold-light);
+      box-shadow: inset 0 0 0 3px var(--green-dark), inset 0 0 0 4px rgba(246, 227, 166, 0.55);
+    }
+
+    .hero__status {
+      margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+    }
+
+    /* ============================================================
+       2. OUR STORY
+       ============================================================ */
+    .story {
+      background-color: var(--beige-deep);
+      padding: clamp(4.25rem, 8.5vw, 7.5rem) 0;
+    }
+
+    .story__inner {
+      text-align: center;
+    }
+
+    .story__mark {
+      width: 3rem;
+      height: auto;
+      margin: 0 auto 1.5rem;
+    }
+
+    .story__heading {
+      margin-bottom: 1.5rem;
+    }
+
+    .story__rule {
+      margin: 0 auto clamp(1.75rem, 3.5vw, 2.5rem);
+    }
+
+    .story__body {
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      line-height: 1.68;
+      color: var(--ink);
+      max-width: 36ch;
+      margin-inline: auto;
+      font-weight: 400;
+    }
+
+    /* ============================================================
+       3. TWO SCHOLARSHIPS
+       ============================================================ */
+    .scholarships {
+      background-color: var(--beige);
+      padding: clamp(4.25rem, 8.5vw, 7.5rem) 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .section-head__rule {
+      margin: 1.25rem auto 0;
+    }
+
+    .scholarship-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(1.75rem, 3vw, 2.5rem);
+    }
+
+    @media (min-width: 768px) {
+      .scholarship-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .folio {
+      position: relative;
+      background-color: var(--beige-deep);
+      border: 1px solid rgba(196, 154, 69, 0.72);
+      padding: clamp(2.25rem, 4.2vw, 3.5rem) clamp(1.5rem, 3.5vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .folio__bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--gold-h);
+      overflow: hidden;
+    }
+
+    .folio::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(143, 100, 32, 0.28);
+      pointer-events: none;
+    }
+
+    /* Gold corner lines */
+    .folio__corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .folio__corner--tl {
+      top: 10px;
+      left: 10px;
+      border-top: 2px solid var(--gold-mid);
+      border-left: 2px solid var(--gold-mid);
+    }
+
+    .folio__corner--tr {
+      top: 10px;
+      right: 10px;
+      border-top: 2px solid var(--gold-mid);
+      border-right: 2px solid var(--gold-mid);
+    }
+
+    .folio__corner--bl {
+      bottom: 10px;
+      left: 10px;
+      border-bottom: 2px solid var(--gold-mid);
+      border-left: 2px solid var(--gold-mid);
+    }
+
+    .folio__corner--br {
+      bottom: 10px;
+      right: 10px;
+      border-bottom: 2px solid var(--gold-mid);
+      border-right: 2px solid var(--gold-mid);
+    }
+
+    .folio__seal-ring {
+      padding: 2px;
+      border-radius: 50%;
+      background: var(--gold-diag);
+      margin-bottom: 1.5rem;
+    }
+
+    .folio__seal-inner {
+      padding: 0.35rem;
+      border-radius: 50%;
+      background-color: var(--beige-deep);
+    }
+
+    .folio__seal {
+      width: clamp(5rem, 8vw, 6.5rem);
+      height: auto;
+    }
+
+    .folio__field {
+      margin-bottom: 0.6rem;
+    }
+
+    .folio__title {
+      font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+      color: var(--green);
+      line-height: 1.18;
+      max-width: 18ch;
+    }
+
+    .folio__ar {
+      margin-top: 0.65rem;
+      font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+      color: var(--gold-text);
+    }
+
+    .folio__rule {
+      width: 100%;
+      max-width: 24rem;
+      height: 1px;
+      margin: 1.5rem auto;
+      background: var(--gold-h);
+    }
+
+    .folio__desc {
+      color: var(--ink);
+      font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+      line-height: 1.72;
+      max-width: 34ch;
+      text-align: left;
+    }
+
+    /* ============================================================
+       4. CERTIFICATE SHOWCASE (DARK GREEN STAGE)
+       ============================================================ */
+    .bg-green {
+      background-color: var(--green);
+      background-image: var(--star-pattern);
+      color: var(--beige);
+    }
+
+    .certificate-section {
+      padding: clamp(4.25rem, 8.5vw, 7.5rem) 0;
+    }
+
+    /* Two button switch */
+    .cert-switch {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0.75rem;
+      max-width: 50rem;
+      margin: 0 auto clamp(2rem, 4vw, 3rem);
+    }
+
+    @media (min-width: 640px) {
+      .cert-switch {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    }
+
+    .cert-switch__btn {
+      appearance: none;
+      cursor: pointer;
+      padding: 0.9rem 1.45rem;
+      background-color: var(--green-dark);
+      color: var(--beige);
+      border: 1px solid rgba(246, 227, 166, 0.55);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.4;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cert-switch__btn:hover {
+      border-color: var(--gold-light);
+      background-color: #0D3D38;
+    }
+
+    .cert-switch__btn[aria-pressed="true"] {
+      background-color: var(--beige);
+      color: var(--green-dark);
+      border-color: var(--gold-light);
+      box-shadow: inset 0 -3px 0 var(--gold-mid);
+    }
+
+    /* 3D tilt stage */
+    .cert-stage {
+      max-width: 50rem;
+      margin-inline: auto;
+      perspective: 1400px;
+    }
+
+    .cert-outer {
+      position: relative;
+      padding: 4px;
+      background: var(--gold-diag);
+      box-shadow:
+        0 26px 60px rgba(4, 20, 18, 0.48),
+        0 6px 18px rgba(4, 20, 18, 0.32);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+      will-change: transform;
+    }
+
+    .cert-paper {
+      position: relative;
+      background:
+        radial-gradient(ellipse at var(--glare-x, 50%) var(--glare-y, 28%), rgba(255, 252, 240, 0.85) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 35%, #FBF7EE 0%, var(--beige) 60%, var(--beige-deep) 100%);
+      color: var(--ink);
+      padding: clamp(0.8rem, 2.2vw, 1.4rem);
+    }
+
+    .cert-frame-mid {
+      border: 1px solid var(--gold-mid);
+      padding: 5px;
+    }
+
+    .cert-frame-inner {
+      position: relative;
+      border: 1px solid rgba(143, 100, 32, 0.78);
+      padding: clamp(3.85rem, 5.8vw, 4.15rem) clamp(1.15rem, 4.5vw, 3.75rem) clamp(2.25rem, 4.5vw, 3.25rem);
+      text-align: center;
+    }
+
+    @media (min-width: 540px) {
+      .cert-frame-inner {
+        padding-top: clamp(3.15rem, 5.2vw, 4rem);
+      }
+    }
+
+    /* Corner stars nestled inside the multi line gold frame */
+    .cert-star {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .cert-star--tl { top: 6px; left: 6px; }
+    .cert-star--tr { top: 6px; right: 6px; }
+    .cert-star--bl { bottom: 6px; left: 6px; }
+    .cert-star--br { bottom: 6px; right: 6px; }
+
+    .cert-star svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    /* Diagonal pale SAMPLE stamp in top-right corner */
+    .cert-sample {
+      position: absolute;
+      top: clamp(2.1rem, 3.2vw, 2.5rem);
+      right: clamp(1.55rem, 3.2vw, 2.5rem);
+      transform: rotate(-18deg);
+      font-family: var(--font-sans);
+      font-size: clamp(0.625rem, 0.95vw, 0.75rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(122, 85, 22, 0.34);
+      padding: 0.18rem 0.42rem;
+      border-top: 1px solid rgba(122, 85, 22, 0.28);
+      border-bottom: 1px solid rgba(122, 85, 22, 0.28);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .cert-org {
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+    }
+
+    .cert-org-ar {
+      margin-top: 0.2rem;
+      font-size: 1.125rem;
+      color: var(--gold-text);
+    }
+
+    .cert-seal-ring {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 50%;
+      background: var(--gold-diag);
+      margin: clamp(1rem, 2.4vw, 1.6rem) auto clamp(1rem, 2.2vw, 1.5rem);
+    }
+
+    .cert-seal-inner {
+      padding: 0.35rem;
+      border-radius: 50%;
+      background-color: var(--beige);
+    }
+
+    .cert-seal {
+      width: clamp(4.75rem, 9vw, 6.5rem);
+      height: auto;
+      transition: opacity 0.2s ease;
+    }
+
+    .cert-heading {
+      font-size: clamp(1.85rem, 4vw, 3.1rem);
+      color: var(--green);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .cert-rule {
+      width: clamp(5rem, 12vw, 8.5rem);
+      height: 2px;
+      margin: 1rem auto clamp(1.4rem, 3vw, 2rem);
+      background: var(--gold-h);
+    }
+
+    .cert-presented {
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+    }
+
+    .cert-name-slot {
+      margin: clamp(2rem, 4.5vw, 3.1rem) auto clamp(1.5rem, 3vw, 2.25rem);
+      max-width: 22rem;
+    }
+
+    .cert-name-line {
+      height: 2px;
+      width: 100%;
+      background: var(--gold-h);
+    }
+
+    .cert-name-caption {
+      margin-top: 0.55rem;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+    }
+
+    .cert-dynamic {
+      transition: opacity 0.2s ease;
+    }
+
+    .cert-scholarship {
+      font-size: clamp(1.3rem, 2.4vw, 1.95rem);
+      color: var(--ink);
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .cert-field {
+      margin-top: 0.45rem;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+    }
+
+    .cert-ar {
+      margin-top: 0.55rem;
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      color: var(--green);
+    }
+
+    .cert-signature {
+      margin: clamp(2.1rem, 4.5vw, 3.25rem) auto 0;
+      max-width: 13.5rem;
+    }
+
+    .cert-signature__line {
+      height: 1px;
+      width: 100%;
+      background: var(--gold-h);
+    }
+
+    .cert-signature__label {
+      margin-top: 0.55rem;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+    }
+
+    .is-fading {
+      opacity: 0.2;
+    }
+
+    /* ============================================================
+       5. HOW IT WILL WORK (4 STEPS ON A GOLD LINE)
+       ============================================================ */
+    .process {
+      background-color: var(--beige);
+      padding: clamp(4.25rem, 8.5vw, 7.5rem) 0;
+    }
+
+    .steps-wrap {
+      position: relative;
+      margin-top: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .steps-track {
+      display: none;
+    }
+
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 2.85rem 1fr;
+      gap: 1.25rem;
+      align-items: start;
+      padding-bottom: 2.25rem;
+    }
+
+    .step:last-child {
+      padding-bottom: 0;
+    }
+
+    /* Exact mobile vertical gold line connecting step to step */
+    .step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 2.85rem;
+      bottom: 0;
+      left: 1.375rem;
+      width: 3px;
+      background: var(--gold-v);
+      pointer-events: none;
+    }
+
+    .step__num {
+      position: relative;
+      z-index: 1;
+      width: 2.85rem;
+      height: 2.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--green);
+      color: var(--beige);
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      border: 2px solid var(--gold-mid);
+      box-shadow: 0 0 0 4px var(--beige);
+    }
+
+    .step__body {
+      padding-top: 0.2rem;
+    }
+
+    .step__title {
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      color: var(--green);
+      margin-bottom: 0.45rem;
+    }
+
+    .step__text {
+      color: var(--ink);
+      font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+      line-height: 1.65;
+    }
+
+    @media (min-width: 768px) {
+      .steps-track {
+        display: block;
+        position: absolute;
+        top: 1.375rem;
+        left: 12.5%;
+        right: 12.5%;
+        height: 3px;
+        background: var(--gold-h);
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .steps {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(1.25rem, 2.6vw, 2.5rem);
+      }
+
+      .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.35rem;
+        padding-bottom: 0;
+      }
+
+      .step:not(:last-child)::before {
+        display: none;
+      }
+
+      .step__body {
+        padding-top: 0;
+      }
+    }
+
+    /* ============================================================
+       6. DARK GREEN BAND: WHAT SUPPORT COULD FUND
+       ============================================================ */
+    .support {
+      padding: clamp(4.25rem, 8.5vw, 7.25rem) 0;
+    }
+
+    .support-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .support-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      border-top: 1px solid rgba(246, 227, 166, 0.35);
+    }
+
+    .support-item:first-child {
+      border-top: none;
+      padding-top: 0.5rem;
+    }
+
+    .support-item:last-child {
+      padding-bottom: 0.5rem;
+    }
+
+    .support-item__seal {
+      width: 4.25rem;
+      height: auto;
+      margin-bottom: 1.25rem;
+    }
+
+    .support-item__text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+      line-height: 1.32;
+      color: var(--beige);
+      max-width: 19ch;
+      font-weight: 400;
+    }
+
+    @media (min-width: 768px) {
+      .support-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .support-item {
+        border-top: none;
+        border-left: 1px solid rgba(246, 227, 166, 0.35);
+        padding: 1rem clamp(1.25rem, 2.5vw, 2.25rem);
+      }
+
+      .support-item:first-child {
+        border-left: none;
+        padding-top: 1rem;
+      }
+
+      .support-item:last-child {
+        padding-bottom: 1rem;
+      }
+    }
+
+    /* ============================================================
+       7. HELP US BEGIN
+       ============================================================ */
+    .begin {
+      background-color: var(--beige-deep);
+      padding: clamp(4.25rem, 8.5vw, 7.25rem) 0;
+    }
+
+    .begin__box {
+      position: relative;
+      text-align: center;
+      padding: clamp(2.25rem, 5vw, 3.75rem) clamp(1.25rem, 4vw, 3.5rem);
+      border-top: 1px solid rgba(143, 100, 32, 0.48);
+      border-bottom: 1px solid rgba(143, 100, 32, 0.48);
+    }
+
+    .begin__heading {
+      margin-bottom: 1.25rem;
+    }
+
+    .begin__rule {
+      margin: 0 auto 1.75rem;
+    }
+
+    .begin__text {
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      line-height: 1.7;
+      color: var(--ink);
+      max-width: 38ch;
+      margin-inline: auto;
+    }
+
+    /* ============================================================
+       8. FOOTER
+       ============================================================ */
+    .site-footer {
+      background-color: var(--green-dark);
+      background-image: var(--star-pattern);
+      color: var(--beige);
+      padding: clamp(3.5rem, 6.5vw, 5.25rem) 0;
+      text-align: center;
+    }
+
+    .site-footer__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .site-footer__seal {
+      width: 5.25rem;
+      height: auto;
+      margin-bottom: 1.35rem;
+    }
+
+    .site-footer__name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      color: var(--beige);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .site-footer__ar {
+      margin-top: 0.35rem;
+      font-size: clamp(1.35rem, 2vw, 1.7rem);
+      color: var(--gold-light);
+    }
+
+    .site-footer__rule {
+      width: 4.5rem;
+      height: 1px;
+      margin: 1.5rem auto;
+      background: var(--gold-h);
+    }
+
+    .site-footer__note {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      letter-spacing: 0.05em;
+      line-height: 1.65;
+      color: var(--beige);
+      max-width: 46ch;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .gold-band__core::after,
+      .hero-ribbon__bar::after,
+      .steps-track::after,
+      .gold-rule::after,
+      .folio__bar::after {
+        animation: none;
+        display: none;
+      }
+
+      .cert-outer,
+      .cert-seal,
+      .cert-dynamic,
+      .hero__cta,
+      .cert-switch__btn {
+        transition: none;
+      }
+    }
+  
+    .folio__desc { font-size: 1.2rem; line-height: 1.6; max-width: 32ch; margin-left: auto; margin-right: auto; text-align: center; }
+    .step__text { font-size: 1.12rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="top-trim" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-ribbon" aria-hidden="true">
+      <div class="hero-ribbon__bar"></div>
+      <div class="hero-ribbon__line"></div>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__seal-ring">
+        <div class="hero__seal-inner">
+          <img
+            class="hero__seal"
+            src="logo/mark2.svg"
+            alt="Abd El Latif Foundation green and gold star seal"
+            width="400"
+            height="400"
+          >
+        </div>
+      </div>
+
+      <h1 class="hero__title">Abd El Latif Foundation</h1>
+      <p class="ar hero__ar" lang="ar" dir="rtl">مؤسسة عبد اللطيف</p>
+
+      <div class="gold-rule gold-rule--center hero__divider" aria-hidden="true"></div>
+
+      <p class="hero__lead">Two scholarships. One family's belief in learning.</p>
+
+      <a class="hero__cta" href="#scholarships">See the scholarships</a>
+
+      <p class="hero__status">In formation. Not yet a registered charity.</p>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="gold-band gold-band--hero-story" aria-hidden="true">
+      <div class="gold-band__top"></div>
+      <div class="gold-band__core"></div>
+      <div class="gold-band__bottom"></div>
+    </div>
+
+    <!-- 2. OUR STORY -->
+    <section class="story" aria-labelledby="story-heading">
+      <div class="wrap-narrow story__inner">
+        <img
+          class="story__mark"
+          src="logo/mark1.svg"
+          alt="Abd El Latif Foundation cotton and open book emblem"
+          width="400"
+          height="400"
+        >
+        <h2 id="story-heading" class="story__heading">Our story</h2>
+        <div class="gold-rule gold-rule--center story__rule" aria-hidden="true"></div>
+        <p class="story__body">
+          The Abd El Latif Foundation is being created in England to carry a family name forward through learning. It brings together two callings: the science of cotton and the craft of teaching.
+        </p>
+      </div>
+    </section>
+
+    <div class="gold-band gold-band--story-schol" aria-hidden="true">
+      <div class="gold-band__top"></div>
+      <div class="gold-band__core"></div>
+      <div class="gold-band__bottom"></div>
+    </div>
+
+    <!-- 3. TWO SCHOLARSHIPS -->
+    <section id="scholarships" class="scholarships" aria-labelledby="scholarships-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="scholarships-heading">The scholarships</h2>
+          <div class="gold-rule gold-rule--center section-head__rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="scholarship-grid">
+          <article class="folio" aria-labelledby="hassan-heading">
+            <span class="folio__bar" aria-hidden="true"></span>
+            <span class="folio__corner folio__corner--tl" aria-hidden="true"></span>
+            <span class="folio__corner folio__corner--tr" aria-hidden="true"></span>
+            <span class="folio__corner folio__corner--bl" aria-hidden="true"></span>
+            <span class="folio__corner folio__corner--br" aria-hidden="true"></span>
+
+            <div class="folio__seal-ring">
+              <div class="folio__seal-inner">
+                <img
+                  class="folio__seal"
+                  src="logo/mark2_cotton.svg"
+                  alt="Hassan Abd El Latif Scholarship green star cotton seal"
+                  width="400"
+                  height="400"
+                >
+              </div>
+            </div>
+            <p class="label folio__field">Cotton Science Research</p>
+            <h3 id="hassan-heading" class="folio__title">Hassan Abd El Latif Scholarship</h3>
+            <p class="ar folio__ar" lang="ar" dir="rtl">منحة حسن عبد اللطيف لأبحاث علوم القطن</p>
+            <div class="folio__rule" aria-hidden="true"></div>
+            <p class="folio__desc">
+              Named after a grandfather who led cotton research in Egypt. For researchers working on cotton: better seed, better soil, better harvests.
+            </p>
+          </article>
+
+          <article class="folio" aria-labelledby="maha-heading">
+            <span class="folio__bar" aria-hidden="true"></span>
+            <span class="folio__corner folio__corner--tl" aria-hidden="true"></span>
+            <span class="folio__corner folio__corner--tr" aria-hidden="true"></span>
+            <span class="folio__corner folio__corner--bl" aria-hidden="true"></span>
+            <span class="folio__corner folio__corner--br" aria-hidden="true"></span>
+
+            <div class="folio__seal-ring">
+              <div class="folio__seal-inner">
+                <img
+                  class="folio__seal"
+                  src="logo/mark2_book.svg"
+                  alt="Maha Hassan Abd El Latif Scholarship green star book seal"
+                  width="400"
+                  height="400"
+                >
+              </div>
+            </div>
+            <p class="label folio__field">For Teachers</p>
+            <h3 id="maha-heading" class="folio__title">Maha Hassan Abd El Latif Scholarship</h3>
+            <p class="ar folio__ar" lang="ar" dir="rtl">منحة مها حسن عبد اللطيف للمعلمين</p>
+            <div class="folio__rule" aria-hidden="true"></div>
+            <p class="folio__desc">
+              Named after a mother and teacher. For teachers who want to grow through professional development and recognised teacher training with leading institutions in England.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-band gold-band--beige-green" aria-hidden="true">
+      <div class="gold-band__top"></div>
+      <div class="gold-band__core"></div>
+      <div class="gold-band__bottom"></div>
+    </div>
+
+    <!-- 4. WHAT A SCHOLARSHIP COULD LOOK LIKE -->
+    <section class="bg-green certificate-section" aria-labelledby="certificate-section-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="certificate-section-heading">What a scholarship could look like</h2>
+          <div class="gold-rule gold-rule--center section-head__rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="cert-switch" role="group" aria-label="Choose a scholarship certificate">
+          <button
+            type="button"
+            class="cert-switch__btn"
+            id="btn-hassan"
+            data-award="hassan"
+            aria-pressed="true"
+          >
+            Hassan Abd El Latif Scholarship
+          </button>
+          <button
+            type="button"
+            class="cert-switch__btn"
+            id="btn-maha"
+            data-award="maha"
+            aria-pressed="false"
+          >
+            Maha Hassan Abd El Latif Scholarship
+          </button>
+        </div>
+
+        <div class="cert-stage" id="cert-stage">
+          <article class="cert-outer" id="cert-card" aria-labelledby="cert-award-title">
+            <div class="cert-paper" id="cert-paper">
+              <div class="cert-frame-mid">
+                <div class="cert-frame-inner">
+                  <span class="cert-star cert-star--tl" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="6" y="6" width="12" height="12" stroke="#C49A45" stroke-width="1.3"/>
+                      <rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" stroke="#8F6420" stroke-width="1.3"/>
+                    </svg>
+                  </span>
+                  <span class="cert-star cert-star--tr" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="6" y="6" width="12" height="12" stroke="#C49A45" stroke-width="1.3"/>
+                      <rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" stroke="#8F6420" stroke-width="1.3"/>
+                    </svg>
+                  </span>
+                  <span class="cert-star cert-star--bl" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="6" y="6" width="12" height="12" stroke="#C49A45" stroke-width="1.3"/>
+                      <rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" stroke="#8F6420" stroke-width="1.3"/>
+                    </svg>
+                  </span>
+                  <span class="cert-star cert-star--br" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="6" y="6" width="12" height="12" stroke="#C49A45" stroke-width="1.3"/>
+                      <rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" stroke="#8F6420" stroke-width="1.3"/>
+                    </svg>
+                  </span>
+
+                  <span class="cert-sample" aria-hidden="true">SAMPLE</span>
+
+                  <p class="cert-org">Abd El Latif Foundation</p>
+                  <p class="ar cert-org-ar" lang="ar" dir="rtl">مؤسسة عبد اللطيف</p>
+
+                  <div class="cert-seal-ring">
+                    <div class="cert-seal-inner">
+                      <img
+                        id="cert-seal"
+                        class="cert-seal"
+                        src="logo/mark2_cotton.svg"
+                        alt="Hassan Abd El Latif Scholarship green star cotton seal"
+                        width="400"
+                        height="400"
+                      >
+                    </div>
+                  </div>
+
+                  <h3 id="cert-award-title" class="cert-heading">Scholarship Award</h3>
+                  <div class="cert-rule" aria-hidden="true"></div>
+
+                  <p class="cert-presented">Presented to</p>
+
+                  <div class="cert-name-slot">
+                    <div class="cert-name-line" aria-hidden="true"></div>
+                    <p class="cert-name-caption">Name of scholar</p>
+                  </div>
+
+                  <div class="cert-dynamic" id="cert-dynamic" aria-live="polite">
+                    <p class="cert-scholarship" id="cert-name">Hassan Abd El Latif Scholarship</p>
+                    <p class="cert-field" id="cert-field">Cotton Science Research</p>
+                    <p class="ar cert-ar" id="cert-ar" lang="ar" dir="rtl">منحة حسن عبد اللطيف لأبحاث علوم القطن</p>
+                  </div>
+
+                  <div class="cert-signature">
+                    <div class="cert-signature__line" aria-hidden="true"></div>
+                    <p class="cert-signature__label">For the trustees</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-band gold-band--green-beige" aria-hidden="true">
+      <div class="gold-band__top"></div>
+      <div class="gold-band__core"></div>
+      <div class="gold-band__bottom"></div>
+    </div>
+
+    <!-- 5. HOW IT WILL WORK -->
+    <section class="process" aria-labelledby="process-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="process-heading">How it will work</h2>
+          <div class="gold-rule gold-rule--center section-head__rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="steps-wrap">
+          <div class="steps-track" aria-hidden="true"></div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">1</span>
+              <div class="step__body">
+                <h3 class="step__title">Apply</h3>
+                <p class="step__text">An open call, the same for everyone.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">2</span>
+              <div class="step__body">
+                <h3 class="step__title">Review</h3>
+                <p class="step__text">Independent trustees read every application.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">3</span>
+              <div class="step__body">
+                <h3 class="step__title">Award</h3>
+                <p class="step__text">Fees are paid straight to the course provider wherever possible.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">4</span>
+              <div class="step__body">
+                <h3 class="step__title">Share</h3>
+                <p class="step__text">Scholars pass on what they learn.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-band gold-band--beige-green" aria-hidden="true">
+      <div class="gold-band__top"></div>
+      <div class="gold-band__core"></div>
+      <div class="gold-band__bottom"></div>
+    </div>
+
+    <!-- 6. WHAT SUPPORT COULD FUND -->
+    <section class="bg-green support" aria-labelledby="support-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="support-heading">What support could fund</h2>
+          <div class="gold-rule gold-rule--center section-head__rule" aria-hidden="true"></div>
+        </div>
+
+        <ul class="support-list">
+          <li class="support-item">
+            <img
+              class="support-item__seal"
+              src="logo/mark2_book_white.svg"
+              alt="Book scholarship seal in cream and gold"
+              width="400"
+              height="400"
+            >
+            <p class="support-item__text">A short course for a teacher</p>
+          </li>
+          <li class="support-item">
+            <img
+              class="support-item__seal"
+              src="logo/mark2_book_white.svg"
+              alt="Book scholarship seal in cream and gold"
+              width="400"
+              height="400"
+            >
+            <p class="support-item__text">A teaching qualification studied from home</p>
+          </li>
+          <li class="support-item">
+            <img
+              class="support-item__seal"
+              src="logo/mark2_cotton_white.svg"
+              alt="Cotton scholarship seal in cream and gold"
+              width="400"
+              height="400"
+            >
+            <p class="support-item__text">A cotton research award</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="gold-band gold-band--green-deep" aria-hidden="true">
+      <div class="gold-band__top"></div>
+      <div class="gold-band__core"></div>
+      <div class="gold-band__bottom"></div>
+    </div>
+
+    <!-- 7. HELP US BEGIN -->
+    <section class="begin" aria-labelledby="begin-heading">
+      <div class="wrap-narrow">
+        <div class="begin__box">
+          <h2 id="begin-heading" class="begin__heading">Help us begin</h2>
+          <div class="gold-rule gold-rule--center begin__rule" aria-hidden="true"></div>
+          <p class="begin__text">
+            We are bringing together trustees, partner institutions and founding supporters. Donations and applications are not open yet. They will open once the foundation is registered.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="gold-band gold-band--deep-dark" aria-hidden="true">
+    <div class="gold-band__top"></div>
+    <div class="gold-band__core"></div>
+    <div class="gold-band__bottom"></div>
+  </div>
+
+  <!-- 8. FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap-narrow site-footer__inner">
+      <img
+        class="site-footer__seal"
+        src="logo/mark2_white.svg"
+        alt="Abd El Latif Foundation cream and gold star seal"
+        width="400"
+        height="400"
+      >
+      <p class="site-footer__name">Abd El Latif Foundation</p>
+      <p class="ar site-footer__ar" lang="ar" dir="rtl">مؤسسة عبد اللطيف</p>
+      <div class="site-footer__rule" aria-hidden="true"></div>
+      <p class="site-footer__note">
+        Abd El Latif Foundation is in formation and is not yet a registered charity.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var awards = {
+        hassan: {
+          name: "Hassan Abd El Latif Scholarship",
+          field: "Cotton Science Research",
+          ar: "منحة حسن عبد اللطيف لأبحاث علوم القطن",
+          seal: "logo/mark2_cotton.svg",
+          alt: "Hassan Abd El Latif Scholarship green star cotton seal"
+        },
+        maha: {
+          name: "Maha Hassan Abd El Latif Scholarship",
+          field: "For Teachers",
+          ar: "منحة مها حسن عبد اللطيف للمعلمين",
+          seal: "logo/mark2_book.svg",
+          alt: "Maha Hassan Abd El Latif Scholarship green star book seal"
+        }
+      };
+
+      var buttons = document.querySelectorAll(".cert-switch__btn");
+      var sealEl = document.getElementById("cert-seal");
+      var nameEl = document.getElementById("cert-name");
+      var fieldEl = document.getElementById("cert-field");
+      var arEl = document.getElementById("cert-ar");
+      var dynamicEl = document.getElementById("cert-dynamic");
+      var currentKey = "hassan";
+      var fadeTimer = null;
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      function applyAward(key) {
+        if (!awards[key] || key === currentKey) {
+          return;
+        }
+        currentKey = key;
+        var data = awards[key];
+
+        if (fadeTimer) {
+          window.clearTimeout(fadeTimer);
+          fadeTimer = null;
+        }
+
+        buttons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.dataset.award === key ? "true" : "false");
+        });
+
+        function updateContent() {
+          sealEl.src = data.seal;
+          sealEl.alt = data.alt;
+          nameEl.textContent = data.name;
+          fieldEl.textContent = data.field;
+          arEl.textContent = data.ar;
+        }
+
+        if (reducedMotion.matches) {
+          updateContent();
+          return;
+        }
+
+        sealEl.classList.add("is-fading");
+        dynamicEl.classList.add("is-fading");
+        fadeTimer = window.setTimeout(function () {
+          updateContent();
+          sealEl.classList.remove("is-fading");
+          dynamicEl.classList.remove("is-fading");
+          fadeTimer = null;
+        }, 160);
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyAward(btn.dataset.award);
+        });
+      });
+
+      var stage = document.getElementById("cert-stage");
+      var card = document.getElementById("cert-card");
+      var paper = document.getElementById("cert-paper");
+      var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+      if (stage && card && paper) {
+        stage.addEventListener("pointermove", function (event) {
+          if (!finePointer.matches || reducedMotion.matches) {
+            return;
+          }
+          var rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) {
+            return;
+          }
+          var px = (event.clientX - rect.left) / rect.width;
+          var py = (event.clientY - rect.top) / rect.height;
+          var rotateY = (px - 0.5) * 5.2;
+          var rotateX = (0.5 - py) * 3.8;
+
+          card.style.transform =
+            "rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
+          paper.style.setProperty("--glare-x", (px * 100).toFixed(1) + "%");
+          paper.style.setProperty("--glare-y", (py * 100).toFixed(1) + "%");
+        });
+
+        stage.addEventListener("pointerleave", function () {
+          card.style.transform = "";
+          paper.style.removeProperty("--glare-x");
+          paper.style.removeProperty("--glare-y");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
