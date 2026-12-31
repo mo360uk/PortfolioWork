@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" width="400" height="360">
+  <!-- The Folly, Mount Edgcumbe -->
+  <g id="the_folly_base">
+    <!-- Grassy hilltop base -->
+    <path id="the_folly_hill_main" d="M 14 328 C 24 300 54 282 108 274 C 166 266 232 248 312 254 C 354 257 380 282 388 314 C 392 332 374 348 340 350 C 258 354 118 354 44 348 C 20 346 10 338 14 328 Z" fill="#A9BC88" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <path id="the_folly_hill_sh" d="M 22 334 C 72 316 144 308 206 318 C 266 328 326 326 376 314 C 384 334 366 346 332 348 C 242 352 114 351 44 346 C 28 344 22 340 22 334 Z" fill="#8EA26D" stroke="none"/>
+    <path id="the_folly_hill_hi" d="M 30 306 C 64 290 112 282 162 286 C 142 298 92 308 42 316 Z" fill="#B9CB9A" stroke="none"/>
+  </g>
+
+  <g id="the_folly_left_wing">
+    <!-- Left ruined wall section around empty pointed lancet window (open cutout!) -->
+    <path id="the_folly_left_wall" d="M 48 292 L 54 214 L 68 182 L 78 164 L 92 152 L 106 145 L 116 138 L 136 136 L 154 128 L 164 130 L 164 276 L 148 276 L 148 214 L 74 214 L 74 292 Z M 102 198 L 134 198 L 134 170 C 134 159 127 151 118 146 C 109 151 102 159 102 170 Z" fill="#B99F78" fill-rule="evenodd" stroke="#2B2622" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Shadow face on inner left wall & window reveal -->
+    <path id="the_folly_win_reveal" d="M 118 146 C 127 151 134 159 134 170 L 134 198 L 128 198 L 128 172 C 128 162 123 154 116 149 Z" fill="#8C7657" stroke="#2B2622" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Left wall lighter stone highlight strip -->
+    <path id="the_folly_left_hi" d="M 52 288 L 58 218 L 72 186 L 84 166 L 94 160 L 94 206 L 70 206 L 68 288 Z" fill="#D9C6A0" stroke="none"/>
+
+    <!-- Recessed shadowed stairway behind the square doorway -->
+    <rect id="the_folly_stair_bg" x="76" y="216" width="72" height="72" fill="#59636C" stroke="#2B2622" stroke-width="1.8"/>
+    <!-- Five weathered stone steps descending (as in photo 1) -->
+    <rect id="the_folly_step1" x="80" y="222" width="64" height="9" fill="#B99F78" stroke="#2B2622" stroke-width="1.5"/>
+    <rect id="the_folly_step2" x="78" y="234" width="68" height="10" fill="#B99F78" stroke="#2B2622" stroke-width="1.5"/>
+    <rect id="the_folly_step3" x="77" y="247" width="70" height="11" fill="#8C7657" stroke="#2B2622" stroke-width="1.5"/>
+    <rect id="the_folly_step4" x="76" y="261" width="72" height="12" fill="#B99F78" stroke="#2B2622" stroke-width="1.5"/>
+    <rect id="the_folly_step5" x="76" y="276" width="72" height="12" fill="#8C7657" stroke="#2B2622" stroke-width="1.5"/>
+    <!-- Step riser shadows -->
+    <rect id="the_folly_step_sh1" x="80" y="231" width="64" height="3" fill="#3B4248" stroke="none"/>
+    <rect id="the_folly_step_sh2" x="78" y="244" width="68" height="3" fill="#3B4248" stroke="none"/>
+    <rect id="the_folly_step_sh3" x="77" y="258" width="70" height="3" fill="#3B4248" stroke="none"/>
+    <rect id="the_folly_step_sh4" x="76" y="273" width="72" height="3" fill="#3B4248" stroke="none"/>
+
+    <!-- Dressed pale stone doorway frame (horizontal lintel + two upright jambs) -->
+    <rect id="the_folly_jamb_l" x="68" y="216" width="11" height="76" fill="#D9C6A0" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <rect id="the_folly_jamb_r" x="142" y="216" width="11" height="68" fill="#D9C6A0" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <rect id="the_folly_lintel" x="64" y="208" width="98" height="10" fill="#F6EFDD" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <line id="the_folly_lintel_sh" x1="66" y1="216" x2="160" y2="216" stroke="#B99F78" stroke-width="2"/>
+  </g>
+
+  <g id="the_folly_main_tower">
+    <!-- Tall ruined main tower body -->
+    <path id="the_folly_tower_body" d="M 162 284 L 162 106 L 194 98 L 210 74 L 222 64 L 234 72 L 234 108 L 288 108 L 288 42 L 306 24 L 322 20 L 336 28 L 344 58 L 348 272 Z" fill="#B99F78" stroke="#2B2622" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Light warm stone sunlit area across middle-right tower face -->
+    <polygon id="the_folly_tower_light" points="168,144 342,144 344,248 168,262" fill="#D9C6A0" stroke="none"/>
+    <!-- Mid-tone mottled weathered stone zones -->
+    <polygon id="the_folly_tower_mid1" points="164,140 246,144 238,274 164,280" fill="#B99F78" stroke="none"/>
+    <polygon id="the_folly_tower_mid2" points="292,42 336,34 344,140 292,142" fill="#8C7657" stroke="none"/>
+    <!-- Left shadowed return edge of main tower -->
+    <polygon id="the_folly_tower_edge_l" points="154,284 162,284 162,106 156,120" fill="#8C7657" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Broken upper gothic lancet / mullion pinnacle (signature feature of photo 1!) -->
+    <!-- Left upright jamb pinnacle -->
+    <path id="the_folly_top_jamb_l" d="M 212 108 L 212 72 L 222 63 L 233 70 L 233 108 Z" fill="#D9C6A0" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <path id="the_folly_top_jamb_l_sh" d="M 224 65 L 232 71 L 232 107 L 224 107 Z" fill="#8C7657" stroke="none"/>
+
+    <!-- Deep shadowed inner reveal behind the freestanding slender mullion -->
+    <path id="the_folly_mullion_back" d="M 266 108 L 266 44 L 288 42 L 288 108 Z" fill="#59636C" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Little notched stone courses visible inside the dark narrow slot -->
+    <line id="the_folly_slot1" x1="268" y1="56" x2="282" y2="56" stroke="#2B2622" stroke-width="1.6"/>
+    <line id="the_folly_slot2" x1="268" y1="68" x2="282" y2="68" stroke="#2B2622" stroke-width="1.6"/>
+    <line id="the_folly_slot3" x1="268" y1="80" x2="282" y2="80" stroke="#2B2622" stroke-width="1.6"/>
+    <line id="the_folly_slot4" x1="268" y1="92" x2="282" y2="92" stroke="#2B2622" stroke-width="1.6"/>
+
+    <!-- Freestanding slender Gothic stone mullion column with flared carved capital -->
+    <path id="the_folly_mullion_col" d="M 254 108 L 254 46 L 246 40 L 250 36 L 268 38 L 274 42 L 266 47 L 266 108 Z" fill="#D9C6A0" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <rect id="the_folly_mullion_hi" x="255" y="45" width="4" height="62" fill="#F6EFDD" stroke="none"/>
+    <!-- Tall dressed inner jamb of right pier -->
+    <rect id="the_folly_right_jamb" x="282" y="42" width="12" height="66" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Thick ivy drapery across upper tower wall and climbing right pier (from photo 1) -->
+    <path id="the_folly_ivy_main" d="M 160 116 C 166 102 182 94 198 98 C 206 90 212 78 214 70 C 216 86 218 100 230 105 C 254 102 276 106 294 104 C 296 84 294 60 296 42 C 304 32 318 28 332 34 C 338 56 342 84 344 108 C 352 116 354 128 346 138 C 328 148 302 146 276 144 C 250 150 222 152 198 146 C 176 150 162 144 158 134 C 156 126 157 120 160 116 Z" fill="#6F8652" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Lighter sunlit ivy clusters -->
+    <path id="the_folly_ivy_hi1" d="M 168 118 C 180 108 198 108 212 116 C 202 126 184 128 168 124 Z" fill="#A9BC88" stroke="none"/>
+    <path id="the_folly_ivy_hi2" d="M 228 114 C 248 109 272 112 288 118 C 276 128 250 128 232 124 Z" fill="#A9BC88" stroke="none"/>
+    <path id="the_folly_ivy_hi3" d="M 304 46 C 314 38 326 42 332 58 C 334 74 334 94 336 112 C 322 112 312 104 310 88 C 306 72 302 58 304 46 Z" fill="#8EA26D" stroke="none"/>
+    <!-- Deeper ivy shadow underhang -->
+    <path id="the_folly_ivy_sh" d="M 164 134 C 194 142 238 144 280 138 C 308 138 332 138 346 132 C 344 142 322 148 282 144 C 244 150 202 150 166 142 Z" fill="#4E613A" stroke="none"/>
+  </g>
+
+  <g id="the_folly_masonry_marks">
+    <!-- Coursed rubble stone marks across main tower face -->
+    <rect id="the_folly_st01" x="174" y="156" width="22" height="10" rx="1.5" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st02" x="206" y="158" width="28" height="10" rx="1.5" fill="#8C7657" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st03" x="246" y="156" width="24" height="11" rx="1.5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st04" x="284" y="158" width="30" height="10" rx="1.5" fill="#B99F78" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st05" x="320" y="156" width="20" height="10" rx="1.5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st06" x="182" y="176" width="26" height="10" rx="1.5" fill="#8C7657" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st07" x="220" y="178" width="32" height="11" rx="1.5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st08" x="266" y="176" width="28" height="11" rx="1.5" fill="#B99F78" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st09" x="304" y="178" width="28" height="10" rx="1.5" fill="#8C7657" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st10" x="172" y="198" width="30" height="11" rx="1.5" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st11" x="214" y="200" width="24" height="10" rx="1.5" fill="#8C7657" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st12" x="250" y="198" width="34" height="11" rx="1.5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st13" x="298" y="200" width="26" height="10" rx="1.5" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st14" x="178" y="220" width="24" height="11" rx="1.5" fill="#8C7657" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st15" x="210" y="222" width="28" height="10" rx="1.5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st16" x="172" y="244" width="26" height="11" rx="1.5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="the_folly_st17" x="180" y="264" width="22" height="10" rx="1.5" fill="#8C7657" stroke="#2B2622" stroke-width="1.3"/>
+    <!-- Left wing stone blocks -->
+    <rect id="the_folly_st18" x="56" y="232" width="11" height="9" rx="1.5" fill="#8C7657" stroke="#2B2622" stroke-width="1.2"/>
+    <rect id="the_folly_st19" x="53" y="254" width="12" height="10" rx="1.5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.2"/>
+    <rect id="the_folly_st20" x="78" y="182" width="14" height="8" rx="1.5" fill="#8C7657" stroke="#2B2622" stroke-width="1.2"/>
+    <rect id="the_folly_st21" x="140" y="166" width="14" height="9" rx="1.5" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.2"/>
+  </g>
+
+  <g id="the_folly_rubble_mound">
+    <!-- Rocky rubble heap banked up against lower-right face of tower (distinctive in photo 1) -->
+    <path id="the_folly_mound_base" d="M 190 296 C 216 266 244 232 278 220 C 314 214 348 232 372 262 C 384 282 388 308 378 330 C 356 344 306 348 248 344 C 212 342 184 320 190 296 Z" fill="#8C7657" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Scattered pale tumbled rocks & boulders across mound and hillside -->
+    <polygon id="the_folly_rk01" points="256,238 282,226 298,242 274,252" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon id="the_folly_rk02" points="292,244 320,236 334,254 306,262" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon id="the_folly_rk03" points="228,266 258,252 274,268 242,278" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon id="the_folly_rk04" points="274,262 308,258 322,278 286,284" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon id="the_folly_rk05" points="326,258 358,256 368,276 338,282" fill="#B99F78" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon id="the_folly_rk06" points="204,292 238,280 256,298 222,308" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon id="the_folly_rk07" points="254,288 288,282 304,302 268,310" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon id="the_folly_rk08" points="306,284 344,282 358,304 320,310" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon id="the_folly_rk09" points="226,318 262,310 278,330 242,336" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <polygon id="the_folly_rk10" points="282,316 322,312 336,334 294,340" fill="#B99F78" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Warm red-ochre foreground boulder on lower right (visible in photo 1) -->
+    <polygon id="the_folly_rk11" points="308,334 352,320 378,332 368,348 314,348" fill="#B8735A" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <polygon id="the_folly_rk11_hi" points="316,334 350,324 370,332 346,338" fill="#D9C6A0" stroke="none"/>
+    <!-- Pale scattered foreground rocks on left grass slope -->
+    <polygon id="the_folly_rk12" points="104,338 126,316 146,332 132,344" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <polygon id="the_folly_rk12_sh" points="126,316 146,332 132,344 124,332" fill="#B99F78" stroke="none"/>
+    <polygon id="the_folly_rk13" points="178,334 202,324 218,336 196,345" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon id="the_folly_rk14" points="154,312 174,306 184,316 164,321" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Grass tufts on hill -->
+    <path id="the_folly_tuft1" d="M 46 322 L 42 312 M 50 322 L 50 310 M 54 322 L 58 314" fill="none" stroke="#2B2622" stroke-width="1.6" stroke-linecap="round"/>
+    <path id="the_folly_tuft2" d="M 86 306 L 83 298 M 90 306 L 91 297 M 94 306 L 97 300" fill="none" stroke="#2B2622" stroke-width="1.5" stroke-linecap="round"/>
+    <path id="the_folly_tuft3" d="M 164 338 L 161 330 M 168 338 L 169 329" fill="none" stroke="#2B2622" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

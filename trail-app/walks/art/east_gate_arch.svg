@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" id="east_gate_arch-svg">
+  <g id="east_gate_arch-ground-base">
+    <path id="east_gate_arch-street-base" d="M 16 334 Q 108 328 200 328 Q 292 328 384 334 Q 388 346 376 349 Q 200 352 24 349 Q 12 346 16 334 Z" fill="#949FA8" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <path id="east_gate_arch-street-mid" d="M 74 330 L 326 330 L 340 347 L 60 347 Z" fill="#B99F78"/>
+    <path id="east_gate_arch-verge-left" d="M 14 336 Q 36 326 62 332 L 60 346 Q 32 348 16 344 Z" fill="#A9BC88" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <path id="east_gate_arch-verge-right" d="M 338 332 Q 364 326 386 336 L 384 344 Q 368 348 340 346 Z" fill="#A9BC88" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <line id="east_gate_arch-cobble-1" x1="112" y1="338" x2="146" y2="338" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <line id="east_gate_arch-cobble-2" x1="184" y1="342" x2="226" y2="342" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <line id="east_gate_arch-cobble-3" x1="258" y1="337" x2="294" y2="337" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <g id="east_gate_arch-arch-depth">
+    <path id="east_gate_arch-void-back" d="M 76 340 L 76 296 Q 200 264 324 296 L 324 340 Z" fill="#4C5B66" stroke="#2B2622" stroke-width="2"/>
+    <path id="east_gate_arch-soffit-shade" d="M 76 296 Q 200 264 324 296 L 314 307 Q 200 278 86 307 Z" fill="#8C7657" stroke="#2B2622" stroke-width="1.8"/>
+    <polygon id="east_gate_arch-inner-wall-left" points="76,296 96,304 96,338 76,340" fill="#CFC4AA" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon id="east_gate_arch-inner-wall-right" points="324,296 304,304 304,338 324,340" fill="#B99F78" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <path id="east_gate_arch-passage-floor" d="M 96 338 L 304 338 L 318 330 L 82 330 Z" fill="#D9C6A0"/>
+  </g>
+
+  <g id="east_gate_arch-roof-and-battlements">
+    <polygon id="east_gate_arch-roof-back" points="54,154 64,124 336,124 346,154" fill="#7C8790" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon id="east_gate_arch-roof-shade" points="200,124 336,124 346,154 200,154" fill="#59636C"/>
+    <line id="east_gate_arch-slate-1" x1="70" y1="134" x2="156" y2="134" stroke="#2B2622" stroke-width="1.2"/>
+    <line id="east_gate_arch-slate-2" x1="66" y1="144" x2="162" y2="144" stroke="#2B2622" stroke-width="1.2"/>
+    <line id="east_gate_arch-slate-3" x1="240" y1="134" x2="330" y2="134" stroke="#2B2622" stroke-width="1.2"/>
+    <line id="east_gate_arch-slate-4" x1="238" y1="144" x2="334" y2="144" stroke="#2B2622" stroke-width="1.2"/>
+
+    <path id="east_gate_arch-parapet-crenels" d="M 48 158 L 48 134 L 78 134 L 78 145 L 94 145 L 94 134 L 124 134 L 124 145 L 140 145 L 140 134 L 168 134 L 168 145 L 232 145 L 232 134 L 260 134 L 260 145 L 276 145 L 276 134 L 306 134 L 306 145 L 322 145 L 322 134 L 352 134 L 352 158 Z" fill="#E7DEC7" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect id="east_gate_arch-cap-1" x="46" y="131" width="34" height="5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.6"/>
+    <rect id="east_gate_arch-cap-2" x="92" y="131" width="34" height="5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.6"/>
+    <rect id="east_gate_arch-cap-3" x="138" y="131" width="32" height="5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.6"/>
+    <rect id="east_gate_arch-cap-4" x="230" y="131" width="32" height="5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.6"/>
+    <rect id="east_gate_arch-cap-5" x="274" y="131" width="34" height="5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.6"/>
+    <rect id="east_gate_arch-cap-6" x="320" y="131" width="34" height="5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.6"/>
+  </g>
+
+  <g id="east_gate_arch-main-facade">
+    <polygon id="east_gate_arch-side-pier-left" points="30,162 50,158 50,340 30,336" fill="#CFC4AA" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon id="east_gate_arch-side-pier-right" points="350,158 370,162 370,336 350,340" fill="#B99F78" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <path id="east_gate_arch-front-body" d="M 50 158 L 350 158 L 350 340 L 324 340 L 324 296 Q 200 264 76 296 L 76 340 L 50 340 Z" fill="#F6EFDD" stroke="#2B2622" stroke-width="2.4" stroke-linejoin="round"/>
+    <rect id="east_gate_arch-facade-shadow-r" x="324" y="160" width="25" height="179" fill="#E7DEC7"/>
+    <rect id="east_gate_arch-upper-cornice" x="45" y="154" width="310" height="8" rx="1" fill="#D9C6A0" stroke="#2B2622" stroke-width="2"/>
+    <rect id="east_gate_arch-upper-cornice-shade" x="46" y="162" width="308" height="4" fill="#CFC4AA"/>
+
+    <path id="east_gate_arch-arch-moulding" d="M 70 300 Q 200 266 330 300 L 324 296 Q 200 264 76 296 Z" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect id="east_gate_arch-corbel-l" x="66" y="295" width="12" height="10" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8"/>
+    <rect id="east_gate_arch-corbel-r" x="322" y="295" width="12" height="10" fill="#B99F78" stroke="#2B2622" stroke-width="1.8"/>
+    <rect id="east_gate_arch-plinth-l" x="48" y="324" width="30" height="16" fill="#B99F78" stroke="#2B2622" stroke-width="2"/>
+    <rect id="east_gate_arch-plinth-r" x="322" y="324" width="30" height="16" fill="#8C7657" stroke="#2B2622" stroke-width="2"/>
+  </g>
+
+  <g id="east_gate_arch-window-storey">
+    <rect id="east_gate_arch-win-band-bg" x="52" y="224" width="296" height="48" fill="#B99F78" stroke="#2B2622" stroke-width="2"/>
+    <rect id="east_gate_arch-win-cornice-top" x="46" y="218" width="308" height="8" fill="#D9C6A0" stroke="#2B2622" stroke-width="2"/>
+    <rect id="east_gate_arch-win-cornice-bot" x="46" y="270" width="308" height="8" fill="#D9C6A0" stroke="#2B2622" stroke-width="2"/>
+
+    <rect id="east_gate_arch-panel-1" x="56" y="228" width="16" height="40" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.5"/>
+    <rect id="east_gate_arch-panel-2" x="140" y="228" width="24" height="40" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.5"/>
+    <rect id="east_gate_arch-panel-3" x="236" y="228" width="24" height="40" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.5"/>
+    <rect id="east_gate_arch-panel-4" x="328" y="228" width="16" height="40" fill="#B99F78" stroke="#2B2622" stroke-width="1.5"/>
+
+    <rect id="east_gate_arch-win1-frame" x="76" y="229" width="60" height="38" fill="#F6EFDD" stroke="#2B2622" stroke-width="2"/>
+    <rect id="east_gate_arch-win1-glass" x="81" y="233" width="50" height="30" fill="#4C5B66" stroke="#2B2622" stroke-width="1.5"/>
+    <polygon id="east_gate_arch-win1-glint" points="82,234 98,234 86,262 82,262" fill="#7C8790"/>
+    <line id="east_gate_arch-win1-h1" x1="81" y1="248" x2="131" y2="248" stroke="#F6EFDD" stroke-width="2"/>
+    <line id="east_gate_arch-win1-h2" x1="81" y1="241" x2="131" y2="241" stroke="#F6EFDD" stroke-width="1.2"/>
+    <line id="east_gate_arch-win1-h3" x1="81" y1="255" x2="131" y2="255" stroke="#F6EFDD" stroke-width="1.2"/>
+    <line id="east_gate_arch-win1-v1" x1="94" y1="233" x2="94" y2="263" stroke="#F6EFDD" stroke-width="1.2"/>
+    <line id="east_gate_arch-win1-v2" x1="106" y1="233" x2="106" y2="263" stroke="#F6EFDD" stroke-width="1.4"/>
+    <line id="east_gate_arch-win1-v3" x1="118" y1="233" x2="118" y2="263" stroke="#F6EFDD" stroke-width="1.2"/>
+
+    <rect id="east_gate_arch-win2-frame" x="170" y="229" width="60" height="38" fill="#F6EFDD" stroke="#2B2622" stroke-width="2"/>
+    <rect id="east_gate_arch-win2-glass" x="175" y="233" width="50" height="30" fill="#4C5B66" stroke="#2B2622" stroke-width="1.5"/>
+    <polygon id="east_gate_arch-win2-glint" points="176,234 192,234 180,262 176,262" fill="#7C8790"/>
+    <line id="east_gate_arch-win2-h1" x1="175" y1="248" x2="225" y2="248" stroke="#F6EFDD" stroke-width="2"/>
+    <line id="east_gate_arch-win2-h2" x1="175" y1="241" x2="225" y2="241" stroke="#F6EFDD" stroke-width="1.2"/>
+    <line id="east_gate_arch-win2-h3" x1="175" y1="255" x2="225" y2="255" stroke="#F6EFDD" stroke-width="1.2"/>
+    <line id="east_gate_arch-win2-v1" x1="188" y1="233" x2="188" y2="263" stroke="#F6EFDD" stroke-width="1.2"/>
+    <line id="east_gate_arch-win2-v2" x1="200" y1="233" x2="200" y2="263" stroke="#F6EFDD" stroke-width="1.4"/>
+    <line id="east_gate_arch-win2-v3" x1="212" y1="233" x2="212" y2="263" stroke="#F6EFDD" stroke-width="1.2"/>
+
+    <rect id="east_gate_arch-win3-frame" x="264" y="229" width="60" height="38" fill="#F6EFDD" stroke="#2B2622" stroke-width="2"/>
+    <rect id="east_gate_arch-win3-glass" x="269" y="233" width="50" height="30" fill="#4C5B66" stroke="#2B2622" stroke-width="1.5"/>
+    <polygon id="east_gate_arch-win3-glint" points="270,234 286,234 274,262 270,262" fill="#7C8790"/>
+    <line id="east_gate_arch-win3-h1" x1="269" y1="248" x2="319" y2="248" stroke="#F6EFDD" stroke-width="2"/>
+    <line id="east_gate_arch-win3-h2" x1="269" y1="241" x2="319" y2="241" stroke="#F6EFDD" stroke-width="1.2"/>
+    <line id="east_gate_arch-win3-h3" x1="269" y1="255" x2="319" y2="255" stroke="#F6EFDD" stroke-width="1.2"/>
+    <line id="east_gate_arch-win3-v1" x1="282" y1="233" x2="282" y2="263" stroke="#F6EFDD" stroke-width="1.2"/>
+    <line id="east_gate_arch-win3-v2" x1="294" y1="233" x2="294" y2="263" stroke="#F6EFDD" stroke-width="1.4"/>
+    <line id="east_gate_arch-win3-v3" x1="306" y1="233" x2="306" y2="263" stroke="#F6EFDD" stroke-width="1.2"/>
+  </g>
+
+  <g id="east_gate_arch-clock">
+    <circle id="east_gate_arch-clock-bezel" cx="200" cy="191" r="24" fill="#C87D28" stroke="#2B2622" stroke-width="2.2"/>
+    <circle id="east_gate_arch-clock-rim" cx="200" cy="191" r="20" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.8"/>
+    <circle id="east_gate_arch-clock-inner-ring" cx="200" cy="191" r="14.5" fill="none" stroke="#2B2622" stroke-width="1.4"/>
+    <line id="east_gate_arch-tick-12" x1="200" y1="172" x2="200" y2="176.5" stroke="#2B2622" stroke-width="1.8" stroke-linecap="round"/>
+    <line id="east_gate_arch-tick-1" x1="209.5" y1="174.5" x2="207.2" y2="178.4" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <line id="east_gate_arch-tick-2" x1="216.5" y1="181.5" x2="212.6" y2="183.8" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <line id="east_gate_arch-tick-3" x1="219" y1="191" x2="214.5" y2="191" stroke="#2B2622" stroke-width="1.8" stroke-linecap="round"/>
+    <line id="east_gate_arch-tick-4" x1="216.5" y1="200.5" x2="212.6" y2="198.2" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <line id="east_gate_arch-tick-5" x1="209.5" y1="207.5" x2="207.2" y2="203.6" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <line id="east_gate_arch-tick-6" x1="200" y1="210" x2="200" y2="205.5" stroke="#2B2622" stroke-width="1.8" stroke-linecap="round"/>
+    <line id="east_gate_arch-tick-7" x1="190.5" y1="207.5" x2="192.8" y2="203.6" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <line id="east_gate_arch-tick-8" x1="183.5" y1="200.5" x2="187.4" y2="198.2" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <line id="east_gate_arch-tick-9" x1="181" y1="191" x2="185.5" y2="191" stroke="#2B2622" stroke-width="1.8" stroke-linecap="round"/>
+    <line id="east_gate_arch-tick-10" x1="183.5" y1="181.5" x2="187.4" y2="183.8" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <line id="east_gate_arch-tick-11" x1="190.5" y1="174.5" x2="192.8" y2="178.4" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <line id="east_gate_arch-hand-hour" x1="200" y1="191" x2="207" y2="182" stroke="#2B2622" stroke-width="2.4" stroke-linecap="round"/>
+    <line id="east_gate_arch-hand-min" x1="200" y1="191" x2="209" y2="201" stroke="#2B2622" stroke-width="2" stroke-linecap="round"/>
+    <circle id="east_gate_arch-clock-pin" cx="200" cy="191" r="2.2" fill="#C87D28" stroke="#2B2622" stroke-width="1.2"/>
+  </g>
+
+  <g id="east_gate_arch-bell-turret">
+    <rect id="east_gate_arch-turret-plinth" x="167" y="124" width="66" height="19" fill="#59636C" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect id="east_gate_arch-turret-plinth-light" x="169" y="126" width="28" height="15" fill="#7C8790"/>
+    <rect id="east_gate_arch-turret-body" x="171" y="79" width="58" height="45" fill="#9CC5CC" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect id="east_gate_arch-turret-body-shade" x="210" y="80" width="18" height="43" fill="#7C8790"/>
+    <rect id="east_gate_arch-turret-inner-frame" x="177" y="88" width="46" height="36" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.6"/>
+    <path id="east_gate_arch-turret-arch-open" d="M 185 124 L 185 106 A 15 15 0 0 1 215 106 L 215 124 Z" fill="#4C5B66" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <path id="east_gate_arch-bell" d="M 196 95 L 204 95 C 206 101 208 106 211 109 L 189 109 C 192 106 194 101 196 95 Z" fill="#59636C" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/>
+    <path id="east_gate_arch-turret-crest" d="M 194 82 L 206 82 L 206 89 L 200 94 L 194 89 Z" fill="#9CC5CC" stroke="#2B2622" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect id="east_gate_arch-turret-cornice" x="166" y="74" width="68" height="7" fill="#F6EFDD" stroke="#2B2622" stroke-width="2"/>
+
+    <path id="east_gate_arch-spire-roof" d="M 167 74 Q 194 68 200 44 Q 206 68 233 74 Z" fill="#7C8790" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <path id="east_gate_arch-spire-roof-shade" d="M 200 44 Q 206 68 233 74 L 200 74 Z" fill="#59636C"/>
+    <path id="east_gate_arch-spire-roof-light" d="M 167 74 Q 190 68 198 48 L 192 74 Z" fill="#949FA8"/>
+  </g>
+
+  <g id="east_gate_arch-weathervane">
+    <line id="east_gate_arch-vane-mast" x1="200" y1="12" x2="200" y2="45" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round"/>
+    <circle id="east_gate_arch-vane-orb" cx="200" cy="43" r="3" fill="#C87D28" stroke="#2B2622" stroke-width="1.6"/>
+    <circle id="east_gate_arch-vane-ring" cx="200" cy="31" r="6.5" fill="none" stroke="#C87D28" stroke-width="2.2"/>
+    <circle id="east_gate_arch-vane-ring-ink" cx="200" cy="31" r="6.5" fill="none" stroke="#2B2622" stroke-width="1.2"/>
+    <line id="east_gate_arch-vane-cross" x1="186" y1="31" x2="214" y2="31" stroke="#2B2622" stroke-width="1.8" stroke-linecap="round"/>
+    <circle id="east_gate_arch-vane-tip-l" cx="185" cy="31" r="2" fill="#C87D28" stroke="#2B2622" stroke-width="1.2"/>
+    <circle id="east_gate_arch-vane-tip-r" cx="215" cy="31" r="2" fill="#C87D28" stroke="#2B2622" stroke-width="1.2"/>
+    <polygon id="east_gate_arch-vane-flag" points="187,16 200,18 200,23 187,22 190,19" fill="#C87D28" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon id="east_gate_arch-vane-arrow" points="200,19 209,20 205,17 205,22" fill="#2B2622"/>
+  </g>
+
+  <g id="east_gate_arch-plaster-marks">
+    <path id="east_gate_arch-mark-1" d="M 76 176 L 96 176" fill="none" stroke="#8C7657" stroke-width="1.4" stroke-linecap="round"/>
+    <path id="east_gate_arch-mark-2" d="M 294 182 L 316 182" fill="none" stroke="#8C7657" stroke-width="1.4" stroke-linecap="round"/>
+    <path id="east_gate_arch-mark-3" d="M 102 204 L 118 204" fill="none" stroke="#8C7657" stroke-width="1.4" stroke-linecap="round"/>
+    <path id="east_gate_arch-mark-4" d="M 268 206 L 284 206" fill="none" stroke="#8C7657" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+</svg>

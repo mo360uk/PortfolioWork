@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" id="st_marys_church-svg">
+  <g id="st_marys_church-grass-base">
+    <path id="st_marys_church-lawn-main" d="M 14 334 Q 76 318 202 318 Q 326 318 386 332 Q 392 344 374 349 Q 200 353 26 349 Q 8 344 14 334 Z" fill="#A9BC88" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <path id="st_marys_church-lawn-shadow" d="M 26 340 Q 124 334 248 336 Q 332 338 378 342 Q 372 349 200 351 Q 36 349 26 340 Z" fill="#8EA26E"/>
+    <path id="st_marys_church-lawn-tuft-1" d="M 38 340 L 42 332 L 46 340" fill="none" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="st_marys_church-lawn-tuft-2" d="M 342 338 L 346 330 L 350 338" fill="none" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g id="st_marys_church-tower">
+    <line id="st_marys_church-flagpole" x1="256" y1="22" x2="256" y2="82" stroke="#2B2622" stroke-width="1.8" stroke-linecap="round"/>
+
+    <polygon id="st_marys_church-pin-bl" points="222,78 228,44 234,78" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon id="st_marys_church-pin-br" points="282,78 288,42 294,78" fill="#B99F78" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <polygon id="st_marys_church-tower-side" points="280,82 302,90 302,248 280,248" fill="#8F5443" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect id="st_marys_church-tower-front" x="214" y="82" width="66" height="166" fill="#B8735A" stroke="#2B2622" stroke-width="2.4" stroke-linejoin="round"/>
+    <rect id="st_marys_church-tower-light" x="215" y="84" width="20" height="162" fill="#C9846B"/>
+
+    <rect id="st_marys_church-tower-buttress-l" x="210" y="86" width="14" height="148" fill="#C9846B" stroke="#2B2622" stroke-width="1.8"/>
+    <rect id="st_marys_church-tower-buttress-r" x="270" y="86" width="14" height="148" fill="#8F5443" stroke="#2B2622" stroke-width="1.8"/>
+
+    <path id="st_marys_church-tower-parapet" d="M 212 86 L 212 76 L 226 76 L 226 81 L 235 81 L 235 75 L 248 75 L 248 81 L 257 81 L 257 75 L 270 75 L 270 81 L 284 81 L 284 76 L 296 78 L 296 88 L 212 88 Z" fill="#B8735A" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <line id="st_marys_church-tower-string-1" x1="210" y1="90" x2="286" y2="90" stroke="#D9C6A0" stroke-width="3"/>
+    <line id="st_marys_church-tower-string-1b" x1="210" y1="92" x2="286" y2="92" stroke="#2B2622" stroke-width="1.6"/>
+    <line id="st_marys_church-tower-string-2" x1="210" y1="154" x2="286" y2="154" stroke="#D9C6A0" stroke-width="3"/>
+    <line id="st_marys_church-tower-string-2b" x1="210" y1="156" x2="286" y2="156" stroke="#2B2622" stroke-width="1.6"/>
+
+    <path id="st_marys_church-belfry-frame" d="M 234 142 L 234 114 Q 247 98 260 114 L 260 142 Z" fill="#D9C6A0" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <path id="st_marys_church-belfry-void" d="M 238 140 L 238 116 Q 247 104 256 116 L 256 140 Z" fill="#4C5B66" stroke="#2B2622" stroke-width="1.4"/>
+    <line id="st_marys_church-belfry-mullion-1" x1="244" y1="111" x2="244" y2="140" stroke="#D9C6A0" stroke-width="1.8"/>
+    <line id="st_marys_church-belfry-mullion-2" x1="250" y1="111" x2="250" y2="140" stroke="#D9C6A0" stroke-width="1.8"/>
+    <line id="st_marys_church-belfry-louvre-1" x1="238" y1="122" x2="256" y2="122" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="st_marys_church-belfry-louvre-2" x1="238" y1="128" x2="256" y2="128" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="st_marys_church-belfry-louvre-3" x1="238" y1="134" x2="256" y2="134" stroke="#2B2622" stroke-width="1.3"/>
+
+    <rect id="st_marys_church-tower-niche-l" x="213" y="162" width="8" height="22" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.4"/>
+    <rect id="st_marys_church-tower-niche-r" x="273" y="162" width="8" height="22" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.4"/>
+
+    <rect id="st_marys_church-pin-fl-base" x="210" y="54" width="14" height="32" fill="#B8735A" stroke="#2B2622" stroke-width="2"/>
+    <polygon id="st_marys_church-pin-fl-spire" points="208,55 217,22 226,55" fill="#D9C6A0" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <polygon id="st_marys_church-pin-fl-shade" points="217,22 226,55 217,55" fill="#B99F78"/>
+    <line id="st_marys_church-pin-fl-cross-v" x1="217" y1="15" x2="217" y2="23" stroke="#2B2622" stroke-width="1.6"/>
+    <line id="st_marys_church-pin-fl-cross-h" x1="214" y1="18" x2="220" y2="18" stroke="#2B2622" stroke-width="1.6"/>
+    <circle id="st_marys_church-crocket-fl-1" cx="211" cy="44" r="1.8" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.1"/>
+    <circle id="st_marys_church-crocket-fl-2" cx="223" cy="44" r="1.8" fill="#B99F78" stroke="#2B2622" stroke-width="1.1"/>
+    <circle id="st_marys_church-crocket-fl-3" cx="213" cy="34" r="1.6" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.1"/>
+    <circle id="st_marys_church-crocket-fl-4" cx="221" cy="34" r="1.6" fill="#B99F78" stroke="#2B2622" stroke-width="1.1"/>
+
+    <rect id="st_marys_church-pin-fr-base" x="270" y="52" width="14" height="34" fill="#8F5443" stroke="#2B2622" stroke-width="2"/>
+    <polygon id="st_marys_church-pin-fr-spire" points="268,53 277,19 286,53" fill="#D9C6A0" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <polygon id="st_marys_church-pin-fr-shade" points="277,19 286,53 277,53" fill="#B99F78"/>
+    <line id="st_marys_church-pin-fr-cross-v" x1="277" y1="12" x2="277" y2="20" stroke="#2B2622" stroke-width="1.6"/>
+    <line id="st_marys_church-pin-fr-cross-h" x1="274" y1="15" x2="280" y2="15" stroke="#2B2622" stroke-width="1.6"/>
+    <circle id="st_marys_church-crocket-fr-1" cx="271" cy="42" r="1.8" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.1"/>
+    <circle id="st_marys_church-crocket-fr-2" cx="283" cy="42" r="1.8" fill="#B99F78" stroke="#2B2622" stroke-width="1.1"/>
+    <circle id="st_marys_church-crocket-fr-3" cx="273" cy="31" r="1.6" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.1"/>
+    <circle id="st_marys_church-crocket-fr-4" cx="281" cy="31" r="1.6" fill="#B99F78" stroke="#2B2622" stroke-width="1.1"/>
+  </g>
+
+  <g id="st_marys_church-right-wing">
+    <path id="st_marys_church-aisle-wall" d="M 284 216 L 368 216 L 368 330 L 284 330 Z" fill="#B99F78" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon id="st_marys_church-aisle-shade" points="348,216 368,216 368,330 348,330" fill="#8C7657"/>
+    <path id="st_marys_church-aisle-parapet" d="M 284 224 L 284 204 L 298 204 L 298 210 L 308 210 L 308 204 L 322 204 L 322 210 L 332 210 L 332 204 L 346 204 L 346 210 L 356 210 L 356 204 L 368 204 L 368 224 Z" fill="#B8735A" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <path id="st_marys_church-aisle-win-arch" d="M 304 304 L 304 256 Q 324 228 344 256 L 344 304 Z" fill="#B8735A" stroke="#2B2622" stroke-width="2"/>
+    <path id="st_marys_church-aisle-win-stone" d="M 309 302 L 309 258 Q 324 236 339 258 L 339 302 Z" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.6"/>
+    <path id="st_marys_church-aisle-win-glass" d="M 312 300 L 312 260 Q 324 242 336 260 L 336 300 Z" fill="#4C5B66" stroke="#2B2622" stroke-width="1.4"/>
+    <line id="st_marys_church-aisle-win-m1" x1="320" y1="252" x2="320" y2="300" stroke="#D9C6A0" stroke-width="2"/>
+    <line id="st_marys_church-aisle-win-m2" x1="328" y1="252" x2="328" y2="300" stroke="#D9C6A0" stroke-width="2"/>
+    <rect id="st_marys_church-aisle-buttress-r" x="358" y="230" width="14" height="100" fill="#8C7657" stroke="#2B2622" stroke-width="2"/>
+  </g>
+
+  <g id="st_marys_church-mid-body-and-porch">
+    <polygon id="st_marys_church-mid-wall" points="184,164 286,204 286,332 184,332" fill="#8F5443" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon id="st_marys_church-mid-stone-patch" points="222,226 284,226 284,284 222,284" fill="#B99F78"/>
+    <path id="st_marys_church-mid-parapet" d="M 222 214 L 222 194 L 236 194 L 236 201 L 246 201 L 246 194 L 260 194 L 260 201 L 270 201 L 270 194 L 284 194 L 284 214 Z" fill="#B8735A" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <rect id="st_marys_church-mid-turret-cap" x="272" y="176" width="14" height="38" fill="#B99F78" stroke="#2B2622" stroke-width="2"/>
+
+    <path id="st_marys_church-side-parapet" d="M 184 156 L 224 182 L 224 196 L 184 172 Z" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <path id="st_marys_church-side-win-frame" d="M 192 274 L 192 214 Q 204 198 214 218 L 214 274 Z" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8"/>
+    <path id="st_marys_church-side-win-glass" d="M 196 272 L 196 218 Q 204 206 210 220 L 210 272 Z" fill="#4C5B66"/>
+    <line id="st_marys_church-side-win-m" x1="203" y1="212" x2="203" y2="272" stroke="#D9C6A0" stroke-width="1.6"/>
+
+    <rect id="st_marys_church-porch-body" x="190" y="274" width="84" height="60" fill="#B8735A" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect id="st_marys_church-porch-shade" x="256" y="274" width="18" height="60" fill="#8F5443" stroke="#2B2622" stroke-width="2"/>
+    <rect id="st_marys_church-porch-cornice" x="187" y="269" width="90" height="7" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8"/>
+    <rect id="st_marys_church-porch-win-frame" x="206" y="288" width="38" height="28" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8"/>
+    <rect id="st_marys_church-porch-win-glass" x="210" y="292" width="30" height="20" fill="#4C5B66"/>
+    <line id="st_marys_church-porch-m1" x1="220" y1="292" x2="220" y2="312" stroke="#D9C6A0" stroke-width="1.8"/>
+    <line id="st_marys_church-porch-m2" x1="230" y1="292" x2="230" y2="312" stroke="#D9C6A0" stroke-width="1.8"/>
+  </g>
+
+  <g id="st_marys_church-chancel-front">
+    <polygon id="st_marys_church-chancel-wall" points="36,162 114,84 188,158 188,334 36,334" fill="#B8735A" stroke="#2B2622" stroke-width="2.4" stroke-linejoin="round"/>
+    <polygon id="st_marys_church-chancel-light" points="38,162 114,86 114,332 38,332" fill="#C9846B"/>
+    <polyline id="st_marys_church-gable-coping" points="34,164 114,82 190,158" fill="none" stroke="#D9C6A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline id="st_marys_church-gable-coping-ink" points="34,164 114,82 190,158" fill="none" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path id="st_marys_church-gable-cross" d="M 114 60 L 114 82 M 106 68 L 122 68" fill="none" stroke="#2B2622" stroke-width="2.6" stroke-linecap="round"/>
+    <circle id="st_marys_church-gable-cross-ring" cx="114" cy="68" r="4.5" fill="none" stroke="#D9C6A0" stroke-width="2"/>
+    <rect id="st_marys_church-gable-slit" x="110" y="96" width="8" height="14" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2"/>
+
+    <path id="st_marys_church-east-win-outer" d="M 56 264 L 56 174 Q 112 110 166 174 L 166 264 Z" fill="#D9C6A0" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <path id="st_marys_church-east-win-glass" d="M 63 260 L 63 178 Q 112 122 159 178 L 159 260 Z" fill="#4C5B66" stroke="#2B2622" stroke-width="1.8"/>
+    <polygon id="st_marys_church-east-win-glint" points="65,180 86,162 78,258 65,258" fill="#7C8790"/>
+    <line id="st_marys_church-ew-m1" x1="82" y1="158" x2="82" y2="260" stroke="#D9C6A0" stroke-width="2.4"/>
+    <line id="st_marys_church-ew-m2" x1="101" y1="146" x2="101" y2="260" stroke="#D9C6A0" stroke-width="2.4"/>
+    <line id="st_marys_church-ew-m3" x1="121" y1="146" x2="121" y2="260" stroke="#D9C6A0" stroke-width="2.4"/>
+    <line id="st_marys_church-ew-m4" x1="140" y1="158" x2="140" y2="260" stroke="#D9C6A0" stroke-width="2.4"/>
+    <path id="st_marys_church-ew-tracery-1" d="M 64 192 Q 73 178 82 192 Q 91 178 101 192 Q 111 178 121 192 Q 130 178 140 192 Q 150 178 159 192" fill="none" stroke="#D9C6A0" stroke-width="2.2" stroke-linecap="round"/>
+    <path id="st_marys_church-ew-tracery-2" d="M 82 172 Q 101 142 121 172 M 101 164 Q 120 142 140 172" fill="none" stroke="#D9C6A0" stroke-width="2"/>
+    <line id="st_marys_church-ew-transom" x1="63" y1="208" x2="159" y2="208" stroke="#D9C6A0" stroke-width="1.8"/>
+    <rect id="st_marys_church-east-win-sill" x="52" y="262" width="118" height="7" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8"/>
+
+    <polygon id="st_marys_church-buttress-left" points="28,246 46,246 48,334 26,334" fill="#C9846B" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon id="st_marys_church-buttress-left-top" points="32,162 46,162 46,246 28,246" fill="#B8735A" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <polygon id="st_marys_church-buttress-left-cap" points="27,246 46,242 46,248 27,250" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.5"/>
+
+    <polygon id="st_marys_church-buttress-right-front" points="160,180 184,180 188,334 156,334" fill="#B8735A" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon id="st_marys_church-buttress-right-side" points="184,180 198,186 198,334 188,334" fill="#8F5443" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <polygon id="st_marys_church-buttress-right-step1" points="158,248 186,248 186,256 158,256" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.6"/>
+    <polygon id="st_marys_church-buttress-right-step2" points="160,178 184,178 184,186 160,186" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.6"/>
+
+    <rect id="st_marys_church-chancel-pin-l-shaft" x="34" y="138" width="10" height="24" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8"/>
+    <polygon id="st_marys_church-chancel-pin-l-top" points="33,138 39,112 45,138" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <rect id="st_marys_church-chancel-pin-r-shaft" x="172" y="128" width="12" height="30" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8"/>
+    <polygon id="st_marys_church-chancel-pin-r-top" points="171,128 178,96 185,128" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>
+
+  <g id="st_marys_church-masonry-marks">
+    <path id="st_marys_church-mark-1" d="M 64 282 L 82 282 L 82 290" fill="none" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <path id="st_marys_church-mark-2" d="M 118 294 L 138 294" fill="none" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <path id="st_marys_church-mark-3" d="M 88 312 L 104 312 L 104 320" fill="none" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <path id="st_marys_church-mark-4" d="M 228 172 L 244 172" fill="none" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <path id="st_marys_church-mark-5" d="M 252 184 L 266 184" fill="none" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <path id="st_marys_church-mark-6" d="M 234 244 L 252 244" fill="none" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <path id="st_marys_church-mark-7" d="M 164 276 L 178 276" fill="none" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+    <path id="st_marys_church-mark-8" d="M 294 280 L 304 280" fill="none" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+</svg>

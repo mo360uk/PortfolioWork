@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" width="400" height="360">
+  <!-- Sir Francis Drake Statue, Tavistock -->
+  <g id="drake_statue_base">
+    <!-- Small muted green grass base mound -->
+    <path id="drake_statue_grass_main" d="M 46 336 C 68 318 128 312 204 312 C 282 312 336 320 356 336 C 362 342 350 349 322 351 C 266 355 138 355 82 351 C 52 349 40 342 46 336 Z" fill="#A9BC88" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <path id="drake_statue_grass_sh" d="M 74 334 C 118 326 264 326 324 336 C 314 344 252 348 198 348 C 138 348 86 344 74 334 Z" fill="#8EA26D" stroke="none"/>
+    <path id="drake_statue_tuft1" d="M 64 342 L 60 334 M 68 343 L 68 333 M 72 343 L 76 336" fill="none" stroke="#2B2622" stroke-width="1.5" stroke-linecap="round"/>
+    <path id="drake_statue_tuft2" d="M 326 343 L 323 335 M 330 343 L 331 334 M 334 342 L 338 336" fill="none" stroke="#2B2622" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <g id="drake_statue_plinth">
+    <!-- Lower stepped granite plinth foot (front-left light face & right shadow face) -->
+    <polygon id="drake_statue_foot_l" points="78,342 258,342 258,334 86,334" fill="#B99F78" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon id="drake_statue_foot_r" points="258,342 324,335 316,328 258,334" fill="#8C7657" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Flared concave cyma base moulding -->
+    <path id="drake_statue_base_mould_l" d="M 86 334 C 98 328 106 321 108 313 L 246 313 C 248 321 253 328 258 334 Z" fill="#D9C6A0" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <path id="drake_statue_base_mould_r" d="M 258 334 C 253 328 248 321 246 313 L 298 308 C 301 317 308 323 316 328 Z" fill="#8C7657" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <path id="drake_statue_base_mould_sh" d="M 92 332 C 102 328 108 322 110 315 L 122 315 C 120 322 114 328 104 332 Z" fill="#B99F78" stroke="none"/>
+
+    <!-- Main square granite pedestal shaft: front-left face (3 horizontal stone courses) -->
+    <polygon id="drake_statue_shaft_l" points="108,313 246,313 246,216 108,216" fill="#D9C6A0" stroke="#2B2622" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Mid-tone granite shading on lower and left edge of front face -->
+    <rect id="drake_statue_shaft_l_mid1" x="109" y="290" width="136" height="22" fill="#B99F78" stroke="none"/>
+    <rect id="drake_statue_shaft_l_mid2" x="109" y="217" width="136" height="20" fill="#C9B48F" stroke="none"/>
+    <rect id="drake_statue_shaft_l_edge" x="109" y="217" width="14" height="95" fill="#B99F78" opacity="0.55" stroke="none"/>
+
+    <!-- Main square granite pedestal shaft: right shadow face -->
+    <polygon id="drake_statue_shaft_r" points="246,313 298,308 298,220 246,216" fill="#8C7657" stroke="#2B2622" stroke-width="2.3" stroke-linejoin="round"/>
+    <polygon id="drake_statue_shaft_r_dark" points="282,310 297,308 297,221 282,219" fill="#736046" stroke="none"/>
+
+    <!-- Ashlar granite course lines on plinth (matching photo 2) -->
+    <line id="drake_statue_course1_l" x1="108" y1="239" x2="246" y2="239" stroke="#2B2622" stroke-width="1.6"/>
+    <line id="drake_statue_course1_r" x1="246" y1="239" x2="298" y2="242" stroke="#2B2622" stroke-width="1.6"/>
+    <line id="drake_statue_course2_l" x1="108" y1="289" x2="246" y2="289" stroke="#2B2622" stroke-width="1.6"/>
+    <line id="drake_statue_course2_r" x1="246" y1="289" x2="298" y2="287" stroke="#2B2622" stroke-width="1.6"/>
+    <!-- Vertical ashlar stone joints -->
+    <line id="drake_statue_vj1" x1="138" y1="216" x2="138" y2="239" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="drake_statue_vj2" x1="216" y1="216" x2="216" y2="239" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="drake_statue_vj3" x1="138" y1="289" x2="138" y2="313" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="drake_statue_vj4" x1="216" y1="289" x2="216" y2="313" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="drake_statue_vj5" x1="274" y1="218" x2="274" y2="240" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="drake_statue_vj6" x1="274" y1="288" x2="274" y2="310" stroke="#2B2622" stroke-width="1.3"/>
+
+    <!-- Recessed dark bronze bas-relief plaque on front face -->
+    <rect id="drake_statue_plaque_l" x="142" y="242" width="70" height="45" fill="#464A3D" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <rect id="drake_statue_plaque_l_in" x="146" y="246" width="62" height="37" fill="#59614B" stroke="#2B2622" stroke-width="1.2"/>
+    <!-- Subtle sculpted relief shapes on front bronze panel -->
+    <path id="drake_statue_rel1" d="M 164 282 L 168 264 L 175 256 L 182 264 L 185 282 Z" fill="#6F7860" stroke="#2B2622" stroke-width="1" stroke-linejoin="round"/>
+    <path id="drake_statue_rel2" d="M 184 266 L 194 270 L 198 282 L 185 282 Z" fill="#6F7860" stroke="#2B2622" stroke-width="1" stroke-linejoin="round"/>
+    <circle id="drake_statue_rel3" cx="175" cy="252" r="3.2" fill="#6F7860" stroke="#2B2622" stroke-width="1"/>
+    <path id="drake_statue_rel4" d="M 151 282 L 154 268 L 160 268 L 162 282 Z" fill="#3E4335" stroke="none"/>
+
+    <!-- Recessed dark bronze heraldic plaque on right face -->
+    <polygon id="drake_statue_plaque_r" points="256,244 288,246 288,285 256,286" fill="#3E4335" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <polygon id="drake_statue_plaque_r_in" points="260,248 284,250 284,281 260,282" fill="#4E5543" stroke="#2B2622" stroke-width="1.1"/>
+    <path id="drake_statue_crest1" d="M 267 256 L 278 257 L 277 271 L 272 276 L 267 270 Z" fill="#6A735B" stroke="#2B2622" stroke-width="1" stroke-linejoin="round"/>
+    <path id="drake_statue_crest2" d="M 263 262 C 263 255 267 252 272 252 C 277 252 281 256 281 263" fill="none" stroke="#6A735B" stroke-width="1.4" stroke-linecap="round"/>
+
+    <!-- Upper cornice & tapered granite cap of plinth -->
+    <polygon id="drake_statue_corn_l" points="116,216 248,216 244,209 120,209" fill="#B99F78" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <polygon id="drake_statue_corn_r" points="248,216 294,220 288,213 244,209" fill="#736046" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <path id="drake_statue_cap_l" d="M 122 209 C 130 205 135 201 138 195 L 236 195 C 238 201 241 205 244 209 Z" fill="#D9C6A0" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <path id="drake_statue_cap_r" d="M 244 209 C 241 205 238 201 236 195 L 276 198 C 280 204 284 209 288 213 Z" fill="#8C7657" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Top flat dark stone/bronze plinth cap -->
+    <polygon id="drake_statue_top_block_l" points="138,195 236,195 236,186 142,186" fill="#7C8790" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <polygon id="drake_statue_top_block_r" points="236,195 276,198 272,189 236,186" fill="#59636C" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Loose stone marks on plinth -->
+    <line id="drake_statue_mark1" x1="115" y1="262" x2="132" y2="262" stroke="#2B2622" stroke-width="1.2" stroke-linecap="round"/>
+    <line id="drake_statue_mark2" x1="222" y1="258" x2="239" y2="258" stroke="#2B2622" stroke-width="1.2" stroke-linecap="round"/>
+    <line id="drake_statue_mark3" x1="156" y1="302" x2="190" y2="302" stroke="#2B2622" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <g id="drake_statue_bronze">
+    <!-- Bronze plinth baseplate beneath Drake's boots & globe -->
+    <polygon id="drake_statue_bronze_pad" points="154,186 244,186 250,180 162,180" fill="#59614B" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Ornate scrolled bronze stand & terrestrial globe (at Drake's right side, viewer's left) -->
+    <path id="drake_statue_stand_foot" d="M 164 182 C 166 172 174 166 184 168 C 192 170 194 176 196 182 L 188 182 C 186 176 182 174 177 175 C 173 176 171 179 171 182 Z" fill="#4B5240" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <path id="drake_statue_stand_scroll" d="M 170 169 C 166 162 171 155 180 156 C 187 157 190 162 187 167 C 182 169 175 169 170 169 Z" fill="#59614B" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle id="drake_statue_globe_body" cx="177" cy="144" r="15" fill="#59614B" stroke="#2B2622" stroke-width="2"/>
+    <path id="drake_statue_globe_hi" d="M 166 140 C 166 133 172 129 179 130 C 174 134 171 140 172 148 C 168 147 166 144 166 140 Z" fill="#7B846B" stroke="none"/>
+    <path id="drake_statue_globe_sh" d="M 184 132 C 190 136 192 144 188 151 C 184 156 176 158 170 155 C 178 154 184 148 185 140 C 186 136 185 134 184 132 Z" fill="#3E4335" stroke="none"/>
+    <!-- Globe horizon ring & meridian arc -->
+    <ellipse id="drake_statue_globe_ring" cx="177" cy="144" rx="19" ry="4.5" transform="rotate(-14 177 144)" fill="none" stroke="#2B2622" stroke-width="2.1"/>
+    <path id="drake_statue_globe_merid" d="M 173 129 C 168 138 169 149 176 158" fill="none" stroke="#7B846B" stroke-width="1.4" stroke-linecap="round"/>
+
+    <!-- Long rapier sword hanging down-right behind his left hip -->
+    <line id="drake_statue_sword_blade" x1="220" y1="118" x2="246" y2="177" stroke="#2B2622" stroke-width="2.4" stroke-linecap="round"/>
+    <line id="drake_statue_sword_hi" x1="221" y1="119" x2="245" y2="174" stroke="#7B846B" stroke-width="0.9" stroke-linecap="round"/>
+    <path id="drake_statue_sword_hilt" d="M 215 111 L 226 115 M 222 106 L 220 119" fill="none" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Legs in fitted Elizabethan hose (right leg behind, left leg stepped forward) -->
+    <path id="drake_statue_leg_r" d="M 189 124 L 204 126 L 208 158 L 205 182 L 194 182 L 192 156 Z" fill="#49503E" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <path id="drake_statue_leg_l" d="M 203 122 L 222 124 L 220 156 L 216 183 L 204 183 L 205 154 Z" fill="#59614B" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Highlight on front shin & knee -->
+    <path id="drake_statue_leg_l_hi" d="M 207 126 L 214 127 L 213 156 L 210 179 L 206 179 L 207 154 Z" fill="#7B846B" stroke="none"/>
+    <!-- Elizabethan shoes -->
+    <path id="drake_statue_shoe_r" d="M 192 180 L 206 180 L 205 185 L 188 185 Z" fill="#3E4335" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <path id="drake_statue_shoe_l" d="M 203 181 L 220 181 L 222 186 L 202 186 Z" fill="#4B5240" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Puffed Elizabethan trunk hose (breeches) -->
+    <path id="drake_statue_breeches" d="M 179 99 L 226 99 C 231 112 228 124 218 126 L 205 123 L 190 126 C 180 124 176 112 179 99 Z" fill="#59614B" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <path id="drake_statue_breeches_hi" d="M 183 101 L 200 101 L 198 122 L 186 121 C 182 115 181 108 183 101 Z" fill="#7B846B" stroke="none"/>
+    <path id="drake_statue_breeches_sh" d="M 212 101 L 225 101 C 228 111 226 121 218 124 L 210 122 Z" fill="#3E4335" stroke="none"/>
+    <path id="drake_statue_breeches_fold1" d="M 192 103 L 191 122 M 204 103 L 204 122 M 216 103 L 217 122" fill="none" stroke="#2B2622" stroke-width="1.3" stroke-linecap="round"/>
+
+    <!-- Right arm (viewer's left) extending straight down to rest hand on the globe -->
+    <path id="drake_statue_arm_r" d="M 181 58 C 173 68 170 86 168 106 L 165 124 L 177 125 L 181 104 L 186 78 Z" fill="#59614B" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <path id="drake_statue_arm_r_hi" d="M 178 64 L 173 86 L 170 116 L 175 117 L 178 88 L 182 68 Z" fill="#7B846B" stroke="none"/>
+    <!-- Right hand resting on top of globe -->
+    <path id="drake_statue_hand_r" d="M 166 124 L 177 125 L 178 133 L 168 133 Z" fill="#7B846B" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Fitted Elizabethan doublet torso -->
+    <path id="drake_statue_torso" d="M 182 54 L 224 54 L 227 98 L 204 104 L 179 98 Z" fill="#59614B" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <path id="drake_statue_torso_hi" d="M 184 56 L 202 56 L 201 101 L 182 96 Z" fill="#7B846B" stroke="none"/>
+    <path id="drake_statue_torso_sh" d="M 212 56 L 223 56 L 225 96 L 211 101 Z" fill="#3E4335" stroke="none"/>
+    <!-- Draped shoulder cape edge on his right shoulder -->
+    <path id="drake_statue_cape_edge" d="M 176 55 L 190 50 L 186 65 L 175 64 Z" fill="#4B5240" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Diagonal baldric / sash across chest -->
+    <path id="drake_statue_sash" d="M 184 58 L 194 55 L 225 89 L 222 97 Z" fill="#3E4335" stroke="#2B2622" stroke-width="1.7" stroke-linejoin="round"/>
+    <line id="drake_statue_sash_hi" x1="187" y1="59" x2="221" y2="92" stroke="#7B846B" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Waist belt & doublet point -->
+    <path id="drake_statue_belt" d="M 179 96 L 204 102 L 226 96" fill="none" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Left arm (viewer's right) bent akimbo, hand firmly on hip (signature silhouette) -->
+    <path id="drake_statue_arm_l" d="M 222 54 C 234 56 244 68 250 84 C 253 92 246 101 234 105 L 218 103 L 219 93 L 233 93 C 236 90 236 84 232 76 L 222 72 Z" fill="#59614B" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <path id="drake_statue_arm_l_hi" d="M 225 57 C 234 60 241 70 245 83 L 239 85 C 236 74 230 65 224 62 Z" fill="#7B846B" stroke="none"/>
+    <path id="drake_statue_arm_l_sh" d="M 232 82 L 246 86 C 247 93 242 99 232 102 L 222 101 L 224 94 L 234 94 Z" fill="#3E4335" stroke="none"/>
+    <!-- Left hand resting on hip -->
+    <path id="drake_statue_hand_l" d="M 212 94 L 223 93 L 224 102 L 212 101 Z" fill="#7B846B" stroke="#2B2622" stroke-width="1.7" stroke-linejoin="round"/>
+
+    <!-- High Elizabethan collar / ruff -->
+    <path id="drake_statue_collar" d="M 190 48 C 196 55 212 55 218 48 L 222 55 C 212 61 196 61 186 55 Z" fill="#7B846B" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Head, wavy hair, and pointed Elizabethan beard -->
+    <path id="drake_statue_head" d="M 193 36 C 192 26 198 20 206 20 C 215 20 220 27 219 37 C 218 46 212 52 204 52 C 197 52 194 45 193 36 Z" fill="#59614B" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <path id="drake_statue_head_hi" d="M 195 34 C 195 27 200 23 206 23 C 203 28 202 36 204 45 C 198 44 195 40 195 34 Z" fill="#7B846B" stroke="none"/>
+    <!-- Wavy hair crown -->
+    <path id="drake_statue_hair" d="M 192 34 C 190 26 195 19 204 18 C 213 18 221 24 220 33 C 217 28 211 25 204 26 C 198 26 195 30 192 34 Z" fill="#3E4335" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Moustache & pointed beard -->
+    <path id="drake_statue_beard" d="M 195 40 C 200 41 208 41 214 39 C 214 47 209 53 204 53 C 199 53 195 47 195 40 Z" fill="#3E4335" stroke="#2B2622" stroke-width="1.5" stroke-linejoin="round"/>
+    <path id="drake_statue_face_brow" d="M 198 33 L 204 33 M 208 33 L 214 33 M 205 33 L 205 38" fill="none" stroke="#2B2622" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+</svg>

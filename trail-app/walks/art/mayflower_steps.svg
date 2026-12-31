@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" width="400" height="360">
+  <!-- Mayflower Steps, Plymouth Barbican -->
+  <g id="mayflower_steps_harbour_base">
+    <!-- Muted blue harbour water visible behind the quay wall and at base -->
+    <path id="mayflower_steps_water_behind" d="M 36 270 C 86 260 156 256 200 256 C 248 256 316 260 366 270 L 366 322 L 36 322 Z" fill="#9CC5CC" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <path id="mayflower_steps_water_ripple1" d="M 182 272 L 218 272" fill="none" stroke="#F6EFDD" stroke-width="1.6" stroke-linecap="round"/>
+    <path id="mayflower_steps_water_ripple2" d="M 178 286 L 222 286" fill="none" stroke="#739FA8" stroke-width="1.6" stroke-linecap="round"/>
+    <path id="mayflower_steps_water_ripple3" d="M 52 282 L 82 282" fill="none" stroke="#F6EFDD" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Paved stone Barbican quay foreground sitting on water base shape -->
+    <path id="mayflower_steps_water_rim" d="M 12 326 C 46 314 120 310 200 310 C 280 310 354 314 388 326 C 392 336 370 348 326 350 C 254 354 146 354 74 350 C 30 348 8 336 12 326 Z" fill="#9CC5CC" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <path id="mayflower_steps_water_rim_sh" d="M 36 334 C 98 326 302 326 364 334 C 344 344 276 348 200 348 C 124 348 56 344 36 334 Z" fill="#77A4AE" stroke="none"/>
+    <!-- Granite quay paving platform under portico & walls -->
+    <polygon id="mayflower_steps_quay_pave" points="16,320 384,320 374,335 26,335" fill="#D9C6A0" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <polygon id="mayflower_steps_quay_edge" points="26,335 374,335 370,341 30,341" fill="#8C7657" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Flagstone joints across quay pavement -->
+    <line id="mayflower_steps_pj1" x1="88" y1="320" x2="80" y2="335" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="mayflower_steps_pj2" x1="154" y1="320" x2="150" y2="335" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="mayflower_steps_pj3" x1="200" y1="320" x2="200" y2="335" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="mayflower_steps_pj4" x1="246" y1="320" x2="250" y2="335" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="mayflower_steps_pj5" x1="312" y1="320" x2="320" y2="335" stroke="#2B2622" stroke-width="1.3"/>
+  </g>
+
+  <g id="mayflower_steps_flagpoles">
+    <!-- Left white flagpole + Union Jack (from photo 1) -->
+    <line id="mayflower_steps_pole_l" x1="126" y1="266" x2="126" y2="28" stroke="#2B2622" stroke-width="4.4" stroke-linecap="round"/>
+    <line id="mayflower_steps_pole_l_in" x1="126" y1="266" x2="126" y2="28" stroke="#F6EFDD" stroke-width="2" stroke-linecap="round"/>
+    <circle id="mayflower_steps_finial_l" cx="126" cy="25" r="3.4" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.6"/>
+    <!-- Union Jack fluttering left -->
+    <path id="mayflower_steps_flag_uk_bg" d="M 124 34 C 108 38 92 38 74 42 L 77 62 C 94 59 109 61 124 65 Z" fill="#3F5B78" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- White St Andrew & St George cross lines -->
+    <path id="mayflower_steps_uk_w1" d="M 76 44 L 122 62 M 78 60 L 122 36" fill="none" stroke="#F6EFDD" stroke-width="3.6" stroke-linecap="round"/>
+    <path id="mayflower_steps_uk_w2" d="M 76 52 C 94 50 108 51 123 51 M 100 39 L 100 61" fill="none" stroke="#F6EFDD" stroke-width="5.2" stroke-linecap="round"/>
+    <!-- Red St George & diagonal saltire strokes -->
+    <path id="mayflower_steps_uk_r1" d="M 77 44 L 122 62 M 78 60 L 122 37" fill="none" stroke="#B84A3E" stroke-width="1.5" stroke-linecap="round"/>
+    <path id="mayflower_steps_uk_r2" d="M 76 52 C 94 50 108 51 123 51 M 100 39 L 100 61" fill="none" stroke="#B84A3E" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Re-outline flag border cleanly -->
+    <path id="mayflower_steps_flag_uk_ol" d="M 124 34 C 108 38 92 38 74 42 L 77 62 C 94 59 109 61 124 65 Z" fill="none" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+
+    <!-- Right white flagpole + US Stars and Stripes (from photo 1) -->
+    <line id="mayflower_steps_pole_r" x1="278" y1="266" x2="278" y2="26" stroke="#2B2622" stroke-width="4.4" stroke-linecap="round"/>
+    <line id="mayflower_steps_pole_r_in" x1="278" y1="266" x2="278" y2="26" stroke="#F6EFDD" stroke-width="2" stroke-linecap="round"/>
+    <circle id="mayflower_steps_finial_r" cx="278" cy="23" r="3.4" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.6"/>
+    <!-- US Flag draped / billowing gently right -->
+    <path id="mayflower_steps_flag_us_bg" d="M 280 31 C 296 35 312 34 328 38 L 325 60 C 310 57 294 60 280 63 Z" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Red stripes -->
+    <path id="mayflower_steps_us_s1" d="M 299 36 C 310 36 318 37 327 39" fill="none" stroke="#B84A3E" stroke-width="2.5" stroke-linecap="round"/>
+    <path id="mayflower_steps_us_s2" d="M 299 42 C 310 42 318 43 326 44" fill="none" stroke="#B84A3E" stroke-width="2.5" stroke-linecap="round"/>
+    <path id="mayflower_steps_us_s3" d="M 282 48 C 298 48 314 48 326 50" fill="none" stroke="#B84A3E" stroke-width="2.5" stroke-linecap="round"/>
+    <path id="mayflower_steps_us_s4" d="M 282 54 C 298 54 314 54 325 56" fill="none" stroke="#B84A3E" stroke-width="2.5" stroke-linecap="round"/>
+    <path id="mayflower_steps_us_s5" d="M 282 60 C 296 59 310 59 324 60" fill="none" stroke="#B84A3E" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Blue star canton -->
+    <polygon id="mayflower_steps_us_canton" points="280,32 300,34 300,47 280,46" fill="#3F5B78" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <circle id="mayflower_steps_us_dot1" cx="286" cy="37" r="1.1" fill="#F6EFDD"/>
+    <circle id="mayflower_steps_us_dot2" cx="294" cy="38" r="1.1" fill="#F6EFDD"/>
+    <circle id="mayflower_steps_us_dot3" cx="290" cy="41" r="1.1" fill="#F6EFDD"/>
+    <circle id="mayflower_steps_us_dot4" cx="286" cy="43" r="1.1" fill="#F6EFDD"/>
+    <circle id="mayflower_steps_us_dot5" cx="294" cy="44" r="1.1" fill="#F6EFDD"/>
+    <path id="mayflower_steps_flag_us_ol" d="M 280 31 C 296 35 312 34 328 38 L 325 60 C 310 57 294 60 280 63 Z" fill="none" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+  </g>
+
+  <g id="mayflower_steps_quay_walls">
+    <!-- Far-left curved iron handrail in wall gap (visible in photo 1) -->
+    <path id="mayflower_steps_left_rail" d="M 48 318 L 48 294 C 54 288 64 286 72 288 L 72 318" fill="none" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line id="mayflower_steps_left_rail_mid" x1="48" y1="304" x2="72" y2="302" stroke="#2B2622" stroke-width="1.6"/>
+
+    <!-- Far-left short stone quay wall stub -->
+    <rect id="mayflower_steps_wall_fl" x="18" y="274" width="32" height="46" fill="#7C8790" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon id="mayflower_steps_wall_fl_cap" points="16,274 52,274 49,266 19,266" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+
+    <!-- Inner-left stone quay wall running up to left portico column -->
+    <rect id="mayflower_steps_wall_l" x="72" y="274" width="84" height="46" fill="#7C8790" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect id="mayflower_steps_wall_l_sh" x="134" y="275" width="21" height="44" fill="#59636C" stroke="none"/>
+    <polygon id="mayflower_steps_wall_l_cap" points="70,274 156,274 156,266 74,266" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Dark bronze commemorative plaque inset on left wall (blank, no text) -->
+    <rect id="mayflower_steps_plaque_l" x="98" y="284" width="28" height="26" fill="#3B4248" stroke="#2B2622" stroke-width="1.8"/>
+
+    <!-- Right stone quay wall running from right portico column -->
+    <rect id="mayflower_steps_wall_r" x="242" y="274" width="140" height="46" fill="#7C8790" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect id="mayflower_steps_wall_r_sh" x="243" y="275" width="18" height="44" fill="#59636C" stroke="none"/>
+    <polygon id="mayflower_steps_wall_r_cap" points="242,274 384,274 380,266 242,266" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Three dark commemorative plaques inset along right wall (as in photo 1, blank) -->
+    <rect id="mayflower_steps_plaque_r1" x="256" y="283" width="28" height="26" fill="#3B4248" stroke="#2B2622" stroke-width="1.8"/>
+    <rect id="mayflower_steps_plaque_r2" x="294" y="283" width="28" height="26" fill="#3B4248" stroke="#2B2622" stroke-width="1.8"/>
+    <rect id="mayflower_steps_plaque_r3" x="338" y="285" width="28" height="22" fill="#3B4248" stroke="#2B2622" stroke-width="1.8"/>
+
+    <!-- Rubble masonry stone marks on quay walls -->
+    <rect id="mayflower_steps_st1" x="23" y="282" width="12" height="7" fill="#B99F78" stroke="#2B2622" stroke-width="1.2"/>
+    <rect id="mayflower_steps_st2" x="32" y="296" width="13" height="8" fill="#59636C" stroke="#2B2622" stroke-width="1.2"/>
+    <rect id="mayflower_steps_st3" x="78" y="283" width="14" height="8" fill="#B99F78" stroke="#2B2622" stroke-width="1.2"/>
+    <rect id="mayflower_steps_st4" x="77" y="301" width="15" height="8" fill="#59636C" stroke="#2B2622" stroke-width="1.2"/>
+    <rect id="mayflower_steps_st5" x="132" y="285" width="16" height="8" fill="#B99F78" stroke="#2B2622" stroke-width="1.2"/>
+    <rect id="mayflower_steps_st6" x="135" y="303" width="14" height="8" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.2"/>
+    <rect id="mayflower_steps_st7" x="325" y="286" width="10" height="8" fill="#B99F78" stroke="#2B2622" stroke-width="1.2"/>
+    <rect id="mayflower_steps_st8" x="325" y="302" width="11" height="8" fill="#59636C" stroke="#2B2622" stroke-width="1.2"/>
+    <rect id="mayflower_steps_st9" x="369" y="284" width="10" height="8" fill="#B99F78" stroke="#2B2622" stroke-width="1.2"/>
+    <rect id="mayflower_steps_st10" x="368" y="302" width="11" height="8" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.2"/>
+    <!-- Coping stone joints -->
+    <line id="mayflower_steps_cj1" x1="104" y1="266" x2="104" y2="274" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="mayflower_steps_cj2" x1="134" y1="266" x2="134" y2="274" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="mayflower_steps_cj3" x1="278" y1="266" x2="278" y2="274" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="mayflower_steps_cj4" x1="316" y1="266" x2="316" y2="274" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="mayflower_steps_cj5" x1="352" y1="266" x2="352" y2="274" stroke="#2B2622" stroke-width="1.3"/>
+  </g>
+
+  <g id="mayflower_steps_portico">
+    <!-- Metal safety railing visible through the open centre of the portico -->
+    <line id="mayflower_steps_gate_top" x1="176" y1="280" x2="224" y2="280" stroke="#2B2622" stroke-width="1.8"/>
+    <line id="mayflower_steps_gate_bot" x1="176" y1="312" x2="224" y2="312" stroke="#2B2622" stroke-width="1.6"/>
+    <line id="mayflower_steps_gb1" x1="184" y1="280" x2="184" y2="312" stroke="#2B2622" stroke-width="1.2"/>
+    <line id="mayflower_steps_gb2" x1="192" y1="280" x2="192" y2="312" stroke="#2B2622" stroke-width="1.2"/>
+    <line id="mayflower_steps_gb3" x1="200" y1="280" x2="200" y2="312" stroke="#2B2622" stroke-width="1.5"/>
+    <line id="mayflower_steps_gb4" x1="208" y1="280" x2="208" y2="312" stroke="#2B2622" stroke-width="1.2"/>
+    <line id="mayflower_steps_gb5" x1="216" y1="280" x2="216" y2="312" stroke="#2B2622" stroke-width="1.2"/>
+
+    <!-- Recessed rear inner columns giving depth to the open portico -->
+    <rect id="mayflower_steps_col_back_l" x="171" y="206" width="9" height="110" fill="#B99F78" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect id="mayflower_steps_col_back_r" x="220" y="206" width="9" height="110" fill="#8C7657" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Shadowed underside soffit of portico ceiling -->
+    <polygon id="mayflower_steps_soffit" points="168,204 232,204 226,210 174,210" fill="#8C7657" stroke="#2B2622" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- Front LEFT white/cream Portland stone Doric column -->
+    <!-- Plinth base -->
+    <rect id="mayflower_steps_col_l_plinth" x="152" y="314" width="24" height="7" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <rect id="mayflower_steps_col_l_torus" x="155" y="309" width="18" height="5" rx="1.5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.7"/>
+    <!-- Gently tapering shaft (3 tones: cream light, stone mid, shadow edge) -->
+    <polygon id="mayflower_steps_col_l_shaft" points="157,309 171,309 170,213 158,213" fill="#F6EFDD" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <polygon id="mayflower_steps_col_l_mid" points="164,308 170,308 169,214 164,214" fill="#D9C6A0" stroke="none"/>
+    <polygon id="mayflower_steps_col_l_sh" points="168,308 170,308 169,214 168,214" fill="#B99F78" stroke="none"/>
+    <!-- Capital (echinus + abacus) -->
+    <polygon id="mayflower_steps_col_l_cap" points="156,213 172,213 175,205 153,205" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <line id="mayflower_steps_col_l_neck" x1="158" y1="217" x2="170" y2="217" stroke="#2B2622" stroke-width="1.3"/>
+
+    <!-- Front RIGHT white/cream Portland stone Doric column -->
+    <!-- Plinth base -->
+    <rect id="mayflower_steps_col_r_plinth" x="224" y="314" width="24" height="7" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <rect id="mayflower_steps_col_r_torus" x="227" y="309" width="18" height="5" rx="1.5" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.7"/>
+    <!-- Gently tapering shaft -->
+    <polygon id="mayflower_steps_col_r_shaft" points="229,309 243,309 242,213 230,213" fill="#F6EFDD" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <polygon id="mayflower_steps_col_r_mid" points="236,308 242,308 241,214 236,214" fill="#D9C6A0" stroke="none"/>
+    <polygon id="mayflower_steps_col_r_sh" points="240,308 242,308 241,214 240,214" fill="#B99F78" stroke="none"/>
+    <!-- Capital -->
+    <polygon id="mayflower_steps_col_r_cap" points="228,213 244,213 247,205 225,205" fill="#F6EFDD" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <line id="mayflower_steps_col_r_neck" x1="230" y1="217" x2="242" y2="217" stroke="#2B2622" stroke-width="1.3"/>
+
+    <!-- Classical stone entablature (architrave + frieze + stepped overhanging cornice) -->
+    <!-- Right side 3D return of entablature in warm shadow -->
+    <polygon id="mayflower_steps_ent_side" points="246,205 246,177 255,180 255,203" fill="#B99F78" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Main front frieze & architrave -->
+    <rect id="mayflower_steps_ent_front" x="152" y="177" width="94" height="28" fill="#F6EFDD" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Moulded frieze shadow band & architrave ledge -->
+    <rect id="mayflower_steps_ent_arch" x="152" y="198" width="94" height="7" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.7" stroke-linejoin="round"/>
+    <rect id="mayflower_steps_ent_panel" x="160" y="182" width="78" height="12" fill="#ECE2CA" stroke="#2B2622" stroke-width="1.2"/>
+    <!-- Stepped top cornice overhanging portico -->
+    <polygon id="mayflower_steps_corn_low" points="148,177 250,177 258,180 250,172 148,172" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <polygon id="mayflower_steps_corn_top" points="143,172 254,172 261,175 256,166 146,166" fill="#F6EFDD" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Subtle cornice shadow & stone block joints -->
+    <line id="mayflower_steps_corn_j1" x1="184" y1="166" x2="184" y2="177" stroke="#2B2622" stroke-width="1.2"/>
+    <line id="mayflower_steps_corn_j2" x1="218" y1="166" x2="218" y2="177" stroke="#2B2622" stroke-width="1.2"/>
+    <!-- Small dark harbour bollard on right quay front (from photo 1) -->
+    <rect id="mayflower_steps_bollard" x="282" y="302" width="6" height="20" rx="1.5" fill="#34393E" stroke="#2B2622" stroke-width="1.6"/>
+  </g>
+</svg>

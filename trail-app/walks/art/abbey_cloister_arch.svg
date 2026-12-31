@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" width="400" height="360">
+  <!-- Abbey Cloister Arch, Tavistock -->
+  <g id="abbey_cloister_arch_base">
+    <!-- Muted green grass mound base -->
+    <path id="abbey_cloister_arch_grass_main" d="M 14 290 C 32 268 78 258 135 262 C 205 266 285 274 368 270 C 384 269 390 282 384 298 C 374 326 322 346 218 350 C 118 353 34 342 16 318 C 10 310 10 296 14 290 Z" fill="#A9BC88" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Grass shadow band beneath wall -->
+    <path id="abbey_cloister_arch_grass_shadow" d="M 22 288 C 68 276 148 276 232 288 C 296 297 346 293 376 282 C 372 296 340 307 284 307 C 215 307 136 294 64 298 C 40 300 26 295 22 288 Z" fill="#8EA26D" stroke="none"/>
+    <!-- Grass light patch foreground -->
+    <path id="abbey_cloister_arch_grass_light" d="M 48 312 C 92 302 162 304 226 318 C 276 328 320 326 350 316 C 324 334 256 344 176 342 C 110 340 62 329 48 312 Z" fill="#B8C99A" stroke="none"/>
+    <!-- Two weathered flat slate slabs in foreground grass (from photo 2) -->
+    <polygon id="abbey_cloister_arch_slab1" points="58,318 118,304 166,317 110,334" fill="#7C8790" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_slab1_edge" points="58,318 110,334 110,339 58,323" fill="#59636C" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_slab1_hi" points="66,318 116,307 154,317 109,329" fill="#929CA4" stroke="none"/>
+    <polygon id="abbey_cloister_arch_slab2" points="140,327 180,315 218,325 182,340" fill="#7C8790" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_slab2_edge" points="140,327 182,340 182,344 140,331" fill="#59636C" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/>
+    <path id="abbey_cloister_arch_slab1_crack" d="M 102 315 L 122 323 L 135 321" fill="none" stroke="#2B2622" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <g id="abbey_cloister_arch_left_wall">
+    <!-- Far left low broken wall stub -->
+    <path id="abbey_cloister_arch_stub" d="M 18 286 L 18 214 L 34 210 L 42 213 L 52 210 L 58 214 L 58 282 Z" fill="#B99F78" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Low stub top highlight -->
+    <polygon id="abbey_cloister_arch_stub_top" points="18,214 34,210 52,210 58,214 48,220 22,220" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Tall left wall pier framing the pointed doorway (with open arch cutout) -->
+    <path id="abbey_cloister_arch_left_pier" d="M 48 284 L 48 164 L 56 150 L 66 138 L 78 134 L 94 136 L 112 142 L 126 146 L 126 280 L 112 280 L 112 184 C 112 166 105 156 97 152 C 89 158 84 170 84 186 L 84 282 Z" fill="#8C7657" stroke="#2B2622" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Lighter stone face on left wall -->
+    <path id="abbey_cloister_arch_left_face" d="M 52 281 L 52 166 L 62 146 L 78 138 L 96 140 L 118 147 L 118 154 C 108 150 100 148 96 148 C 86 154 80 168 80 186 L 80 280 Z" fill="#B99F78" stroke="none"/>
+    <!-- Red-brown broken brick/stone edge on ragged far-left top (visible in photo 2) -->
+    <path id="abbey_cloister_arch_left_break" d="M 48 164 L 56 150 L 64 146 L 61 162 L 54 174 L 48 176 Z" fill="#8F5443" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Inner dark reveal of the open pointed doorway -->
+    <path id="abbey_cloister_arch_door_reveal" d="M 97 152 C 105 156 112 166 112 184 L 112 280 L 124 280 L 124 182 C 124 162 114 150 103 148 Z" fill="#59636C" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Low threshold stone at bottom of doorway -->
+    <polygon id="abbey_cloister_arch_door_sill" points="84,264 112,262 124,268 124,280 84,282" fill="#59636C" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>
+
+  <g id="abbey_cloister_arch_main_wall">
+    <!-- Main ruined cloister wall body -->
+    <path id="abbey_cloister_arch_wall_body" d="M 124 282 L 124 144 L 148 140 L 176 132 L 204 128 L 236 126 L 270 122 L 302 124 L 328 122 L 336 102 L 352 96 L 374 99 L 376 118 L 372 280 L 348 286 L 314 296 L 266 296 L 124 282 Z" fill="#8C7657" stroke="#2B2622" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Mid-tone weathered stone plane across front face -->
+    <path id="abbey_cloister_arch_wall_mid" d="M 126 146 L 178 134 L 244 128 L 322 126 L 322 292 L 266 294 L 126 280 Z" fill="#B99F78" stroke="none"/>
+    <!-- Darker slate-stone rubble tone patches on right face -->
+    <path id="abbey_cloister_arch_wall_dark_r" d="M 262 130 L 324 126 L 324 293 L 268 294 L 258 260 L 238 196 Z" fill="#7C8790" stroke="none"/>
+    <path id="abbey_cloister_arch_wall_shadow_r" d="M 284 146 L 324 142 L 324 293 L 284 294 Z" fill="#6E7574" stroke="none"/>
+    <!-- Right end projecting pier (shadow side + angled front) -->
+    <path id="abbey_cloister_arch_right_pier" d="M 326 294 L 326 122 L 336 102 L 352 96 L 368 98 L 364 285 Z" fill="#7C8790" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <path id="abbey_cloister_arch_right_pier_side" d="M 364 285 L 368 98 L 376 102 L 373 280 Z" fill="#59636C" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Lighter sunlit top cap on right pier -->
+    <polygon id="abbey_cloister_arch_right_pier_cap" points="336,102 352,96 368,98 375,102 358,106 338,107" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Mossy grass tuft crest along top of ruined wall -->
+    <path id="abbey_cloister_arch_wall_moss1" d="M 134 143 C 148 134 166 135 182 131 C 194 128 214 123 234 126 C 254 123 276 118 296 123 C 310 120 322 121 328 122 L 326 131 C 304 129 276 131 248 133 C 216 135 174 139 134 149 Z" fill="#A9BC88" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/>
+    <path id="abbey_cloister_arch_wall_moss2" d="M 28 212 C 38 206 46 206 56 211 L 54 217 L 30 217 Z" fill="#A9BC88" stroke="#2B2622" stroke-width="1.4" stroke-linejoin="round"/>
+  </g>
+
+  <g id="abbey_cloister_arch_recess">
+    <!-- Outer pointed Gothic arch hood moulding -->
+    <path id="abbey_cloister_arch_arch_outer" d="M 132 281 C 134 212 162 158 200 134 C 236 160 264 216 270 294 L 254 293 C 248 224 226 174 199 152 C 169 172 148 220 146 282 Z" fill="#8C7657" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Middle stepped arch order -->
+    <path id="abbey_cloister_arch_arch_mid" d="M 145 282 C 148 220 169 172 199 152 C 226 174 248 224 254 293 L 241 291 C 235 232 218 186 198 167 C 174 185 159 228 157 283 Z" fill="#B99F78" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Inner stepped arch order (deep shadow) -->
+    <path id="abbey_cloister_arch_arch_inner" d="M 157 283 C 159 228 174 185 198 167 C 218 186 235 232 241 291 L 231 290 C 226 238 212 196 197 180 C 178 195 167 234 166 284 Z" fill="#59636C" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Sunlit highlight on outer right arch bevel -->
+    <path id="abbey_cloister_arch_arch_hi" d="M 200 137 C 228 158 250 202 260 258" fill="none" stroke="#D9C6A0" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Recessed stone back wall inside the arch -->
+    <path id="abbey_cloister_arch_recess_back" d="M 166 284 C 167 234 178 195 197 180 C 212 196 226 238 231 290 Z" fill="#B99F78" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Top shadow under arch soffit -->
+    <path id="abbey_cloister_arch_soffit_shadow" d="M 168 242 C 172 212 183 190 197 180 C 210 193 221 218 226 250 C 218 224 208 202 196 192 C 182 203 173 222 168 242 Z" fill="#8C7657" stroke="none"/>
+    <!-- Coursed stonework lines inside upper recess -->
+    <path id="abbey_cloister_arch_rec_c1" d="M 183 200 L 211 203" fill="none" stroke="#2B2622" stroke-width="1.3" stroke-linecap="round"/>
+    <path id="abbey_cloister_arch_rec_c2" d="M 176 212 L 217 216" fill="none" stroke="#2B2622" stroke-width="1.3" stroke-linecap="round"/>
+    <path id="abbey_cloister_arch_rec_c3" d="M 171 224 L 222 229" fill="none" stroke="#2B2622" stroke-width="1.3" stroke-linecap="round"/>
+    <path id="abbey_cloister_arch_rec_v1" d="M 196 201 L 196 213" fill="none" stroke="#2B2622" stroke-width="1.2"/>
+    <path id="abbey_cloister_arch_rec_v2" d="M 186 213 L 186 225" fill="none" stroke="#2B2622" stroke-width="1.2"/>
+    <path id="abbey_cloister_arch_rec_v3" d="M 207 215 L 207 227" fill="none" stroke="#2B2622" stroke-width="1.2"/>
+
+    <!-- Carved Gothic chevron / zig-zag frieze across the recess (key hallmark of photo 2) -->
+    <!-- Shadow niche strip behind chevrons -->
+    <polygon id="abbey_cloister_arch_frieze_bg" points="167,232 227,240 229,264 166,256" fill="#59636C" stroke="#2B2622" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Raised zig-zag chevron moulding band (7 peaks) -->
+    <polygon id="abbey_cloister_arch_chevron_band" points="166,241 172,233 179,243 186,235 193,245 200,237 207,247 214,239 221,249 227,242 228,251 221,258 214,248 207,256 200,246 193,254 186,244 179,252 172,242 166,250" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Little carved trefoil corbels below each chevron valley -->
+    <path id="abbey_cloister_arch_corb1" d="M 176 250 L 179 258 L 182 251 Z" fill="#B99F78" stroke="#2B2622" stroke-width="1.2" stroke-linejoin="round"/>
+    <path id="abbey_cloister_arch_corb2" d="M 190 252 L 193 260 L 196 253 Z" fill="#B99F78" stroke="#2B2622" stroke-width="1.2" stroke-linejoin="round"/>
+    <path id="abbey_cloister_arch_corb3" d="M 204 254 L 207 262 L 210 255 Z" fill="#B99F78" stroke="#2B2622" stroke-width="1.2" stroke-linejoin="round"/>
+    <path id="abbey_cloister_arch_corb4" d="M 218 256 L 221 264 L 224 257 Z" fill="#B99F78" stroke="#2B2622" stroke-width="1.2" stroke-linejoin="round"/>
+    <!-- Lower stepped stone bench & masonry courses inside recess -->
+    <polygon id="abbey_cloister_arch_bench_top" points="166,257 229,265 230,272 166,264" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_bench_face" points="166,264 230,272 231,289 166,282" fill="#8C7657" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/>
+    <line id="abbey_cloister_arch_bench_j1" x1="184" y1="266" x2="184" y2="283" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="abbey_cloister_arch_bench_j2" x1="205" y1="269" x2="205" y2="286" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="abbey_cloister_arch_bench_j3" x1="167" y1="274" x2="230" y2="281" stroke="#2B2622" stroke-width="1.2"/>
+
+    <!-- Moulded jamb base blocks at left & right feet of the arch -->
+    <polygon id="abbey_cloister_arch_jamb_l" points="130,272 160,274 160,283 130,281" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_jamb_r" points="236,282 269,285 270,295 236,292" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.7" stroke-linejoin="round"/>
+  </g>
+
+  <g id="abbey_cloister_arch_masonry_marks">
+    <!-- Loose stone & rubble blocks across left stub, left pier, and main wall -->
+    <rect id="abbey_cloister_arch_st01" x="23" y="226" width="14" height="7" rx="1.5" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="abbey_cloister_arch_st02" x="39" y="236" width="13" height="8" rx="1.5" fill="#8C7657" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="abbey_cloister_arch_st03" x="24" y="250" width="16" height="7" rx="1.5" fill="#7C8790" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="abbey_cloister_arch_st04" x="34" y="266" width="14" height="7" rx="1.5" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="abbey_cloister_arch_st05" x="58" y="182" width="14" height="8" rx="1.5" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="abbey_cloister_arch_st06" x="62" y="206" width="13" height="7" rx="1.5" fill="#7C8790" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="abbey_cloister_arch_st07" x="56" y="228" width="16" height="8" rx="1.5" fill="#8C7657" stroke="#2B2622" stroke-width="1.3"/>
+    <rect id="abbey_cloister_arch_st08" x="64" y="254" width="12" height="7" rx="1.5" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3"/>
+
+    <!-- Stones on left spandrel above arch -->
+    <polygon id="abbey_cloister_arch_st09" points="131,158 148,155 147,164 130,166" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st10" points="132,178 145,176 144,185 131,186" fill="#7C8790" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st11" points="129,204 140,203 139,213 128,213" fill="#8C7657" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st12" points="155,146 172,143 171,151 154,154" fill="#7C8790" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+
+    <!-- Stones on right spandrel & rubble wall -->
+    <polygon id="abbey_cloister_arch_st13" points="234,142 252,141 251,150 233,151" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st14" points="262,146 280,145 279,155 261,155" fill="#B99F78" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st15" points="292,140 310,139 309,149 291,149" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st16" points="256,170 274,170 273,180 255,179" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st17" points="282,166 300,166 299,176 281,176" fill="#59636C" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st18" points="268,194 288,194 287,204 267,204" fill="#B99F78" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st19" points="298,188 316,188 315,198 297,198" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st20" points="274,218 294,218 293,228 273,228" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st21" points="301,216 318,216 317,226 300,226" fill="#59636C" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st22" points="276,244 296,244 295,255 275,254" fill="#B99F78" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st23" points="299,248 316,248 315,258 298,258" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_st24" points="278,272 299,272 298,283 277,282" fill="#59636C" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+
+    <!-- Dressed quoin courses on right pier -->
+    <polygon id="abbey_cloister_arch_q1" points="334,116 362,116 362,126 334,126" fill="#B99F78" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_q2" points="338,140 361,140 361,150 338,150" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_q3" points="334,168 358,168 358,178 334,178" fill="#59636C" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_q4" points="338,196 360,196 360,206 338,206" fill="#B99F78" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_q5" points="334,224 358,224 358,234 334,234" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+    <polygon id="abbey_cloister_arch_q6" points="336,252 359,252 359,263 336,263" fill="#59636C" stroke="#2B2622" stroke-width="1.3" stroke-linejoin="round"/>
+
+    <!-- Arch voussoir radial lines -->
+    <line id="abbey_cloister_arch_v1" x1="154" y1="193" x2="165" y2="200" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="abbey_cloister_arch_v2" x1="173" y1="162" x2="181" y2="173" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="abbey_cloister_arch_v3" x1="219" y1="156" x2="213" y2="168" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="abbey_cloister_arch_v4" x1="242" y1="188" x2="231" y2="196" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="abbey_cloister_arch_v5" x1="256" y1="228" x2="244" y2="233" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="abbey_cloister_arch_v6" x1="141" y1="234" x2="154" y2="237" stroke="#2B2622" stroke-width="1.3"/>
+
+    <!-- Small grass tufts around base -->
+    <path id="abbey_cloister_arch_tuft1" d="M 38 292 L 35 284 M 41 292 L 42 283 M 44 292 L 48 286" fill="none" stroke="#2B2622" stroke-width="1.5" stroke-linecap="round"/>
+    <path id="abbey_cloister_arch_tuft2" d="M 244 316 L 241 308 M 247 316 L 248 307 M 251 316 L 254 310" fill="none" stroke="#2B2622" stroke-width="1.5" stroke-linecap="round"/>
+    <path id="abbey_cloister_arch_tuft3" d="M 332 302 L 329 294 M 336 302 L 337 293 M 340 302 L 344 296" fill="none" stroke="#2B2622" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

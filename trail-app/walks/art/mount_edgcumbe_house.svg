@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" width="400" height="360">
+  <!-- Mount Edgcumbe House -->
+  <g id="mount_edgcumbe_house_base">
+    <!-- Muted green lawn base -->
+    <path id="mount_edgcumbe_house_lawn" d="M 14 320 C 38 302 108 296 202 296 C 296 296 364 302 386 320 C 392 332 374 346 336 349 C 266 354 134 354 64 349 C 26 346 8 332 14 320 Z" fill="#A9BC88" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <path id="mount_edgcumbe_house_lawn_sh" d="M 28 322 C 88 310 296 308 370 322 C 356 336 286 344 200 344 C 114 344 44 336 28 322 Z" fill="#8EA26D" stroke="none"/>
+    <!-- Low stone terrace retaining wall across front of house -->
+    <polygon id="mount_edgcumbe_house_terrace_wall" points="32,320 374,310 374,295 32,300" fill="#B99F78" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <polygon id="mount_edgcumbe_house_terrace_coping" points="30,300 376,295 376,290 30,294" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Stone steps in terrace wall -->
+    <polygon id="mount_edgcumbe_house_tsteps" points="266,296 300,296 306,315 266,317" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <line id="mount_edgcumbe_house_ts1" x1="266" y1="302" x2="302" y2="302" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="mount_edgcumbe_house_ts2" x1="266" y1="308" x2="304" y2="308" stroke="#2B2622" stroke-width="1.3"/>
+    <line id="mount_edgcumbe_house_ts3" x1="266" y1="313" x2="305" y2="313" stroke="#2B2622" stroke-width="1.3"/>
+    <!-- Terrace urns -->
+    <rect id="mount_edgcumbe_house_urn1" x="148" y="284" width="10" height="10" rx="2" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.5"/>
+    <rect id="mount_edgcumbe_house_urn2" x="260" y="285" width="9" height="9" rx="2" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.5"/>
+    <rect id="mount_edgcumbe_house_urn3" x="302" y="285" width="9" height="9" rx="2" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.5"/>
+    <!-- Terrace wall masonry joints -->
+    <line id="mount_edgcumbe_house_tj1" x1="94" y1="300" x2="94" y2="318" stroke="#2B2622" stroke-width="1.2"/>
+    <line id="mount_edgcumbe_house_tj2" x1="176" y1="298" x2="176" y2="316" stroke="#2B2622" stroke-width="1.2"/>
+    <line id="mount_edgcumbe_house_tj3" x1="242" y1="297" x2="242" y2="315" stroke="#2B2622" stroke-width="1.2"/>
+    <line id="mount_edgcumbe_house_tj4" x1="336" y1="295" x2="336" y2="311" stroke="#2B2622" stroke-width="1.2"/>
+  </g>
+
+  <g id="mount_edgcumbe_house_main_range">
+    <!-- Hint of rear-left corner turret peeking behind left octagonal tower (as in photo 1) -->
+    <polygon id="mount_edgcumbe_house_rear_turret" points="20,295 26,184 44,180 44,295" fill="#8F5443" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <rect id="mount_edgcumbe_house_rear_batt" x="24" y="176" width="20" height="8" fill="#7C8790" stroke="#2B2622" stroke-width="1.6"/>
+    <rect id="mount_edgcumbe_house_rear_w1" x="28" y="200" width="9" height="16" fill="#4C5B66" stroke="#D9C6A0" stroke-width="1.5"/>
+    <rect id="mount_edgcumbe_house_rear_w2" x="26" y="232" width="10" height="18" fill="#4C5B66" stroke="#D9C6A0" stroke-width="1.5"/>
+
+    <!-- Main 2-storey red sandstone central range -->
+    <polygon id="mount_edgcumbe_house_range_wall" points="118,295 118,162 316,176 316,294" fill="#B8735A" stroke="#2B2622" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Mid/shadow variation on right wing of central range -->
+    <polygon id="mount_edgcumbe_house_range_sh" points="236,170 315,176 315,293 236,294" fill="#A6654E" stroke="none"/>
+    <!-- Moulded stone stringcourse dividing ground and first floor across range -->
+    <polygon id="mount_edgcumbe_house_range_str" points="118,223 316,229 316,234 118,228" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <!-- Dark grey stone battlemented parapet along left & right main wings -->
+    <path id="mount_edgcumbe_house_parapet_l" d="M 118 164 L 118 148 L 128 149 L 128 155 L 138 156 L 138 150 L 150 151 L 150 157 L 160 158 L 160 152 L 172 153 L 172 159 L 182 160 L 182 154 L 194 155 L 194 161 L 204 162 L 204 169 L 118 164 Z" fill="#7C8790" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <path id="mount_edgcumbe_house_parapet_r" d="M 244 171 L 244 159 L 254 160 L 254 166 L 263 166 L 263 161 L 274 162 L 274 168 L 283 168 L 283 163 L 294 164 L 294 170 L 303 170 L 303 165 L 315 166 L 315 178 L 244 171 Z" fill="#59636C" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+
+    <!-- Left wing upper-floor mullioned windows (3-light + 2-light + 2-light as in photo 1) -->
+    <rect id="mount_edgcumbe_house_lw_u1" x="125" y="180" width="26" height="32" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2.2"/>
+    <line id="mount_edgcumbe_house_lw_u1m1" x1="134" y1="180" x2="134" y2="212" stroke="#D9C6A0" stroke-width="1.8"/>
+    <line id="mount_edgcumbe_house_lw_u1m2" x1="143" y1="180" x2="143" y2="212" stroke="#D9C6A0" stroke-width="1.8"/>
+    <rect id="mount_edgcumbe_house_lw_u2" x="161" y="184" width="16" height="29" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2"/>
+    <line id="mount_edgcumbe_house_lw_u2m" x1="169" y1="184" x2="169" y2="213" stroke="#D9C6A0" stroke-width="1.6"/>
+    <rect id="mount_edgcumbe_house_lw_u3" x="184" y="186" width="15" height="28" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2"/>
+    <line id="mount_edgcumbe_house_lw_u3m" x1="191.5" y1="186" x2="191.5" y2="214" stroke="#D9C6A0" stroke-width="1.6"/>
+
+    <!-- Left wing ground-floor mullioned windows -->
+    <rect id="mount_edgcumbe_house_lw_g1" x="125" y="236" width="26" height="38" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2.2"/>
+    <line id="mount_edgcumbe_house_lw_g1m1" x1="134" y1="236" x2="134" y2="274" stroke="#D9C6A0" stroke-width="1.8"/>
+    <line id="mount_edgcumbe_house_lw_g1m2" x1="143" y1="236" x2="143" y2="274" stroke="#D9C6A0" stroke-width="1.8"/>
+    <rect id="mount_edgcumbe_house_lw_g2" x="161" y="238" width="16" height="36" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2"/>
+    <line id="mount_edgcumbe_house_lw_g2m" x1="169" y1="238" x2="169" y2="274" stroke="#D9C6A0" stroke-width="1.6"/>
+    <rect id="mount_edgcumbe_house_lw_g3" x="184" y="240" width="15" height="35" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2"/>
+    <line id="mount_edgcumbe_house_lw_g3m" x1="191.5" y1="240" x2="191.5" y2="275" stroke="#D9C6A0" stroke-width="1.6"/>
+
+    <!-- Right wing upper-floor mullioned windows (2-light + 2-light + 3-light) -->
+    <rect id="mount_edgcumbe_house_rw_u1" x="249" y="191" width="13" height="27" fill="#4C5B66" stroke="#D9C6A0" stroke-width="1.9"/>
+    <line id="mount_edgcumbe_house_rw_u1m" x1="255.5" y1="191" x2="255.5" y2="218" stroke="#D9C6A0" stroke-width="1.5"/>
+    <rect id="mount_edgcumbe_house_rw_u2" x="268" y="193" width="14" height="26" fill="#4C5B66" stroke="#D9C6A0" stroke-width="1.9"/>
+    <line id="mount_edgcumbe_house_rw_u2m" x1="275" y1="193" x2="275" y2="219" stroke="#D9C6A0" stroke-width="1.5"/>
+    <rect id="mount_edgcumbe_house_rw_u3" x="288" y="195" width="22" height="26" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2"/>
+    <line id="mount_edgcumbe_house_rw_u3m1" x1="295" y1="195" x2="295" y2="221" stroke="#D9C6A0" stroke-width="1.6"/>
+    <line id="mount_edgcumbe_house_rw_u3m2" x1="303" y1="195" x2="303" y2="221" stroke="#D9C6A0" stroke-width="1.6"/>
+
+    <!-- Right wing ground-floor mullioned windows -->
+    <rect id="mount_edgcumbe_house_rw_g1" x="249" y="242" width="13" height="33" fill="#4C5B66" stroke="#D9C6A0" stroke-width="1.9"/>
+    <rect id="mount_edgcumbe_house_rw_g2" x="268" y="243" width="14" height="33" fill="#4C5B66" stroke="#D9C6A0" stroke-width="1.9"/>
+    <rect id="mount_edgcumbe_house_rw_g3" x="288" y="244" width="22" height="32" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2"/>
+    <line id="mount_edgcumbe_house_rw_g3m1" x1="295" y1="244" x2="295" y2="276" stroke="#D9C6A0" stroke-width="1.5"/>
+    <line id="mount_edgcumbe_house_rw_g3m2" x1="303" y1="244" x2="303" y2="276" stroke="#D9C6A0" stroke-width="1.5"/>
+
+    <!-- Clipped green garden shrubbery / climbing ivy at front wall base (seen in photos 1 & 2) -->
+    <path id="mount_edgcumbe_house_ivy_l" d="M 122 294 C 122 280 132 272 146 274 C 150 256 154 236 164 236 C 172 238 174 260 176 274 C 188 272 198 278 202 294 Z" fill="#6F8652" stroke="#2B2622" stroke-width="1.7" stroke-linejoin="round"/>
+    <path id="mount_edgcumbe_house_ivy_l_hi" d="M 128 291 C 130 282 140 278 152 282 C 156 266 159 246 164 246 C 166 264 166 280 162 291 Z" fill="#8EA26D" stroke="none"/>
+    <path id="mount_edgcumbe_house_ivy_r" d="M 248 293 C 250 276 254 252 262 250 C 270 250 274 270 278 282 C 282 262 288 250 296 250 C 304 252 308 274 312 293 Z" fill="#6F8652" stroke="#2B2622" stroke-width="1.7" stroke-linejoin="round"/>
+
+    <!-- Projecting central porch & entrance bay -->
+    <polygon id="mount_edgcumbe_house_porch_side" points="200,295 200,158 209,154 209,295" fill="#8F5443" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <polygon id="mount_edgcumbe_house_porch_face" points="209,295 209,154 246,158 246,294" fill="#CC886F" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Central bay battlements (3 merlons) -->
+    <path id="mount_edgcumbe_house_porch_batt" d="M 200 161 L 200 148 L 210 147 L 210 153 L 218 154 L 218 148 L 228 149 L 228 155 L 236 156 L 236 150 L 246 151 L 246 164 L 209 161 Z" fill="#7C8790" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Upper 3-light window over front porch -->
+    <rect id="mount_edgcumbe_house_porch_win" x="215" y="182" width="25" height="33" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2.2"/>
+    <line id="mount_edgcumbe_house_porch_wm1" x1="223" y1="182" x2="223" y2="215" stroke="#D9C6A0" stroke-width="1.8"/>
+    <line id="mount_edgcumbe_house_porch_wm2" x1="232" y1="182" x2="232" y2="215" stroke="#D9C6A0" stroke-width="1.8"/>
+    <!-- Dressed stone classical doorway surround & curved hood -->
+    <rect id="mount_edgcumbe_house_door_frame" x="211" y="230" width="32" height="64" fill="#B99F78" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <path id="mount_edgcumbe_house_door_hood" d="M 209 231 Q 227 216 245 231 L 243 237 Q 227 224 211 237 Z" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Arched dark wooden front door & transom window -->
+    <rect id="mount_edgcumbe_house_door_trans" x="219" y="241" width="16" height="12" fill="#4C5B66" stroke="#D9C6A0" stroke-width="1.6"/>
+    <path id="mount_edgcumbe_house_door_open" d="M 219 294 L 219 262 Q 227 255 235 262 L 235 294 Z" fill="#593C32" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+  </g>
+
+  <g id="mount_edgcumbe_house_left_tower">
+    <!-- Tall 3-storey octagonal LEFT corner tower (3 visible facets: left light, front mid, right shadow) -->
+    <!-- Left-angled facet (light red sandstone) -->
+    <polygon id="mount_edgcumbe_house_lt_f1" points="36,296 48,74 75,68 70,300" fill="#CC886F" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Front facet (mid red sandstone) -->
+    <polygon id="mount_edgcumbe_house_lt_f2" points="70,300 75,68 112,73 114,300" fill="#B8735A" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Right-angled return facet (shadow red sandstone) -->
+    <polygon id="mount_edgcumbe_house_lt_f3" points="114,300 112,73 128,85 128,296" fill="#8F5443" stroke="#2B2622" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Two horizontal dressed stone stringcourses around left octagonal tower -->
+    <polygon id="mount_edgcumbe_house_lt_str1" points="42,140 73,135 113,139 128,147 128,153 113,145 73,141 42,146" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon id="mount_edgcumbe_house_lt_str2" points="39,212 71,208 114,211 128,217 128,223 114,217 71,214 39,218" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.7" stroke-linejoin="round"/>
+
+    <!-- Top cornice & crenellated battlements on left octagonal tower -->
+    <polygon id="mount_edgcumbe_house_lt_corn" points="44,76 75,68 114,73 131,86 131,92 114,79 75,74 44,82" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.9" stroke-linejoin="round"/>
+    <path id="mount_edgcumbe_house_lt_batt" d="M 46 75 L 48 56 L 59 53 L 59 61 L 66 59 L 67 50 L 82 48 L 82 57 L 90 58 L 91 49 L 106 51 L 106 60 L 113 62 L 114 55 L 126 62 L 126 70 L 130 73 L 130 84 L 114 73 L 75 68 L 46 75 Z" fill="#7C8790" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <polygon id="mount_edgcumbe_house_lt_batt_sh" points="113,62 114,55 126,62 126,70 130,73 130,84 114,73" fill="#59636C" stroke="none"/>
+
+    <!-- Left tower windows: 3 storeys x 3 facets -->
+    <!-- Top floor (2nd floor) -->
+    <polygon id="mount_edgcumbe_house_lt_w1a" points="51,95 66,92 65,121 50,124" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2.1" stroke-linejoin="round"/>
+    <line id="mount_edgcumbe_house_lt_w1am" x1="58" y1="93" x2="57" y2="122" stroke="#D9C6A0" stroke-width="1.6"/>
+    <polygon id="mount_edgcumbe_house_lt_w1b" points="82,92 103,95 103,125 82,122" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2.2" stroke-linejoin="round"/>
+    <line id="mount_edgcumbe_house_lt_w1bm" x1="92.5" y1="93" x2="92.5" y2="124" stroke="#D9C6A0" stroke-width="1.8"/>
+    <polygon id="mount_edgcumbe_house_lt_w1c" points="117,102 124,107 124,132 117,128" fill="#4C5B66" stroke="#B99F78" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Middle floor (1st floor) -->
+    <polygon id="mount_edgcumbe_house_lt_w2a" points="48,159 64,156 63,194 47,196" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2.1" stroke-linejoin="round"/>
+    <line id="mount_edgcumbe_house_lt_w2am" x1="56" y1="158" x2="55" y2="195" stroke="#D9C6A0" stroke-width="1.6"/>
+    <polygon id="mount_edgcumbe_house_lt_w2b" points="81,156 103,159 103,197 81,195" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2.2" stroke-linejoin="round"/>
+    <line id="mount_edgcumbe_house_lt_w2bm" x1="92" y1="157" x2="92" y2="196" stroke="#D9C6A0" stroke-width="1.8"/>
+    <polygon id="mount_edgcumbe_house_lt_w2c" points="117,164 124,169 124,202 117,199" fill="#4C5B66" stroke="#B99F78" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Ground floor -->
+    <polygon id="mount_edgcumbe_house_lt_w3a" points="45,232 61,229 60,274 44,276" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2.1" stroke-linejoin="round"/>
+    <line id="mount_edgcumbe_house_lt_w3am" x1="53" y1="230" x2="52" y2="275" stroke="#D9C6A0" stroke-width="1.6"/>
+    <polygon id="mount_edgcumbe_house_lt_w3b" points="80,228 103,230 103,276 80,275" fill="#4C5B66" stroke="#D9C6A0" stroke-width="2.2" stroke-linejoin="round"/>
+    <line id="mount_edgcumbe_house_lt_w3bm" x1="91.5" y1="229" x2="91.5" y2="276" stroke="#D9C6A0" stroke-width="1.8"/>
+    <polygon id="mount_edgcumbe_house_lt_w3c" points="117,233 124,237 124,276 117,275" fill="#4C5B66" stroke="#B99F78" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>
+
+  <g id="mount_edgcumbe_house_right_tower">
+    <!-- Tall 3-storey octagonal RIGHT corner tower (3 visible facets) -->
+    <polygon id="mount_edgcumbe_house_rt_f1" points="310,295 304,132 322,124 326,295" fill="#CC886F" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <polygon id="mount_edgcumbe_house_rt_f2" points="326,295 322,124 352,126 358,295" fill="#B8735A" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+    <polygon id="mount_edgcumbe_house_rt_f3" points="358,295 352,126 364,135 374,294" fill="#8F5443" stroke="#2B2622" stroke-width="2.1" stroke-linejoin="round"/>
+
+    <!-- Two horizontal dressed stone stringcourses around right tower -->
+    <polygon id="mount_edgcumbe_house_rt_str1" points="306,181 323,176 354,178 366,184 366,189 354,183 323,181 306,186" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon id="mount_edgcumbe_house_rt_str2" points="308,233 324,230 356,232 369,237 369,242 356,237 324,235 308,238" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <!-- Top cornice & crenellated battlements on right octagonal tower -->
+    <polygon id="mount_edgcumbe_house_rt_corn" points="302,132 322,124 354,126 366,135 366,140 354,131 322,129 302,137" fill="#D9C6A0" stroke="#2B2622" stroke-width="1.8" stroke-linejoin="round"/>
+    <path id="mount_edgcumbe_house_rt_batt" d="M 304 131 L 304 117 L 313 114 L 313 121 L 319 119 L 320 111 L 332 110 L 332 117 L 338 118 L 339 111 L 351 112 L 351 119 L 357 121 L 358 115 L 365 121 L 365 134 L 354 126 L 322 124 L 304 131 Z" fill="#7C8790" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/>
+    <polygon id="mount_edgcumbe_house_rt_batt_sh" points="351,119 357,121 358,115 365,121 365,134 354,126" fill="#59636C" stroke="none"/>
+
+    <!-- Right tower windows: 3 storeys -->
+    <rect id="mount_edgcumbe_house_rt_w1" x="331" y="143" width="15" height="23" fill="#4C5B66" stroke="#D9C6A0" stroke-width="1.9"/>
+    <line id="mount_edgcumbe_house_rt_w1m" x1="338.5" y1="143" x2="338.5" y2="166" stroke="#D9C6A0" stroke-width="1.4"/>
+    <polygon id="mount_edgcumbe_house_rt_w1r" points="356,147 362,150 363,170 357,168" fill="#4C5B66" stroke="#B99F78" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <rect id="mount_edgcumbe_house_rt_w2" x="333" y="193" width="15" height="26" fill="#4C5B66" stroke="#D9C6A0" stroke-width="1.9"/>
+    <line id="mount_edgcumbe_house_rt_w2m" x1="340.5" y1="193" x2="340.5" y2="219" stroke="#D9C6A0" stroke-width="1.4"/>
+    <polygon id="mount_edgcumbe_house_rt_w2r" points="358,197 364,200 366,223 359,221" fill="#4C5B66" stroke="#B99F78" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <rect id="mount_edgcumbe_house_rt_w3" x="335" y="246" width="16" height="30" fill="#4C5B66" stroke="#D9C6A0" stroke-width="1.9"/>
+    <line id="mount_edgcumbe_house_rt_w3m" x1="343" y1="246" x2="343" y2="276" stroke="#D9C6A0" stroke-width="1.4"/>
+    <polygon id="mount_edgcumbe_house_rt_w3r" points="360,249 366,252 369,278 362,277" fill="#4C5B66" stroke="#B99F78" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+
+  <g id="mount_edgcumbe_house_stone_marks">
+    <!-- Loose red sandstone masonry ticks on towers & facade -->
+    <line id="mount_edgcumbe_house_m1" x1="78" y1="112" x2="90" y2="113" stroke="#2B2622" stroke-width="1.2" stroke-linecap="round"/>
+    <line id="mount_edgcumbe_house_m2" x1="76" y1="202" x2="92" y2="203" stroke="#2B2622" stroke-width="1.2" stroke-linecap="round"/>
+    <line id="mount_edgcumbe_house_m3" x1="76" y1="286" x2="98" y2="286" stroke="#2B2622" stroke-width="1.2" stroke-linecap="round"/>
+    <line id="mount_edgcumbe_house_m4" x1="48" y1="286" x2="62" y2="285" stroke="#2B2622" stroke-width="1.2" stroke-linecap="round"/>
+    <line id="mount_edgcumbe_house_m5" x1="154" y1="172" x2="176" y2="173" stroke="#2B2622" stroke-width="1.2" stroke-linecap="round"/>
+    <line id="mount_edgcumbe_house_m6" x1="258" y1="181" x2="278" y2="182" stroke="#2B2622" stroke-width="1.2" stroke-linecap="round"/>
+    <line id="mount_edgcumbe_house_m7" x1="330" y1="285" x2="350" y2="285" stroke="#2B2622" stroke-width="1.2" stroke-linecap="round"/>
+    <line id="mount_edgcumbe_house_m8" x1="214" y1="172" x2="234" y2="173" stroke="#2B2622" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+</svg>
