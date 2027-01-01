@@ -1174,6 +1174,32 @@
   
     .folio__desc { font-size: 1.2rem; line-height: 1.6; max-width: 32ch; margin-left: auto; margin-right: auto; text-align: center; }
     .step__text { font-size: 1.12rem; line-height: 1.5; }
+    .legacy{background:var(--green-dark);color:var(--beige);padding:clamp(3.5rem,8vw,6.5rem) 1.5rem}
+    .legacy__in{max-width:68rem;margin:0 auto;display:grid;gap:2.75rem;align-items:center}
+    .legacy__frame{position:relative;margin:0;padding:3px;background:var(--gold-diag);max-width:34rem;width:100%;justify-self:center}
+    .legacy__frame>div{background:var(--green-dark);padding:12px}
+    .legacy__frame img{display:block;width:100%;height:auto}
+    .legacy__frame figcaption{font-family:var(--font-sans);font-size:.95rem;letter-spacing:.04em;color:var(--gold-light);text-align:center;padding:14px 4px 4px}
+    .legacy h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.08;margin:0 0 1.3rem;color:var(--beige)}
+    .legacy .ar{font-size:1.9rem;color:var(--gold-light);margin:0 0 1.4rem;text-align:left}
+    .legacy p.t{font-family:var(--font-serif);font-size:clamp(1.25rem,2vw,1.45rem);line-height:1.55;margin:0 0 1.1rem}
+    .legacy p.b{font-family:var(--font-serif);font-size:clamp(1.5rem,2.6vw,1.9rem);line-height:1.3;color:var(--gold-light);border-left:3px solid var(--gold-mid);padding-left:1.1rem;margin:1.6rem 0 0}
+    @media(min-width:900px){.legacy__in{grid-template-columns:1fr 1fr}}
+
+    .tribute{position:relative;background:#0b0e0d;color:#fff;overflow:hidden;margin:0}
+    .tribute img{display:block;width:100%;height:auto}
+    .tribute__t{padding:0 1.5rem 3rem;margin-top:-5.5rem;position:relative;text-align:center}
+    .tribute__t:before{content:"";position:absolute;left:0;right:0;top:-5rem;height:10.5rem;background:linear-gradient(180deg,rgba(11,14,13,0),#0b0e0d);z-index:0}
+    .tribute__t>*{position:relative}
+    .tribute h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(2.3rem,4.4vw,4.2rem);line-height:1.1;margin:0;color:#fff}
+    .tribute .ar{color:var(--gold-light);font-size:clamp(1.8rem,2.6vw,2.5rem);margin:1rem 0 0}
+    .tribute .n{font-family:var(--font-sans);letter-spacing:.06em;font-size:1.05rem;color:var(--gold-light);margin:1.3rem 0 0}
+    @media(min-width:768px){
+      .tribute img{height:clamp(440px,52vw,860px);object-fit:cover;object-position:0 40%}
+      .tribute:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,13,0) 42%,rgba(11,14,13,.72) 64%,rgba(11,14,13,.86))}
+      .tribute__t{position:absolute;z-index:1;right:0;top:0;bottom:0;width:44%;margin:0;padding:0 5vw 0 1rem;display:flex;flex-direction:column;justify-content:center;text-align:left}
+      .tribute__t:before{display:none}.tribute .ar{text-align:left}
+    }
   </style>
 </head>
 <body>
@@ -1205,7 +1231,7 @@
 
       <div class="gold-rule gold-rule--center hero__divider" aria-hidden="true"></div>
 
-      <p class="hero__lead">Two scholarships. One family's belief in learning.</p>
+      <p class="hero__lead">One teacher every year. A whole community lifted.</p>
 
       <a class="hero__cta" href="#scholarships">See the scholarships</a>
 
@@ -1233,7 +1259,7 @@
         <h2 id="story-heading" class="story__heading">Our story</h2>
         <div class="gold-rule gold-rule--center story__rule" aria-hidden="true"></div>
         <p class="story__body">
-          The Abd El Latif Foundation is being created in England to carry a family name forward through learning. It brings together two callings: the science of cotton and the craft of teaching.
+          The Abd El Latif Foundation is being created in England to continue the legacy of Hassan Abd El Latif and his daughter Maha, and what they gave to the world and the wider community. He gave his work to cotton science. She gave hers to teachers.
         </p>
       </div>
     </section>
@@ -1244,6 +1270,23 @@
       <div class="gold-band__bottom"></div>
     </div>
 
+    <!-- TRIBUTE BANNER -->
+    <section class="tribute" aria-labelledby="tribute-heading">
+      <picture><source media="(max-width:767px)" srcset="maha_banner_phone.jpg"><img src="maha_banner.jpg" width="2200" height="1203" alt="Black and white portrait of Maha Hassan Abd El Latif smiling and looking up towards the sky"></picture>
+      <div class="tribute__t"><h2 id="tribute-heading">She gave her life to teachers.<br>Her work goes on.</h2><p class="ar" lang="ar" dir="rtl">مها حسن عبد اللطيف</p><p class="n">Maha Hassan Abd El Latif</p></div>
+    </section>
+
+    <!-- MAHA'S LEGACY -->
+    <section class="legacy" aria-labelledby="legacy-heading"><div class="legacy__in">
+      <figure class="legacy__frame"><div><img src="maha.jpg" alt="Maha Hassan Abd El Latif teaching in the sunlight, her hands open, beside a banner that reads EMPower Teachers"><figcaption>Maha Hassan Abd El Latif, teaching in 2016</figcaption></div></figure>
+      <div>
+        <h2 id="legacy-heading">She taught teachers how to teach</h2>
+        <p class="t">Maha dedicated her life to teachers and teaching. Over many years she built a community where teachers learned from her and from each other.</p>
+        <p class="t">The foundation exists to carry that on, for teachers in Egypt, the Arab world and around the world.</p>
+        <p class="b">Every year, one selected teacher will come to the UK on a full scholarship, gain the qualification, and go home to help the rest of the community.</p>
+      </div></div></section>
+
+    <div class="gold-band" aria-hidden="true"><div class="gold-band__top"></div><div class="gold-band__core"></div><div class="gold-band__bottom"></div></div>
     <!-- 3. TWO SCHOLARSHIPS -->
     <section id="scholarships" class="scholarships" aria-labelledby="scholarships-heading">
       <div class="wrap">
@@ -1303,7 +1346,7 @@
             <p class="ar folio__ar" lang="ar" dir="rtl">منحة مها حسن عبد اللطيف للمعلمين</p>
             <div class="folio__rule" aria-hidden="true"></div>
             <p class="folio__desc">
-              Named after a mother and teacher. For teachers who want to grow through professional development and recognised teacher training with leading institutions in England.
+              In memory of a teacher of teachers. A full scholarship each year for one teacher who could not otherwise afford it, to study in the UK for a recognised teaching qualification, mainly in English teaching.
             </p>
           </article>
         </div>
@@ -1442,28 +1485,28 @@
               <span class="step__num" aria-hidden="true">1</span>
               <div class="step__body">
                 <h3 class="step__title">Apply</h3>
-                <p class="step__text">An open call, the same for everyone.</p>
+                <p class="step__text">An open call for teachers and researchers who could not reach this on their own.</p>
               </div>
             </li>
             <li class="step">
               <span class="step__num" aria-hidden="true">2</span>
               <div class="step__body">
                 <h3 class="step__title">Review</h3>
-                <p class="step__text">Independent trustees read every application.</p>
+                <p class="step__text">Independent trustees read every application and select the scholars.</p>
               </div>
             </li>
             <li class="step">
               <span class="step__num" aria-hidden="true">3</span>
               <div class="step__body">
-                <h3 class="step__title">Award</h3>
-                <p class="step__text">Fees are paid straight to the course provider wherever possible.</p>
+                <h3 class="step__title">Study</h3>
+                <p class="step__text">The selected teacher comes to the UK to study and gain the qualification.</p>
               </div>
             </li>
             <li class="step">
               <span class="step__num" aria-hidden="true">4</span>
               <div class="step__body">
-                <h3 class="step__title">Share</h3>
-                <p class="step__text">Scholars pass on what they learn.</p>
+                <h3 class="step__title">Give back</h3>
+                <p class="step__text">They go home and help the rest of their community to teach.</p>
               </div>
             </li>
           </ol>
@@ -1494,7 +1537,7 @@
               width="400"
               height="400"
             >
-            <p class="support-item__text">A short course for a teacher</p>
+            <p class="support-item__text">The course and qualification</p>
           </li>
           <li class="support-item">
             <img
@@ -1504,7 +1547,7 @@
               width="400"
               height="400"
             >
-            <p class="support-item__text">A teaching qualification studied from home</p>
+            <p class="support-item__text">Travel, visa and a place to stay in the UK</p>
           </li>
           <li class="support-item">
             <img
