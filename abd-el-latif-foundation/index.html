@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Abd El Latif Foundation</title>
+  <script>document.documentElement.classList.add("js");</script>
   <style>
+@font-face{font-family:"Cinzel";src:url(fonts/cinzel.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/ebg.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/ebg-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Amiri";src:url(fonts/amiri.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
     :root {
       --beige: #F8F3E8;
       --beige-deep: #EFE5CF;
@@ -19,11 +25,14 @@
       --gold-h: linear-gradient(90deg, #8F6420 0%, #C49A45 24%, #F6E3A6 50%, #C49A45 76%, #8F6420 100%);
       --gold-v: linear-gradient(180deg, #8F6420 0%, #C49A45 22%, #F6E3A6 48%, #C49A45 76%, #8F6420 100%);
       --gold-diag: linear-gradient(135deg, #8F6420 0%, #C49A45 25%, #F6E3A6 50%, #C49A45 75%, #8F6420 100%);
-      --font-serif: "Cormorant Garamond", Garamond, "EB Garamond", "Times New Roman", serif;
-      --font-sans: "Gill Sans", "Gill Sans MT", Optima, Calibri, sans-serif;
-      --font-ar: "Sakkal Majalla", "Geeza Pro", "Noto Naskh Arabic", "Traditional Archaic", "Traditional Arabic", serif;
-      --star-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23F6E3A6' stroke-opacity='0.068' stroke-width='0.9'%3E%3Crect x='39' y='39' width='42' height='42'/%3E%3Crect x='39' y='39' width='42' height='42' transform='rotate(45 60 60)'/%3E%3Crect x='-15' y='-15' width='30' height='30' transform='rotate(45 0 0)'/%3E%3Crect x='105' y='-15' width='30' height='30' transform='rotate(45 120 0)'/%3E%3Crect x='-15' y='105' width='30' height='30' transform='rotate(45 0 120)'/%3E%3Crect x='105' y='105' width='30' height='30' transform='rotate(45 120 120)'/%3E%3C/g%3E%3C/svg%3E");
+      --font-serif: "EB Garamond", Garamond, Georgia, serif;
+      --font-legacy: "Cinzel", "EB Garamond", Georgia, serif;
+      --font-sans: "Cinzel", "EB Garamond", Georgia, serif;
+      --font-ar: "Amiri", "Sakkal Majalla", "Geeza Pro", serif;
+      --star-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23F6E3A6' stroke-opacity='0.055' stroke-width='0.9'%3E%3Crect x='39' y='39' width='42' height='42'/%3E%3Crect x='39' y='39' width='42' height='42' transform='rotate(45 60 60)'/%3E%3Crect x='-15' y='-15' width='30' height='30' transform='rotate(45 0 0)'/%3E%3Crect x='105' y='-15' width='30' height='30' transform='rotate(45 120 0)'/%3E%3Crect x='-15' y='105' width='30' height='30' transform='rotate(45 0 120)'/%3E%3Crect x='105' y='105' width='30' height='30' transform='rotate(45 120 120)'/%3E%3C/g%3E%3C/svg%3E");
       --container: 72rem;
+      --header-h: 4.5rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
@@ -32,7 +41,7 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--green-dark);
+      background-color: #080B0A;
       max-width: 100%;
       overflow-x: clip;
     }
@@ -43,12 +52,18 @@
       background-color: var(--beige);
       color: var(--ink);
       font-family: var(--font-serif);
-      font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
-      line-height: 1.7;
+      font-size: 1.125rem;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       max-width: 100%;
       overflow-x: clip;
+    }
+
+    @media (min-width: 1024px) {
+      body {
+        font-size: 1.25rem;
+      }
     }
 
     img {
@@ -59,6 +74,29 @@
 
     a, button {
       font: inherit;
+      color: inherit;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.14;
+      letter-spacing: 0.008em;
+    }
+
+    h2 {
+      font-size: clamp(1.95rem, 3.4vw, 3rem);
+      color: var(--green);
+    }
+
+    .bg-green h2,
+    .bg-green-dark h2 {
+      color: var(--beige);
     }
 
     :focus-visible {
@@ -67,15 +105,23 @@
     }
 
     .bg-green :focus-visible,
+    .bg-green-dark :focus-visible,
+    .hero :focus-visible,
+    .site-header:not(.is-scrolled):not(.is-menu-open) :focus-visible,
     .site-footer :focus-visible {
       outline-color: var(--gold-light);
+    }
+
+    /* Anchor offset matching fixed slim header */
+    section[id] {
+      scroll-margin-top: calc(var(--header-h) + 0.25rem);
     }
 
     .skip-link {
       position: absolute;
       left: -9999px;
       top: 0;
-      z-index: 100;
+      z-index: 200;
       padding: 0.75rem 1.25rem;
       background: var(--green-dark);
       color: var(--beige);
@@ -106,16 +152,25 @@
 
     /* Containers */
     .wrap {
-      width: min(100% - 2.5rem, var(--container));
+      width: min(100% - 2rem, var(--container));
       margin-inline: auto;
     }
 
     .wrap-narrow {
-      width: min(100% - 2.5rem, 48rem);
+      width: min(100% - 2rem, 46rem);
       margin-inline: auto;
     }
 
-    /* Small sans labels */
+    @media (min-width: 768px) {
+      .wrap {
+        width: min(100% - 4rem, var(--container));
+      }
+      .wrap-narrow {
+        width: min(100% - 4rem, 46rem);
+      }
+    }
+
+    /* Labels: minimum 13px and AA contrast */
     .label {
       font-family: var(--font-sans);
       font-size: 0.8125rem;
@@ -127,285 +182,682 @@
     }
 
     .bg-green .label,
+    .bg-green-dark .label,
+    .hero .label,
     .site-footer .label {
       color: var(--gold-light);
     }
 
-    /* Headings */
-    h1, h2, h3 {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-weight: 500;
-      line-height: 1.16;
-      letter-spacing: 0.01em;
+    /* Consistent section rhythm */
+    .section {
+      position: relative;
+      padding: clamp(4.25rem, 8vw, 7.25rem) 0;
+      overflow-x: clip;
     }
 
-    h2 {
-      font-size: clamp(1.9rem, 3.6vw, 3rem);
-      color: var(--green);
+    .bg-beige {
+      background-color: var(--beige);
     }
 
-    .bg-green h2 {
+    .bg-beige-deep {
+      background-color: var(--beige-deep);
+    }
+
+    .bg-green {
+      background-color: var(--green);
+      background-image: var(--star-pattern);
       color: var(--beige);
     }
 
-    p {
-      margin: 0;
+    .bg-green-dark {
+      background-color: var(--green-dark);
+      background-image: var(--star-pattern);
+      color: var(--beige);
     }
 
-    /* Signature broad gold band with fine double lines inlaid between sections */
-    .gold-band {
-      position: relative;
-      padding: 4px 0;
-      background: linear-gradient(
-        180deg,
-        var(--band-top, var(--beige)) 0 50%,
-        var(--band-bottom, var(--beige)) 50% 100%
-      );
-      overflow: hidden;
-    }
-
-    .gold-band--hero-story {
-      --band-top: #F4EBDA;
-      --band-bottom: var(--beige-deep);
-    }
-
-    .gold-band--story-schol {
-      --band-top: var(--beige-deep);
-      --band-bottom: var(--beige);
-    }
-
-    .gold-band--beige-green {
-      --band-top: var(--beige);
-      --band-bottom: var(--green);
-    }
-
-    .gold-band--green-beige {
-      --band-top: var(--green);
-      --band-bottom: var(--beige);
-    }
-
-    .gold-band--green-deep {
-      --band-top: var(--green);
-      --band-bottom: var(--beige-deep);
-    }
-
-    .gold-band--deep-dark {
-      --band-top: var(--beige-deep);
-      --band-bottom: var(--green-dark);
-    }
-
-    .gold-band__top,
-    .gold-band__bottom {
-      height: 1px;
-      width: 100%;
-      background: var(--gold-h);
-      opacity: 0.92;
-    }
-
-    .gold-band__core {
-      position: relative;
-      height: 8px;
-      margin: 4px 0;
-      background: var(--gold-h);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 249, 228, 0.58),
-        inset 0 -1px 0 rgba(102, 69, 17, 0.45);
-      overflow: hidden;
-    }
-
-    /* Very slow light sheen across gold strips */
-    .gold-band__core::after,
-    .hero-ribbon__bar::after,
-    .steps-track::after,
-    .gold-rule::after,
-    .folio__bar::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        105deg,
-        transparent 0%,
-        transparent 38%,
-        rgba(255, 251, 236, 0.62) 50%,
-        transparent 62%,
-        transparent 100%
-      );
-      transform: translateX(-120%);
-      animation: goldSheenH 13s linear infinite;
-      pointer-events: none;
-    }
-
-    .hero-ribbon__bar::after {
-      background: linear-gradient(
-        180deg,
-        transparent 0%,
-        transparent 35%,
-        rgba(255, 251, 236, 0.65) 50%,
-        transparent 65%,
-        transparent 100%
-      );
-      transform: translateY(-120%);
-      animation: goldSheenV 15s linear infinite;
-    }
-
-    @keyframes goldSheenH {
-      0% { transform: translateX(-120%); }
-      38% { transform: translateX(120%); }
-      100% { transform: translateX(120%); }
-    }
-
-    @keyframes goldSheenV {
-      0% { transform: translateY(-120%); }
-      40% { transform: translateY(120%); }
-      100% { transform: translateY(120%); }
-    }
-
-    /* Slim gold hairline divider */
     .gold-rule {
-      position: relative;
-      height: 2px;
+      height: 1px;
       width: 4.5rem;
       background: var(--gold-h);
-      overflow: hidden;
     }
 
     .gold-rule--center {
       margin-inline: auto;
     }
 
-    /* Topmost royal gold trim */
-    .top-trim {
-      height: 4px;
+    .section-head {
+      text-align: center;
+      max-width: 42rem;
+      margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .section-head .label {
+      margin-bottom: 0.75rem;
+    }
+
+    .section-head__rule {
+      margin: 1.25rem auto 0;
+    }
+
+    /* Quiet architectural double hairline seam between contrasting bands */
+    .section-seam {
+      height: 5px;
       width: 100%;
-      background: var(--gold-h);
+      background: linear-gradient(
+        180deg,
+        rgba(196, 154, 69, 0.55) 0 1px,
+        transparent 1px 4px,
+        rgba(196, 154, 69, 0.32) 4px 5px
+      );
+      background-color: var(--seam-bg, var(--beige));
+    }
+
+    .section-seam--dark {
+      --seam-bg: var(--green-dark);
+    }
+
+    .section-seam--deep {
+      --seam-bg: var(--beige-deep);
+    }
+
+    /* Scroll reveal: visible by default when JS is off */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+    }
+
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ============================================================
-       1. HERO
+       SLIM HEADER & ACCESSIBLE PHONE MENU
+       ============================================================ */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      height: var(--header-h);
+      background-color: var(--beige);
+      color: var(--green-dark);
+      border-bottom: 1px solid rgba(196, 154, 69, 0.45);
+      transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+    }
+
+    .js .site-header:not(.is-scrolled):not(.is-menu-open) {
+      background-color: rgba(8, 11, 10, 0.34);
+      color: var(--beige);
+      border-bottom-color: rgba(246, 227, 166, 0.16);
+    }
+
+    .site-header.is-scrolled,
+    .site-header.is-menu-open {
+      background-color: var(--beige);
+      color: var(--green-dark);
+      border-bottom-color: rgba(196, 154, 69, 0.55);
+      box-shadow: 0 4px 20px rgba(10, 51, 47, 0.07);
+    }
+
+    .site-header__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .site-brand__seals {
+      position: relative;
+      width: 1.9rem;
+      height: 1.9rem;
+      flex: 0 0 1.9rem;
+    }
+
+    .site-brand__seal {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity 280ms ease;
+    }
+
+    .site-brand__seal--light {
+      opacity: 0;
+    }
+
+    .site-brand__seal--dark {
+      opacity: 1;
+    }
+
+    .js .site-header:not(.is-scrolled):not(.is-menu-open) .site-brand__seal--light {
+      opacity: 1;
+    }
+
+    .js .site-header:not(.is-scrolled):not(.is-menu-open) .site-brand__seal--dark {
+      opacity: 0;
+    }
+
+    .site-brand__name {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .site-brand {
+        gap: 0.72rem;
+      }
+      .site-brand__seals {
+        width: 2.15rem;
+        height: 2.15rem;
+        flex: 0 0 2.15rem;
+      }
+      .site-brand__name {
+        font-size: 1.1875rem;
+      }
+    }
+
+    .site-nav {
+      display: none;
+    }
+
+    @media (min-width: 1180px) {
+      .site-nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(1.25rem, 2.5vw, 2.25rem);
+      }
+    }
+
+    .site-nav__link {
+      position: relative;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.45rem 0;
+    }
+
+    .site-nav__link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--gold-h);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 280ms var(--ease-out);
+    }
+
+    .site-nav__link:hover::after,
+    .site-nav__link:focus-visible::after,
+    .site-nav__link[aria-current="location"]::after {
+      transform: scaleX(1);
+    }
+
+    .menu-toggle {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 2.75rem;
+      padding: 0.45rem 0.7rem;
+      background: transparent;
+      border: 1px solid currentColor;
+      color: inherit;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle__bars {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 14px;
+    }
+
+    .menu-toggle__bars span {
+      display: block;
+      height: 1.5px;
+      width: 100%;
+      background: currentColor;
+      transition: transform 240ms ease, opacity 240ms ease;
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:first-child {
+      transform: translateY(2.75px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:last-child {
+      transform: translateY(-2.75px) rotate(-45deg);
+    }
+
+    @media (min-width: 1180px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      z-index: 115;
+      background-color: var(--beige);
+      color: var(--green-dark);
+      border-bottom: 2px solid var(--gold-mid);
+      box-shadow: 0 18px 40px rgba(8, 24, 22, 0.22);
+      padding: 0.5rem 1.25rem 1rem;
+    }
+
+    .mobile-nav.is-open {
+      display: block;
+    }
+
+    .mobile-nav__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .mobile-nav__item + .mobile-nav__item {
+      border-top: 1px solid rgba(143, 100, 32, 0.22);
+    }
+
+    .mobile-nav__link {
+      display: flex;
+      align-items: center;
+      min-height: 3rem;
+      padding: 0.65rem 0.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--green-dark);
+    }
+
+    /* No-JS fallback: clean inline links in solid beige bar */
+    html:not(.js) .menu-toggle {
+      display: none;
+    }
+
+    html:not(.js) .site-header {
+      height: auto;
+      padding: 0.65rem 0;
+    }
+
+    html:not(.js) .site-header__inner {
+      flex-wrap: wrap;
+    }
+
+    html:not(.js) .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.15rem;
+    }
+
+    /* ============================================================
+       1. HERO: MAHA FIRST (FULL SCREEN SKY PORTRAIT)
        ============================================================ */
     .hero {
       position: relative;
-      background:
-        radial-gradient(ellipse at 50% 18%, #FBF7EE 0%, var(--beige) 62%, #F4EBDA 100%);
-      padding: clamp(3.5rem, 8vw, 6.75rem) 0 clamp(3.5rem, 7.5vw, 6rem);
+      background-color: #080B0A;
+      color: #FBF7EE;
       overflow: hidden;
+      padding-top: var(--header-h);
     }
 
-    /* Slim vertical gold ribbon down the hero side */
-    .hero-ribbon {
+    /* Soft fade from black: active only with JS and normal motion */
+    .js .hero::after {
+      content: "";
       position: absolute;
-      top: 0;
+      inset: 0;
+      z-index: 6;
+      background-color: #080B0A;
+      pointer-events: none;
+      animation: heroVeil 1.5s var(--ease-out) forwards;
+    }
+
+    @keyframes heroVeil {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .hero__media {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: #080B0A;
+    }
+
+    .hero__picture {
+      display: block;
+      width: 100%;
+    }
+
+    .hero__img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform-origin: 28% 34%;
+    }
+
+    .js .hero__img {
+      animation: heroSettle 2.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes heroSettle {
+      0% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    /* Subtle bottom blend on phone only; face stays completely clear */
+    .hero__media::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
       bottom: 0;
-      left: clamp(0.625rem, 2.8vw, 2.75rem);
-      display: flex;
-      align-items: stretch;
-      gap: 4px;
+      height: 14%;
+      background: linear-gradient(180deg, rgba(8, 11, 10, 0) 0%, #080B0A 100%);
       pointer-events: none;
     }
 
-    .hero-ribbon__bar {
+    .hero__content {
       position: relative;
-      width: clamp(4px, 0.55vw, 7px);
-      background: var(--gold-v);
-      box-shadow:
-        inset 1px 0 0 rgba(255, 249, 228, 0.5),
-        inset -1px 0 0 rgba(102, 69, 17, 0.4);
-      overflow: hidden;
-    }
-
-    .hero-ribbon__line {
-      width: 1px;
-      background: var(--gold-v);
-      opacity: 0.85;
-    }
-
-    .hero__inner {
-      width: min(100% - 3.75rem, 52rem);
-      margin-inline: auto;
+      z-index: 2;
+      padding: 1.75rem 1.25rem 3.25rem;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    /* Concentric metallic gold seal ring */
-    .hero__seal-ring {
-      position: relative;
-      padding: 2px;
-      border-radius: 50%;
-      background: var(--gold-diag);
-      margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
-      box-shadow: 0 10px 28px rgba(15, 76, 69, 0.12);
+    .hero__panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .hero__seal-inner {
-      padding: clamp(0.5rem, 1.2vw, 0.75rem);
-      border-radius: 50%;
-      background-color: var(--beige);
-      border: 1px solid rgba(143, 100, 32, 0.35);
+    /* Signature Motion #1: thin gold circles behind the hero seal */
+    .hero__seal-wrap {
+      position: relative;
+      width: 4.5rem;
+      height: 4.5rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero__circles {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10.5rem;
+      height: 10.5rem;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .hero__circles circle {
+      fill: none;
+      stroke: #F6E3A6;
+      vector-effect: non-scaling-stroke;
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
     .hero__seal {
-      width: clamp(7.5rem, 15vw, 11rem);
-      height: auto;
+      position: relative;
+      z-index: 1;
+      width: 3.45rem;
+      height: 3.45rem;
     }
 
-    .hero__title {
-      font-size: clamp(2.15rem, 5.4vw, 4.4rem);
-      color: var(--green);
-      font-weight: 500;
-      letter-spacing: 0.015em;
-      max-width: 18ch;
+    .hero__org {
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
     }
 
     .hero__ar {
-      margin-top: 0.65rem;
-      font-size: clamp(1.6rem, 3.1vw, 2.5rem);
-      color: var(--gold-text);
-      font-weight: 400;
+      margin-top: 0.25rem;
+      font-size: 1.25rem;
+      color: var(--gold-light);
     }
 
-    .hero__divider {
-      margin: clamp(1.5rem, 3vw, 2.25rem) auto;
-      width: clamp(4.5rem, 10vw, 7rem);
+    .hero__title {
+      margin-top: 1.05rem;
+      font-size: clamp(2.1rem, 4.6vw, 3.8rem);
+      line-height: 1.1;
+      color: #FFFFFF;
+      max-width: 15ch;
+      font-weight: 500;
     }
 
-    .hero__lead {
-      font-size: clamp(1.2rem, 2.15vw, 1.65rem);
-      line-height: 1.5;
-      color: var(--ink);
-      max-width: 34ch;
-      font-weight: 400;
+    .hero__rule {
+      width: 4rem;
+      height: 1px;
+      margin: 1.45rem 0 1.25rem;
+      background: var(--gold-h);
     }
 
-    .hero__cta {
+    .hero__down {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      margin-top: clamp(2rem, 4vw, 2.75rem);
-      padding: 0.95rem 2.2rem;
-      background-color: var(--green);
-      color: var(--beige);
+      gap: 0.65rem;
+      min-height: 2.75rem;
       font-family: var(--font-sans);
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       text-decoration: none;
-      border: 1px solid var(--gold-mid);
-      box-shadow: inset 0 0 0 3px var(--green), inset 0 0 0 4px rgba(246, 227, 166, 0.38);
-      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      color: var(--beige);
+      padding: 0.35rem 0.25rem;
+      border-bottom: 1px solid rgba(246, 227, 166, 0.58);
+      transition: color 240ms ease, border-color 240ms ease;
     }
 
-    .hero__cta:hover {
-      background-color: var(--green-dark);
-      border-color: var(--gold-light);
-      box-shadow: inset 0 0 0 3px var(--green-dark), inset 0 0 0 4px rgba(246, 227, 166, 0.55);
+    .hero__down:hover {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold-light);
     }
 
-    .hero__status {
-      margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+    .hero__down svg {
+      width: 0.9rem;
+      height: 0.9rem;
+      transition: transform 280ms var(--ease-out);
+    }
+
+    .hero__down:hover svg {
+      transform: translateY(3px);
+    }
+
+    /* Aspect-locked full-width hero on tablet and desktop so Maha's face is never cropped or covered */
+    @media (min-width: 1180px) {
+      .hero {
+        padding-top: 0;
+        min-height: clamp(470px, 56vw, 640px);
+        display: flex;
+        align-items: stretch;
+      }
+
+      .hero__media {
+        position: absolute;
+        inset: 0;
+      }
+
+      .hero__picture,
+      .hero__img {
+        width: 100%;
+        height: 100%;
+      }
+
+      .hero__img {
+        object-fit: cover;
+        object-position: 0% 34%;
+      }
+
+      .hero__media::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          linear-gradient(180deg, rgba(8, 11, 10, 0.44) 0%, rgba(8, 11, 10, 0) 20%),
+          linear-gradient(90deg, rgba(8, 11, 10, 0) 42%, rgba(8, 11, 10, 0.72) 60%, rgba(8, 11, 10, 0.92) 82%);
+        pointer-events: none;
+      }
+
+      .hero__media::after {
+        display: none;
+      }
+
+      .hero__content {
+        width: 100%;
+        max-width: var(--container);
+        margin-inline: auto;
+        padding: calc(var(--header-h) + 2.5rem) 2rem 3.25rem;
+        align-items: flex-end;
+        justify-content: center;
+        text-align: left;
+      }
+
+      .hero__panel {
+        width: min(100%, 23.5rem);
+        align-items: flex-start;
+      }
+
+      .hero__seal-wrap {
+        width: 4.25rem;
+        height: 4.25rem;
+        margin-bottom: 1.35rem;
+      }
+
+      .hero__circles {
+        width: 11.25rem;
+        height: 11.25rem;
+      }
+
+      .hero__seal {
+        width: 3.5rem;
+        height: 3.5rem;
+      }
+
+      .hero__ar {
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .hero {
+        min-height: clamp(620px, min(100svh, 56vw), 900px);
+      }
+
+      .hero__panel {
+        width: min(100%, 30.5rem);
+      }
+
+      .hero__img {
+        object-position: 0% 30%;
+      }
+    }
+
+    /* ============================================================
+       2. PURPOSE
+       ============================================================ */
+    .purpose {
+      text-align: center;
+    }
+
+    .purpose__emblem {
+      width: 2.75rem;
+      height: 2.75rem;
+      margin: 0 auto 1.35rem;
+    }
+
+    .purpose__body {
+      margin: 1.75rem auto 0;
+      max-width: 44ch;
+      font-size: clamp(1.225rem, 2vw, 1.525rem);
+      line-height: 1.72;
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       3. MAHA (TEACHING PORTRAIT + BIOGRAPHY)
+       ============================================================ */
+    .maha__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2.25rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .maha__grid {
+        grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      }
+    }
+
+    .portrait-frame {
+      margin: 0;
+      max-width: 31rem;
+      width: 100%;
+      justify-self: center;
+      padding: 3px;
+      background: var(--gold-diag);
+      box-shadow: 0 20px 44px rgba(15, 76, 69, 0.14);
+    }
+
+    .portrait-frame__mat {
+      background-color: var(--beige);
+      padding: clamp(0.65rem, 1.5vw, 1rem);
+      border: 1px solid rgba(143, 100, 32, 0.3);
+    }
+
+    .portrait-frame__img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .portrait-frame__cap {
+      padding: 0.95rem 0.25rem 0.25rem;
+      text-align: center;
       font-family: var(--font-sans);
       font-size: 0.8125rem;
       font-weight: 600;
@@ -414,65 +866,284 @@
       color: var(--gold-text);
     }
 
+    .maha__copy .label {
+      margin-bottom: 0.65rem;
+    }
+
+    .maha__ar {
+      margin-top: 0.45rem;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      color: var(--gold-text);
+      text-align: left;
+    }
+
+    .maha__rule {
+      margin: 1.35rem 0 1.65rem;
+    }
+
+    .maha__bio p + p {
+      margin-top: 1.15rem;
+    }
+
     /* ============================================================
-       2. OUR STORY
+       4. HER OWN WORDS (QUOTE + GROWING CIRCLES #2)
        ============================================================ */
-    .story {
-      background-color: var(--beige-deep);
-      padding: clamp(4.25rem, 8.5vw, 7.5rem) 0;
-    }
-
-    .story__inner {
+    .quote-section {
+      position: relative;
+      padding: clamp(5.5rem, 11vw, 9.25rem) 0;
       text-align: center;
+      overflow: hidden;
     }
 
-    .story__mark {
-      width: 3rem;
-      height: auto;
-      margin: 0 auto 1.5rem;
+    .quote-circles {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(120vw, 68rem);
+      height: min(120vw, 68rem);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
     }
 
-    .story__heading {
+    .quote-circles circle {
+      fill: none;
+      stroke: #F6E3A6;
+      vector-effect: non-scaling-stroke;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .quote-section__inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-section__mark {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 5vw, 4.25rem);
+      line-height: 0.7;
+      color: var(--gold-light);
+      margin: 1.1rem 0 0.85rem;
+      opacity: 0.85;
+    }
+
+    .quote-section__text {
+      margin: 0 auto;
+      max-width: 24ch;
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.1vw, 3.35rem);
+      font-weight: 400;
+      line-height: 1.28;
+      color: #FBF7EE;
+    }
+
+    .quote-section__rule {
+      margin: 2rem auto 1.4rem;
+    }
+
+    .quote-section__cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    /* ============================================================
+       5. A LIFE IN TEACHING (TIMELINE WITH SCROLL-DRAWN GOLD LINE)
+       ============================================================ */
+    .timeline-wrap {
+      --tl-axis: 0.625rem;
+      position: relative;
+      max-width: 49rem;
+      margin-inline: auto;
+    }
+
+    .timeline-track,
+    .timeline-progress {
+      position: absolute;
+      top: 0.75rem;
+      bottom: 0.75rem;
+      left: var(--tl-axis);
+      width: 2px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .timeline-track {
+      background-color: rgba(143, 100, 32, 0.24);
+    }
+
+    .timeline-progress {
+      background: var(--gold-v);
+      transform-origin: top center;
+      transform: translateX(-50%) scaleY(1);
+    }
+
+    .js .timeline-progress {
+      transform: translateX(-50%) scaleY(var(--timeline-p, 0));
+    }
+
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .timeline__item {
+      position: relative;
+      padding-left: 2.35rem;
+      padding-bottom: clamp(1.85rem, 3.5vw, 2.5rem);
+    }
+
+    .timeline__item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline__node {
+      position: absolute;
+      left: var(--tl-axis);
+      top: 0.35rem;
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background-color: var(--beige);
+      border: 2px solid var(--gold-mid);
+      box-shadow: 0 0 0 4px var(--beige);
+      transition: background-color 350ms ease, border-color 350ms ease;
+    }
+
+    .timeline__item.is-active .timeline__node {
+      background-color: var(--gold-mid);
+      border-color: var(--gold-dark);
+    }
+
+    .timeline__date {
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline__text {
+      font-size: clamp(1.125rem, 1.55vw, 1.325rem);
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    @media (min-width: 768px) {
+      .timeline-wrap {
+        --tl-axis: 9.75rem;
+      }
+
+      .timeline-track,
+      .timeline-progress {
+        top: 0.85rem;
+        bottom: 1.15rem;
+      }
+
+      .timeline__item {
+        display: grid;
+        grid-template-columns: 8.25rem 3rem 1fr;
+        align-items: start;
+        padding-left: 0;
+      }
+
+      .timeline__date {
+        grid-column: 1;
+        text-align: right;
+        margin-bottom: 0;
+        padding-top: 0.38rem;
+      }
+
+      .timeline__node {
+        position: static;
+        transform: none;
+        grid-column: 2;
+        justify-self: center;
+        margin-top: 0.56rem;
+      }
+
+      .timeline__text {
+        grid-column: 3;
+      }
+    }
+
+    /* ============================================================
+       6. HASSAN (DIGNIFIED COTTON SEAL TRIBUTE, NO PHOTO)
+       ============================================================ */
+    .hassan__card {
+      position: relative;
+      max-width: 50rem;
+      margin-inline: auto;
+      text-align: center;
+      padding: clamp(2.5rem, 5.5vw, 4.25rem) clamp(1.5rem, 5vw, 4rem);
+      border: 1px solid rgba(246, 227, 166, 0.36);
+      background: linear-gradient(180deg, rgba(10, 51, 47, 0.45) 0%, rgba(10, 51, 47, 0.74) 100%);
+    }
+
+    .hassan__card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(246, 227, 166, 0.16);
+      pointer-events: none;
+    }
+
+    .hassan__seal-ring {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 50%;
+      background: var(--gold-diag);
       margin-bottom: 1.5rem;
     }
 
-    .story__rule {
-      margin: 0 auto clamp(1.75rem, 3.5vw, 2.5rem);
+    .hassan__seal-inner {
+      padding: 0.65rem;
+      border-radius: 50%;
+      background-color: var(--green-dark);
     }
 
-    .story__body {
-      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-      line-height: 1.68;
-      color: var(--ink);
-      max-width: 36ch;
+    .hassan__seal {
+      width: clamp(4.75rem, 8vw, 6.25rem);
+      height: clamp(4.75rem, 8vw, 6.25rem);
+    }
+
+    .hassan__ar {
+      margin-top: 0.45rem;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      color: var(--gold-light);
+    }
+
+    .hassan__rule {
+      margin: 1.45rem auto 1.65rem;
+    }
+
+    .hassan__body {
+      max-width: 42ch;
       margin-inline: auto;
-      font-weight: 400;
+      font-size: clamp(1.1875rem, 1.8vw, 1.4rem);
+      line-height: 1.72;
+      color: var(--beige);
     }
 
     /* ============================================================
-       3. TWO SCHOLARSHIPS
+       7. THE TWO SCHOLARSHIPS
        ============================================================ */
-    .scholarships {
-      background-color: var(--beige);
-      padding: clamp(4.25rem, 8.5vw, 7.5rem) 0;
-    }
-
-    .section-head {
-      text-align: center;
-      margin-bottom: clamp(2.5rem, 5vw, 4rem);
-    }
-
-    .section-head__rule {
-      margin: 1.25rem auto 0;
-    }
-
     .scholarship-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: clamp(1.75rem, 3vw, 2.5rem);
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 820px) {
       .scholarship-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -481,8 +1152,8 @@
     .folio {
       position: relative;
       background-color: var(--beige-deep);
-      border: 1px solid rgba(196, 154, 69, 0.72);
-      padding: clamp(2.25rem, 4.2vw, 3.5rem) clamp(1.5rem, 3.5vw, 3rem);
+      border: 1px solid rgba(196, 154, 69, 0.65);
+      padding: clamp(2.4rem, 4.2vw, 3.5rem) clamp(1.5rem, 3.4vw, 3rem);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -494,61 +1165,23 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 5px;
+      height: 4px;
       background: var(--gold-h);
-      overflow: hidden;
     }
 
     .folio::after {
       content: "";
       position: absolute;
       inset: 10px;
-      border: 1px solid rgba(143, 100, 32, 0.28);
+      border: 1px solid rgba(143, 100, 32, 0.24);
       pointer-events: none;
-    }
-
-    /* Gold corner lines */
-    .folio__corner {
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .folio__corner--tl {
-      top: 10px;
-      left: 10px;
-      border-top: 2px solid var(--gold-mid);
-      border-left: 2px solid var(--gold-mid);
-    }
-
-    .folio__corner--tr {
-      top: 10px;
-      right: 10px;
-      border-top: 2px solid var(--gold-mid);
-      border-right: 2px solid var(--gold-mid);
-    }
-
-    .folio__corner--bl {
-      bottom: 10px;
-      left: 10px;
-      border-bottom: 2px solid var(--gold-mid);
-      border-left: 2px solid var(--gold-mid);
-    }
-
-    .folio__corner--br {
-      bottom: 10px;
-      right: 10px;
-      border-bottom: 2px solid var(--gold-mid);
-      border-right: 2px solid var(--gold-mid);
     }
 
     .folio__seal-ring {
       padding: 2px;
       border-radius: 50%;
       background: var(--gold-diag);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
     }
 
     .folio__seal-inner {
@@ -558,57 +1191,276 @@
     }
 
     .folio__seal {
-      width: clamp(5rem, 8vw, 6.5rem);
-      height: auto;
+      width: clamp(4.75rem, 7.5vw, 6rem);
+      height: clamp(4.75rem, 7.5vw, 6rem);
     }
 
     .folio__field {
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
 
     .folio__title {
-      font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+      font-size: clamp(1.55rem, 2.4vw, 2.1rem);
       color: var(--green);
-      line-height: 1.18;
-      max-width: 18ch;
+      line-height: 1.2;
+      max-width: 19ch;
     }
 
     .folio__ar {
-      margin-top: 0.65rem;
-      font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+      margin-top: 0.55rem;
+      font-size: clamp(1.25rem, 1.8vw, 1.55rem);
       color: var(--gold-text);
     }
 
     .folio__rule {
       width: 100%;
-      max-width: 24rem;
+      max-width: 20rem;
       height: 1px;
-      margin: 1.5rem auto;
+      margin: 1.45rem auto;
       background: var(--gold-h);
     }
 
     .folio__desc {
+      max-width: 36ch;
       color: var(--ink);
-      font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
-      line-height: 1.72;
-      max-width: 34ch;
+      line-height: 1.7;
+    }
+
+    .folio__points {
+      list-style: none;
+      margin: 1.5rem 0 0;
+      padding: 1.35rem 0 0;
+      width: 100%;
+      max-width: 26rem;
+      border-top: 1px solid rgba(143, 100, 32, 0.25);
       text-align: left;
     }
 
+    .folio__points li {
+      position: relative;
+      padding-left: 1.15rem;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .folio__points li + li {
+      margin-top: 0.55rem;
+    }
+
+    .folio__points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--gold-mid);
+    }
+
     /* ============================================================
-       4. CERTIFICATE SHOWCASE (DARK GREEN STAGE)
+       8. ONE TEACHER, EVERY YEAR (WIDENING CIRCLES #3 + PHONE LIST)
        ============================================================ */
-    .bg-green {
+    .cycle-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cycle-ambient {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .cycle-ambient {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: min(115vw, 76rem);
+        height: min(115vw, 76rem);
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+
+      .cycle-ambient circle {
+        fill: none;
+        stroke: #8F6420;
+        vector-effect: non-scaling-stroke;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+    }
+
+    .cycle-section__inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cycle-stage-wrap {
+      position: relative;
+    }
+
+    .cycle-axis {
+      display: none;
+    }
+
+    .cycle-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    /* Simple vertical list on phone */
+    .cycle-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 3.1rem 1fr;
+      gap: 1.15rem;
+      align-items: start;
+      padding-bottom: 2rem;
+    }
+
+    .cycle-step:last-child {
+      padding-bottom: 0;
+    }
+
+    .cycle-step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 3.1rem;
+      bottom: 0;
+      left: 1.55rem;
+      width: 1.5px;
+      transform: translateX(-50%);
+      background: var(--gold-v);
+      opacity: 0.72;
+    }
+
+    .cycle-step__glyph {
+      position: relative;
+      width: 3.1rem;
+      height: 3.1rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .cycle-step__rings {
+      display: none;
+    }
+
+    .cycle-step__num {
+      position: relative;
+      z-index: 1;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
       background-color: var(--green);
-      background-image: var(--star-pattern);
       color: var(--beige);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1.5px solid var(--gold-mid);
     }
 
-    .certificate-section {
-      padding: clamp(4.25rem, 8.5vw, 7.5rem) 0;
+    .cycle-step__title {
+      font-size: clamp(1.45rem, 2vw, 1.75rem);
+      color: var(--green);
+      margin-bottom: 0.35rem;
     }
 
-    /* Two button switch */
+    .cycle-step__text {
+      color: var(--ink);
+      line-height: 1.62;
+    }
+
+    /* Widening concentric gold circles on tablet and laptop */
+    @media (min-width: 768px) {
+      .cycle-stage-wrap {
+        --glyph-size: clamp(6rem, 11vw, 8.25rem);
+      }
+
+      .cycle-axis {
+        display: block;
+        position: absolute;
+        top: calc(var(--glyph-size) / 2);
+        left: 12.5%;
+        right: 12.5%;
+        height: 1px;
+        background: var(--gold-h);
+        opacity: 0.45;
+        pointer-events: none;
+      }
+
+      .cycle-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(1rem, 2.2vw, 2.25rem);
+        align-items: start;
+      }
+
+      .cycle-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.15rem;
+        padding-bottom: 0;
+      }
+
+      .cycle-step:not(:last-child)::before {
+        display: none;
+      }
+
+      .cycle-step__glyph {
+        width: var(--glyph-size);
+        height: var(--glyph-size);
+      }
+
+      .cycle-step__rings {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      .cycle-step__rings circle {
+        fill: none;
+        stroke: #8F6420;
+        vector-effect: non-scaling-stroke;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .cycle-step__text {
+        max-width: 22ch;
+        margin-inline: auto;
+      }
+    }
+
+    .cycle-note {
+      margin: clamp(2.5rem, 5vw, 3.75rem) auto 0;
+      max-width: 44rem;
+      text-align: center;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(143, 100, 32, 0.3);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       9. SAMPLE CERTIFICATE WITH WORKING SWITCH
+       ============================================================ */
     .cert-switch {
       display: flex;
       flex-direction: column;
@@ -630,7 +1482,8 @@
     .cert-switch__btn {
       appearance: none;
       cursor: pointer;
-      padding: 0.9rem 1.45rem;
+      min-height: 2.85rem;
+      padding: 0.85rem 1.45rem;
       background-color: var(--green-dark);
       color: var(--beige);
       border: 1px solid rgba(246, 227, 166, 0.55);
@@ -641,7 +1494,7 @@
       text-transform: uppercase;
       text-align: center;
       line-height: 1.4;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
     }
 
     .cert-switch__btn:hover {
@@ -656,7 +1509,6 @@
       box-shadow: inset 0 -3px 0 var(--gold-mid);
     }
 
-    /* 3D tilt stage */
     .cert-stage {
       max-width: 50rem;
       margin-inline: auto;
@@ -668,17 +1520,15 @@
       padding: 4px;
       background: var(--gold-diag);
       box-shadow:
-        0 26px 60px rgba(4, 20, 18, 0.48),
-        0 6px 18px rgba(4, 20, 18, 0.32);
-      transform-style: preserve-3d;
-      transition: transform 0.25s ease-out;
-      will-change: transform;
+        0 26px 60px rgba(4, 20, 18, 0.45),
+        0 6px 18px rgba(4, 20, 18, 0.28);
+      transition: transform 280ms ease-out;
     }
 
     .cert-paper {
       position: relative;
       background:
-        radial-gradient(ellipse at var(--glare-x, 50%) var(--glare-y, 28%), rgba(255, 252, 240, 0.85) 0%, transparent 55%),
+        radial-gradient(ellipse at var(--glare-x, 50%) var(--glare-y, 28%), rgba(255, 252, 240, 0.72) 0%, transparent 55%),
         radial-gradient(ellipse at 50% 35%, #FBF7EE 0%, var(--beige) 60%, var(--beige-deep) 100%);
       color: var(--ink);
       padding: clamp(0.8rem, 2.2vw, 1.4rem);
@@ -691,18 +1541,11 @@
 
     .cert-frame-inner {
       position: relative;
-      border: 1px solid rgba(143, 100, 32, 0.78);
-      padding: clamp(3.85rem, 5.8vw, 4.15rem) clamp(1.15rem, 4.5vw, 3.75rem) clamp(2.25rem, 4.5vw, 3.25rem);
+      border: 1px solid rgba(143, 100, 32, 0.75);
+      padding: clamp(4.25rem, 6vw, 4.6rem) clamp(1.15rem, 4.5vw, 3.75rem) clamp(2.25rem, 4.5vw, 3.25rem);
       text-align: center;
     }
 
-    @media (min-width: 540px) {
-      .cert-frame-inner {
-        padding-top: clamp(3.15rem, 5.2vw, 4rem);
-      }
-    }
-
-    /* Corner stars nestled inside the multi line gold frame */
     .cert-star {
       position: absolute;
       width: 18px;
@@ -724,23 +1567,29 @@
       display: block;
     }
 
-    /* Diagonal pale SAMPLE stamp in top-right corner */
     .cert-sample {
       position: absolute;
-      top: clamp(2.1rem, 3.2vw, 2.5rem);
-      right: clamp(1.55rem, 3.2vw, 2.5rem);
-      transform: rotate(-18deg);
+      top: 1.55rem;
+      right: 1.85rem;
+      transform: rotate(-14deg);
       font-family: var(--font-sans);
-      font-size: clamp(0.625rem, 0.95vw, 0.75rem);
+      font-size: 0.8125rem;
       font-weight: 600;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(122, 85, 22, 0.34);
-      padding: 0.18rem 0.42rem;
-      border-top: 1px solid rgba(122, 85, 22, 0.28);
-      border-bottom: 1px solid rgba(122, 85, 22, 0.28);
+      color: rgba(122, 85, 22, 0.45);
+      padding: 0.16rem 0.42rem;
+      border-top: 1px solid rgba(122, 85, 22, 0.36);
+      border-bottom: 1px solid rgba(122, 85, 22, 0.36);
       pointer-events: none;
       user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .cert-sample {
+        top: 2.2rem;
+        right: 2.5rem;
+      }
     }
 
     .cert-org {
@@ -763,7 +1612,7 @@
       padding: 2px;
       border-radius: 50%;
       background: var(--gold-diag);
-      margin: clamp(1rem, 2.4vw, 1.6rem) auto clamp(1rem, 2.2vw, 1.5rem);
+      margin: clamp(1rem, 2.4vw, 1.55rem) auto clamp(1rem, 2.2vw, 1.45rem);
     }
 
     .cert-seal-inner {
@@ -773,22 +1622,22 @@
     }
 
     .cert-seal {
-      width: clamp(4.75rem, 9vw, 6.5rem);
-      height: auto;
-      transition: opacity 0.2s ease;
+      width: clamp(4.75rem, 8.5vw, 6.25rem);
+      height: clamp(4.75rem, 8.5vw, 6.25rem);
+      transition: opacity 200ms ease;
     }
 
     .cert-heading {
-      font-size: clamp(1.85rem, 4vw, 3.1rem);
+      font-size: clamp(1.85rem, 4vw, 3rem);
       color: var(--green);
       font-weight: 500;
       letter-spacing: 0.03em;
     }
 
     .cert-rule {
-      width: clamp(5rem, 12vw, 8.5rem);
+      width: clamp(5rem, 12vw, 8rem);
       height: 2px;
-      margin: 1rem auto clamp(1.4rem, 3vw, 2rem);
+      margin: 1rem auto clamp(1.35rem, 2.8vw, 1.9rem);
       background: var(--gold-h);
     }
 
@@ -802,7 +1651,7 @@
     }
 
     .cert-name-slot {
-      margin: clamp(2rem, 4.5vw, 3.1rem) auto clamp(1.5rem, 3vw, 2.25rem);
+      margin: clamp(1.85rem, 4vw, 2.85rem) auto clamp(1.4rem, 2.8vw, 2.1rem);
       max-width: 22rem;
     }
 
@@ -823,11 +1672,11 @@
     }
 
     .cert-dynamic {
-      transition: opacity 0.2s ease;
+      transition: opacity 200ms ease;
     }
 
     .cert-scholarship {
-      font-size: clamp(1.3rem, 2.4vw, 1.95rem);
+      font-size: clamp(1.3rem, 2.4vw, 1.9rem);
       color: var(--ink);
       font-weight: 500;
       line-height: 1.25;
@@ -850,7 +1699,7 @@
     }
 
     .cert-signature {
-      margin: clamp(2.1rem, 4.5vw, 3.25rem) auto 0;
+      margin: clamp(2rem, 4vw, 3rem) auto 0;
       max-width: 13.5rem;
     }
 
@@ -871,233 +1720,35 @@
     }
 
     .is-fading {
-      opacity: 0.2;
+      opacity: 0.18;
     }
 
     /* ============================================================
-       5. HOW IT WILL WORK (4 STEPS ON A GOLD LINE)
+       10. HELP US BEGIN & FOOTER
        ============================================================ */
-    .process {
-      background-color: var(--beige);
-      padding: clamp(4.25rem, 8.5vw, 7.5rem) 0;
-    }
-
-    .steps-wrap {
-      position: relative;
-      margin-top: clamp(2.5rem, 5vw, 4rem);
-    }
-
-    .steps-track {
-      display: none;
-    }
-
-    .steps {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-
-    .step {
-      position: relative;
-      display: grid;
-      grid-template-columns: 2.85rem 1fr;
-      gap: 1.25rem;
-      align-items: start;
-      padding-bottom: 2.25rem;
-    }
-
-    .step:last-child {
-      padding-bottom: 0;
-    }
-
-    /* Exact mobile vertical gold line connecting step to step */
-    .step:not(:last-child)::before {
-      content: "";
-      position: absolute;
-      top: 2.85rem;
-      bottom: 0;
-      left: 1.375rem;
-      width: 3px;
-      background: var(--gold-v);
-      pointer-events: none;
-    }
-
-    .step__num {
-      position: relative;
-      z-index: 1;
-      width: 2.85rem;
-      height: 2.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--green);
-      color: var(--beige);
-      font-family: var(--font-serif);
-      font-size: 1.3rem;
-      font-weight: 600;
-      border: 2px solid var(--gold-mid);
-      box-shadow: 0 0 0 4px var(--beige);
-    }
-
-    .step__body {
-      padding-top: 0.2rem;
-    }
-
-    .step__title {
-      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
-      color: var(--green);
-      margin-bottom: 0.45rem;
-    }
-
-    .step__text {
-      color: var(--ink);
-      font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
-      line-height: 1.65;
-    }
-
-    @media (min-width: 768px) {
-      .steps-track {
-        display: block;
-        position: absolute;
-        top: 1.375rem;
-        left: 12.5%;
-        right: 12.5%;
-        height: 3px;
-        background: var(--gold-h);
-        overflow: hidden;
-        pointer-events: none;
-      }
-
-      .steps {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: clamp(1.25rem, 2.6vw, 2.5rem);
-      }
-
-      .step {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 1.35rem;
-        padding-bottom: 0;
-      }
-
-      .step:not(:last-child)::before {
-        display: none;
-      }
-
-      .step__body {
-        padding-top: 0;
-      }
-    }
-
-    /* ============================================================
-       6. DARK GREEN BAND: WHAT SUPPORT COULD FUND
-       ============================================================ */
-    .support {
-      padding: clamp(4.25rem, 8.5vw, 7.25rem) 0;
-    }
-
-    .support-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-
-    .support-item {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 2rem 1.25rem;
-      border-top: 1px solid rgba(246, 227, 166, 0.35);
-    }
-
-    .support-item:first-child {
-      border-top: none;
-      padding-top: 0.5rem;
-    }
-
-    .support-item:last-child {
-      padding-bottom: 0.5rem;
-    }
-
-    .support-item__seal {
-      width: 4.25rem;
-      height: auto;
-      margin-bottom: 1.25rem;
-    }
-
-    .support-item__text {
-      font-family: var(--font-serif);
-      font-size: clamp(1.4rem, 2.1vw, 1.8rem);
-      line-height: 1.32;
-      color: var(--beige);
-      max-width: 19ch;
-      font-weight: 400;
-    }
-
-    @media (min-width: 768px) {
-      .support-list {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .support-item {
-        border-top: none;
-        border-left: 1px solid rgba(246, 227, 166, 0.35);
-        padding: 1rem clamp(1.25rem, 2.5vw, 2.25rem);
-      }
-
-      .support-item:first-child {
-        border-left: none;
-        padding-top: 1rem;
-      }
-
-      .support-item:last-child {
-        padding-bottom: 1rem;
-      }
-    }
-
-    /* ============================================================
-       7. HELP US BEGIN
-       ============================================================ */
-    .begin {
-      background-color: var(--beige-deep);
-      padding: clamp(4.25rem, 8.5vw, 7.25rem) 0;
-    }
-
     .begin__box {
-      position: relative;
       text-align: center;
       padding: clamp(2.25rem, 5vw, 3.75rem) clamp(1.25rem, 4vw, 3.5rem);
       border-top: 1px solid rgba(143, 100, 32, 0.48);
       border-bottom: 1px solid rgba(143, 100, 32, 0.48);
     }
 
-    .begin__heading {
-      margin-bottom: 1.25rem;
+    .begin__box .label {
+      margin-bottom: 0.7rem;
     }
 
     .begin__rule {
-      margin: 0 auto 1.75rem;
+      margin: 1.25rem auto 1.75rem;
     }
 
     .begin__text {
-      font-size: clamp(1.2rem, 2vw, 1.55rem);
-      line-height: 1.7;
+      font-size: clamp(1.1875rem, 1.9vw, 1.45rem);
+      line-height: 1.72;
       color: var(--ink);
-      max-width: 38ch;
+      max-width: 42ch;
       margin-inline: auto;
     }
 
-    /* ============================================================
-       8. FOOTER
-       ============================================================ */
     .site-footer {
       background-color: var(--green-dark);
       background-image: var(--star-pattern);
@@ -1113,22 +1764,22 @@
     }
 
     .site-footer__seal {
-      width: 5.25rem;
-      height: auto;
+      width: 4.75rem;
+      height: 4.75rem;
       margin-bottom: 1.35rem;
     }
 
     .site-footer__name {
       font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      font-size: clamp(1.5rem, 2.4vw, 1.95rem);
       color: var(--beige);
       font-weight: 500;
       letter-spacing: 0.02em;
     }
 
     .site-footer__ar {
-      margin-top: 0.35rem;
-      font-size: clamp(1.35rem, 2vw, 1.7rem);
+      margin-top: 0.3rem;
+      font-size: clamp(1.3rem, 2vw, 1.65rem);
       color: var(--gold-light);
     }
 
@@ -1139,12 +1790,14 @@
       background: var(--gold-h);
     }
 
-    .site-footer__note {
+    .site-footer__status {
       font-family: var(--font-sans);
       font-size: 0.875rem;
-      letter-spacing: 0.05em;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       line-height: 1.65;
-      color: var(--beige);
+      color: var(--gold-light);
       max-width: 46ch;
     }
 
@@ -1154,182 +1807,310 @@
         scroll-behavior: auto;
       }
 
-      .gold-band__core::after,
-      .hero-ribbon__bar::after,
-      .steps-track::after,
-      .gold-rule::after,
-      .folio__bar::after {
-        animation: none;
+      .js .hero::after {
         display: none;
+        animation: none;
       }
 
+      .js .hero__img {
+        animation: none;
+        transform: none;
+      }
+
+      .js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .js .timeline-progress {
+        transform: translateX(-50%) scaleY(1);
+      }
+
+      .site-header,
+      .site-brand__seal,
+      .site-nav__link::after,
+      .hero__down,
+      .hero__down svg,
       .cert-outer,
       .cert-seal,
       .cert-dynamic,
-      .hero__cta,
       .cert-switch__btn {
         transition: none;
       }
     }
   
-    .folio__desc { font-size: 1.2rem; line-height: 1.6; max-width: 32ch; margin-left: auto; margin-right: auto; text-align: center; }
-    .step__text { font-size: 1.12rem; line-height: 1.5; }
-    .legacy{background:var(--green-dark);color:var(--beige);padding:clamp(3.5rem,8vw,6.5rem) 1.5rem}
-    .legacy__in{max-width:68rem;margin:0 auto;display:grid;gap:2.75rem;align-items:center}
-    .legacy__frame{position:relative;margin:0;padding:3px;background:var(--gold-diag);max-width:34rem;width:100%;justify-self:center}
-    .legacy__frame>div{background:var(--green-dark);padding:12px}
-    .legacy__frame img{display:block;width:100%;height:auto}
-    .legacy__frame figcaption{font-family:var(--font-sans);font-size:.95rem;letter-spacing:.04em;color:var(--gold-light);text-align:center;padding:14px 4px 4px}
-    .legacy h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.08;margin:0 0 1.3rem;color:var(--beige)}
-    .legacy .ar{font-size:1.9rem;color:var(--gold-light);margin:0 0 1.4rem;text-align:left}
-    .legacy p.t{font-family:var(--font-serif);font-size:clamp(1.25rem,2vw,1.45rem);line-height:1.55;margin:0 0 1.1rem}
-    .legacy p.b{font-family:var(--font-serif);font-size:clamp(1.5rem,2.6vw,1.9rem);line-height:1.3;color:var(--gold-light);border-left:3px solid var(--gold-mid);padding-left:1.1rem;margin:1.6rem 0 0}
-    @media(min-width:900px){.legacy__in{grid-template-columns:1fr 1fr}}
-
-    .tribute{position:relative;background:#0b0e0d;color:#fff;overflow:hidden;margin:0}
-    .tribute img{display:block;width:100%;height:auto}
-    .tribute__t{padding:0 1.5rem 3rem;margin-top:-5.5rem;position:relative;text-align:center}
-    .tribute__t:before{content:"";position:absolute;left:0;right:0;top:-5rem;height:10.5rem;background:linear-gradient(180deg,rgba(11,14,13,0),#0b0e0d);z-index:0}
-    .tribute__t>*{position:relative}
-    .tribute h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(2.3rem,4.4vw,4.2rem);line-height:1.1;margin:0;color:#fff}
-    .tribute .ar{color:var(--gold-light);font-size:clamp(1.8rem,2.6vw,2.5rem);margin:1rem 0 0}
-    .tribute .n{font-family:var(--font-sans);letter-spacing:.06em;font-size:1.05rem;color:var(--gold-light);margin:1.3rem 0 0}
-    @media(min-width:768px){
-      .tribute img{height:clamp(440px,52vw,860px);object-fit:cover;object-position:0 40%}
-      .tribute:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,13,0) 42%,rgba(11,14,13,.72) 64%,rgba(11,14,13,.86))}
-      .tribute__t{position:absolute;z-index:1;right:0;top:0;bottom:0;width:44%;margin:0;padding:0 5vw 0 1rem;display:flex;flex-direction:column;justify-content:center;text-align:left}
-      .tribute__t:before{display:none}.tribute .ar{text-align:left}
-    }
+    h1,h2,h3{font-family:var(--font-legacy)!important;font-weight:400!important;letter-spacing:.02em;text-wrap:balance}
+  
+    .folio ul li,.folio ul li *,.cycle-note{font-family:var(--font-serif)!important;font-size:1.08rem!important;letter-spacing:0!important}
+    @media(max-width:480px){.site-brand__name{font-size:.8rem!important;letter-spacing:.01em!important}}
+    main ul li{font-size:1.06rem!important;letter-spacing:0!important;line-height:1.5}
+    [class*="brand"],[class*="brand"] *:not(.ar),.site-footer__name{font-family:var(--font-legacy)!important;letter-spacing:.03em}
+    .site-footer__by{font-family:var(--font-serif);font-style:italic;font-size:1.2rem;line-height:1.5;color:#F8F3E8;max-width:30rem;margin:0 auto 1.4rem;text-align:center}
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <div class="top-trim" aria-hidden="true"></div>
+  <header class="site-header" id="site-header">
+    <div class="wrap site-header__inner">
+      <a class="site-brand" href="#top" aria-label="Abd El Latif Foundation, return to top">
+        <span class="site-brand__seals" aria-hidden="true">
+          <img class="site-brand__seal site-brand__seal--light" src="logo/mark2_white.svg" alt="" width="400" height="400">
+          <img class="site-brand__seal site-brand__seal--dark" src="logo/mark2.svg" alt="" width="400" height="400">
+        </span>
+        <span class="site-brand__name">Abd El Latif Foundation</span>
+      </a>
 
-  <header class="hero">
-    <div class="hero-ribbon" aria-hidden="true">
-      <div class="hero-ribbon__bar"></div>
-      <div class="hero-ribbon__line"></div>
-    </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="site-nav__link" href="#maha">Maha</a>
+        <a class="site-nav__link" href="#hassan">Dr Hassan</a>
+        <a class="site-nav__link" href="#scholarships">Scholarships</a>
+        <a class="site-nav__link" href="#how-it-works">How it works</a>
+      </nav>
 
-    <div class="hero__inner">
-      <div class="hero__seal-ring">
-        <div class="hero__seal-inner">
-          <img
-            class="hero__seal"
-            src="logo/mark2.svg"
-            alt="Abd El Latif Foundation green and gold star seal"
-            width="400"
-            height="400"
-          >
-        </div>
-      </div>
-
-      <h1 class="hero__title">Abd El Latif Foundation</h1>
-      <p class="ar hero__ar" lang="ar" dir="rtl">مؤسسة عبد اللطيف</p>
-
-      <div class="gold-rule gold-rule--center hero__divider" aria-hidden="true"></div>
-
-      <p class="hero__lead">One teacher every year. A whole community lifted.</p>
-
-      <a class="hero__cta" href="#scholarships">See the scholarships</a>
-
-      <p class="hero__status">In formation. Not yet a registered charity.</p>
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+        <span id="menu-toggle-label">Menu</span>
+      </button>
     </div>
   </header>
 
-  <main id="main-content">
-    <div class="gold-band gold-band--hero-story" aria-hidden="true">
-      <div class="gold-band__top"></div>
-      <div class="gold-band__core"></div>
-      <div class="gold-band__bottom"></div>
-    </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <ul class="mobile-nav__list">
+      <li class="mobile-nav__item"><a class="mobile-nav__link" href="#maha">Maha</a></li>
+      <li class="mobile-nav__item"><a class="mobile-nav__link" href="#hassan">Dr Hassan</a></li>
+      <li class="mobile-nav__item"><a class="mobile-nav__link" href="#scholarships">Scholarships</a></li>
+      <li class="mobile-nav__item"><a class="mobile-nav__link" href="#how-it-works">How it works</a></li>
+    </ul>
+  </nav>
 
-    <!-- 2. OUR STORY -->
-    <section class="story" aria-labelledby="story-heading">
-      <div class="wrap-narrow story__inner">
+  <main id="main-content">
+    <!-- 1. HERO: MAHA FIRST -->
+    <section class="hero" id="top" aria-labelledby="hero-heading" data-circles="hero">
+      <div class="hero__media">
+        <picture class="hero__picture">
+          <source media="(max-width: 599px)" srcset="maha_banner_phone.jpg" width="1000" height="1026">
+          <img
+            class="hero__img"
+            src="maha_banner.jpg"
+            width="2200"
+            height="1203"
+            fetchpriority="high"
+            decoding="async"
+            alt="Black and white portrait of Maha Hassan Abd El Latif looking upwards towards the sky"
+          >
+        </picture>
+      </div>
+
+      <div class="hero__content">
+        <div class="hero__panel">
+          <div class="hero__seal-wrap">
+            <svg class="hero__circles" viewBox="0 0 220 220" aria-hidden="true">
+              <circle cx="110" cy="110" r="44" stroke-width="0.85" stroke-opacity="0.38" data-circle-ring="1"></circle>
+              <circle cx="110" cy="110" r="68" stroke-width="0.75" stroke-opacity="0.24" data-circle-ring="2"></circle>
+              <circle cx="110" cy="110" r="94" stroke-width="0.7" stroke-opacity="0.13" data-circle-ring="3"></circle>
+            </svg>
+            <img
+              class="hero__seal"
+              src="logo/mark2_white.svg"
+              alt="Abd El Latif Foundation star seal"
+              width="400"
+              height="400"
+            >
+          </div>
+
+          <p class="hero__org">Abd El Latif Foundation</p>
+          <p class="ar hero__ar" lang="ar" dir="rtl">مؤسسة عبد اللطيف</p>
+          <h1 id="hero-heading" class="hero__title">A life devoted to teaching. A legacy entrusted to us.</h1>
+          <div class="hero__rule" aria-hidden="true"></div>
+          <a class="hero__down" href="#purpose">
+            <span>Read her story</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.5v10.5M3.75 9.25 8 13.5l4.25-4.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-seam" aria-hidden="true"></div>
+
+    <!-- 2. PURPOSE -->
+    <section class="section bg-beige purpose" id="purpose" aria-labelledby="purpose-heading">
+      <div class="wrap-narrow reveal">
         <img
-          class="story__mark"
+          class="purpose__emblem"
           src="logo/mark1.svg"
           alt="Abd El Latif Foundation cotton and open book emblem"
           width="400"
           height="400"
+          loading="lazy"
+          decoding="async"
         >
-        <h2 id="story-heading" class="story__heading">Our story</h2>
-        <div class="gold-rule gold-rule--center story__rule" aria-hidden="true"></div>
-        <p class="story__body">
-          The Abd El Latif Foundation is being created in England to continue the legacy of Hassan Abd El Latif and his daughter Maha, and what they gave to the world and the wider community. He gave his work to cotton science. She gave hers to teachers.
-        </p>
+        <p class="label">Our Purpose</p>
+        <h2 id="purpose-heading">A father, a daughter, and a shared devotion</h2>
+        <div class="gold-rule gold-rule--center section-head__rule" aria-hidden="true"></div>
+        <p class="purpose__body">The Abd El Latif Foundation is being established in England by the son and daughter of Maha Hassan Abd El Latif, to continue her legacy and that of her father, Dr Hassan Abd El Latif. He was a scientist who devoted his work to Egyptian cotton. She devoted her life to teachers. We cannot repay what they gave to the world. We can only carry it forward with care, one scholar at a time.</p>
       </div>
     </section>
 
-    <div class="gold-band gold-band--story-schol" aria-hidden="true">
-      <div class="gold-band__top"></div>
-      <div class="gold-band__core"></div>
-      <div class="gold-band__bottom"></div>
-    </div>
+    <div class="section-seam section-seam--deep" aria-hidden="true"></div>
 
-    <!-- TRIBUTE BANNER -->
-    <section class="tribute" aria-labelledby="tribute-heading">
-      <picture><source media="(max-width:767px)" srcset="maha_banner_phone.jpg"><img src="maha_banner.jpg" width="2200" height="1203" alt="Black and white portrait of Maha Hassan Abd El Latif smiling and looking up towards the sky"></picture>
-      <div class="tribute__t"><h2 id="tribute-heading">She gave her life to teachers.<br>Her work goes on.</h2><p class="ar" lang="ar" dir="rtl">مها حسن عبد اللطيف</p><p class="n">Maha Hassan Abd El Latif</p></div>
+    <!-- 3. MAHA -->
+    <section class="section bg-beige-deep maha" id="maha" aria-labelledby="maha-heading">
+      <div class="wrap maha__grid">
+        <figure class="portrait-frame reveal">
+          <div class="portrait-frame__mat">
+            <img
+              class="portrait-frame__img"
+              src="maha.jpg"
+              width="1200"
+              height="1181"
+              loading="lazy"
+              decoding="async"
+              alt="Black and white photograph of Maha Hassan Abd El Latif teaching with her hands open"
+            >
+            <figcaption class="portrait-frame__cap">Maha Hassan Abd El Latif</figcaption>
+          </div>
+        </figure>
+
+        <div class="maha__copy reveal">
+          <p class="label">Teacher of Teachers</p>
+          <h2 id="maha-heading">Maha Hassan Abd El Latif</h2>
+          <p class="ar maha__ar" lang="ar" dir="rtl">مها حسن عبد اللطيف</p>
+          <div class="gold-rule maha__rule" aria-hidden="true"></div>
+          <div class="maha__bio">
+            <p>Maha Hassan Abd El Latif, known in her profession as Maha Hassan, was a teacher trainer and educational consultant in Cairo. For more than thirty years, teaching was her calling.</p>
+            <p>She was Head of the English Department at the Arab Academy for Training Technology, and the founder of Maha ESL Community, later Teaching ESL Hub: a place where teachers learned from her, and from one another.</p>
+            <p>She spoke at international conferences, among them IATEFL in Glasgow, and wrote for teachers around the world. In 2018 she was nominated for the Lead5050 Women in International Education Award. Her family remembers the devotion behind it all: a life given to teachers, patiently teaching them how to teach.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- MAHA'S LEGACY -->
-    <section class="legacy" aria-labelledby="legacy-heading"><div class="legacy__in">
-      <figure class="legacy__frame"><div><img src="maha.jpg" alt="Maha Hassan Abd El Latif teaching in the sunlight, her hands open, beside a banner that reads EMPower Teachers"><figcaption>Maha Hassan Abd El Latif, teaching in 2016</figcaption></div></figure>
-      <div>
-        <h2 id="legacy-heading">She taught teachers how to teach</h2>
-        <p class="t">Maha dedicated her life to teachers and teaching. Over many years she built a community where teachers learned from her and from each other.</p>
-        <p class="t">The foundation exists to carry that on, for teachers in Egypt, the Arab world and around the world.</p>
-        <p class="b">Every year, one selected teacher will come to the UK on a full scholarship, gain the qualification, and go home to help the rest of the community.</p>
-      </div></div></section>
+    <div class="section-seam section-seam--dark" aria-hidden="true"></div>
 
-    <div class="gold-band" aria-hidden="true"><div class="gold-band__top"></div><div class="gold-band__core"></div><div class="gold-band__bottom"></div></div>
-    <!-- 3. TWO SCHOLARSHIPS -->
-    <section id="scholarships" class="scholarships" aria-labelledby="scholarships-heading">
+    <!-- 4. HER OWN WORDS -->
+    <section class="section bg-green-dark quote-section" id="her-words" aria-labelledby="quote-heading" data-circles="quote">
+      <svg class="quote-circles" viewBox="0 0 800 800" aria-hidden="true">
+        <circle cx="400" cy="400" r="145" stroke-width="0.9" stroke-opacity="0.26" data-circle-ring="1"></circle>
+        <circle cx="400" cy="400" r="225" stroke-width="0.85" stroke-opacity="0.19" data-circle-ring="2"></circle>
+        <circle cx="400" cy="400" r="305" stroke-width="0.8" stroke-opacity="0.13" data-circle-ring="3"></circle>
+        <circle cx="400" cy="400" r="380" stroke-width="0.7" stroke-opacity="0.08" data-circle-ring="4"></circle>
+      </svg>
+
+      <div class="wrap-narrow quote-section__inner reveal">
+        <h2 id="quote-heading" class="label">Her Own Words</h2>
+        <p class="quote-section__mark" aria-hidden="true">&ldquo;</p>
+        <blockquote class="quote-section__text">
+          Join me and enjoy being part of these circles and help make them bigger.
+        </blockquote>
+        <div class="gold-rule gold-rule--center quote-section__rule" aria-hidden="true"></div>
+        <cite class="quote-section__cite">Maha Hassan, IATEFL Conference, Glasgow, 2017</cite>
+      </div>
+    </section>
+
+    <div class="section-seam" aria-hidden="true"></div>
+
+    <!-- 5. A LIFE IN TEACHING -->
+    <section class="section bg-beige" id="life-in-teaching" aria-labelledby="timeline-heading">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
+          <p class="label">Selected Record</p>
+          <h2 id="timeline-heading">A life in teaching</h2>
+          <div class="gold-rule gold-rule--center section-head__rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="timeline-wrap" id="timeline-wrap">
+          <div class="timeline-track" aria-hidden="true"></div>
+          <div class="timeline-progress" id="timeline-progress" aria-hidden="true"></div>
+
+          <ol class="timeline">
+            <li class="timeline__item reveal">
+              <p class="timeline__date">2015</p>
+              <span class="timeline__node" aria-hidden="true"></span>
+              <p class="timeline__text">Presented &ldquo;Hot Teaching Spots&rdquo; at the K12 Online Conference.</p>
+            </li>
+            <li class="timeline__item reveal">
+              <p class="timeline__date">April 2017</p>
+              <span class="timeline__node" aria-hidden="true"></span>
+              <p class="timeline__text">Spoke on Open Teaching Circles at the 51st IATEFL International Conference in Glasgow.</p>
+            </li>
+            <li class="timeline__item reveal">
+              <p class="timeline__date">October 2017</p>
+              <span class="timeline__node" aria-hidden="true"></span>
+              <p class="timeline__text">Published &ldquo;A New Contribution to Bloom&rsquo;s Taxonomy&rdquo; in Humanising Language Teaching.</p>
+            </li>
+            <li class="timeline__item reveal">
+              <p class="timeline__date">2018</p>
+              <span class="timeline__node" aria-hidden="true"></span>
+              <p class="timeline__text">Nominated for the Lead5050 Women in International Education Award for her work as an Academic Director.</p>
+            </li>
+            <li class="timeline__item reveal">
+              <p class="timeline__date">2019</p>
+              <span class="timeline__node" aria-hidden="true"></span>
+              <p class="timeline__text">Presented the IATEFL webinar &ldquo;Are you a fair tester?&rdquo;</p>
+            </li>
+            <li class="timeline__item reveal">
+              <p class="timeline__date">2020</p>
+              <span class="timeline__node" aria-hidden="true"></span>
+              <p class="timeline__text">Led an IATEFL Business English webinar on language levels and understanding other cultures, and created &ldquo;Bouncing Talks&rdquo; for teachers and international guests.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-seam section-seam--dark" aria-hidden="true"></div>
+
+    <!-- 6. HASSAN -->
+    <section class="section bg-green" id="hassan" aria-labelledby="hassan-section-heading">
+      <div class="wrap">
+        <div class="hassan__card reveal">
+          <div class="hassan__seal-ring">
+            <div class="hassan__seal-inner">
+              <img
+                class="hassan__seal"
+                src="logo/mark2_cotton_white.svg"
+                alt="Hassan Abd El Latif cotton star seal"
+                width="400"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </div>
+
+          <p class="label">Cotton Science</p>
+          <h2 id="hassan-section-heading">Dr Hassan Abd El Latif</h2>
+          <p class="ar hassan__ar" lang="ar" dir="rtl">الدكتور حسن عبد اللطيف</p>
+          <div class="gold-rule gold-rule--center hassan__rule" aria-hidden="true"></div>
+          <p class="hassan__body">Dr Hassan Abd El Latif, Maha’s father, held a doctorate and was a scientist in Egyptian cotton research. As head of the Egyptian cotton research centre in Cairo, he devoted his work to the crop for which his country is known across the world. In his name, the foundation will support outstanding cotton science research in the United Kingdom.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-seam" aria-hidden="true"></div>
+
+    <!-- 7. THE TWO SCHOLARSHIPS -->
+    <section class="section bg-beige" id="scholarships" aria-labelledby="scholarships-heading">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="label">Two Memorial Awards</p>
           <h2 id="scholarships-heading">The scholarships</h2>
           <div class="gold-rule gold-rule--center section-head__rule" aria-hidden="true"></div>
         </div>
 
         <div class="scholarship-grid">
-          <article class="folio" aria-labelledby="hassan-heading">
+          <article class="folio reveal" aria-labelledby="maha-award-heading">
             <span class="folio__bar" aria-hidden="true"></span>
-            <span class="folio__corner folio__corner--tl" aria-hidden="true"></span>
-            <span class="folio__corner folio__corner--tr" aria-hidden="true"></span>
-            <span class="folio__corner folio__corner--bl" aria-hidden="true"></span>
-            <span class="folio__corner folio__corner--br" aria-hidden="true"></span>
-
-            <div class="folio__seal-ring">
-              <div class="folio__seal-inner">
-                <img
-                  class="folio__seal"
-                  src="logo/mark2_cotton.svg"
-                  alt="Hassan Abd El Latif Scholarship green star cotton seal"
-                  width="400"
-                  height="400"
-                >
-              </div>
-            </div>
-            <p class="label folio__field">Cotton Science Research</p>
-            <h3 id="hassan-heading" class="folio__title">Hassan Abd El Latif Scholarship</h3>
-            <p class="ar folio__ar" lang="ar" dir="rtl">منحة حسن عبد اللطيف لأبحاث علوم القطن</p>
-            <div class="folio__rule" aria-hidden="true"></div>
-            <p class="folio__desc">
-              Named after a grandfather who led cotton research in Egypt. For researchers working on cotton: better seed, better soil, better harvests.
-            </p>
-          </article>
-
-          <article class="folio" aria-labelledby="maha-heading">
-            <span class="folio__bar" aria-hidden="true"></span>
-            <span class="folio__corner folio__corner--tl" aria-hidden="true"></span>
-            <span class="folio__corner folio__corner--tr" aria-hidden="true"></span>
-            <span class="folio__corner folio__corner--bl" aria-hidden="true"></span>
-            <span class="folio__corner folio__corner--br" aria-hidden="true"></span>
-
             <div class="folio__seal-ring">
               <div class="folio__seal-inner">
                 <img
@@ -1338,57 +2119,173 @@
                   alt="Maha Hassan Abd El Latif Scholarship green star book seal"
                   width="400"
                   height="400"
+                  loading="lazy"
+                  decoding="async"
                 >
               </div>
             </div>
             <p class="label folio__field">For Teachers</p>
-            <h3 id="maha-heading" class="folio__title">Maha Hassan Abd El Latif Scholarship</h3>
+            <h3 id="maha-award-heading" class="folio__title">Maha Hassan Abd El Latif Scholarship</h3>
             <p class="ar folio__ar" lang="ar" dir="rtl">منحة مها حسن عبد اللطيف للمعلمين</p>
             <div class="folio__rule" aria-hidden="true"></div>
-            <p class="folio__desc">
-              In memory of a teacher of teachers. A full scholarship each year for one teacher who could not otherwise afford it, to study in the UK for a recognised teaching qualification, mainly in English teaching.
-            </p>
+            <p class="folio__desc">Each year, a full scholarship for one teacher who could not otherwise afford it. The scholar studies in the United Kingdom for a recognised qualification, mainly in English teaching, then returns home to help other teachers, as Maha did.</p>
+            <ul class="folio__points">
+              <li>One selected teacher supported each year</li>
+              <li>Full funding for the course, travel, visa and a place to stay in the UK</li>
+              <li>Recognised qualification, mainly in English teaching</li>
+            </ul>
+          </article>
+
+          <article class="folio reveal" aria-labelledby="hassan-award-heading">
+            <span class="folio__bar" aria-hidden="true"></span>
+            <div class="folio__seal-ring">
+              <div class="folio__seal-inner">
+                <img
+                  class="folio__seal"
+                  src="logo/mark2_cotton.svg"
+                  alt="Dr Hassan Abd El Latif Scholarship green star cotton seal"
+                  width="400"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+            <p class="label folio__field">Cotton Science Research</p>
+            <h3 id="hassan-award-heading" class="folio__title">Dr Hassan Abd El Latif Scholarship</h3>
+            <p class="ar folio__ar" lang="ar" dir="rtl">منحة الدكتور حسن عبد اللطيف لأبحاث علوم القطن</p>
+            <div class="folio__rule" aria-hidden="true"></div>
+            <p class="folio__desc">In honour of Dr Hassan Abd El Latif, scientist and head of the Egyptian cotton research centre in Cairo. The scholarship supports outstanding agricultural cotton research in the United Kingdom, so that his field may go on growing.</p>
+            <ul class="folio__points">
+              <li>Dedicated to cotton science research in the United Kingdom</li>
+              <li>Supports researchers advancing agricultural science</li>
+              <li>Honours his devotion to Egyptian cotton research</li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <div class="gold-band gold-band--beige-green" aria-hidden="true">
-      <div class="gold-band__top"></div>
-      <div class="gold-band__core"></div>
-      <div class="gold-band__bottom"></div>
-    </div>
+    <div class="section-seam section-seam--deep" aria-hidden="true"></div>
 
-    <!-- 4. WHAT A SCHOLARSHIP COULD LOOK LIKE -->
-    <section class="bg-green certificate-section" aria-labelledby="certificate-section-heading">
+    <!-- 8. ONE TEACHER, EVERY YEAR (WIDENING CIRCLES #3) -->
+    <section class="section bg-beige-deep cycle-section" id="how-it-works" aria-labelledby="cycle-heading" data-circles="cycle">
+      <svg class="cycle-ambient" viewBox="0 0 900 900" aria-hidden="true">
+        <circle cx="450" cy="450" r="150" stroke-width="0.9" stroke-opacity="0.11" data-circle-ring="1" data-ring-kind="ambient"></circle>
+        <circle cx="450" cy="450" r="245" stroke-width="0.85" stroke-opacity="0.085" data-circle-ring="2" data-ring-kind="ambient"></circle>
+        <circle cx="450" cy="450" r="340" stroke-width="0.8" stroke-opacity="0.065" data-circle-ring="3" data-ring-kind="ambient"></circle>
+        <circle cx="450" cy="450" r="430" stroke-width="0.7" stroke-opacity="0.045" data-circle-ring="4" data-ring-kind="ambient"></circle>
+      </svg>
+
+      <div class="wrap cycle-section__inner">
+        <div class="section-head reveal">
+          <p class="label">How It Works</p>
+          <h2 id="cycle-heading">One teacher, every year</h2>
+          <div class="gold-rule gold-rule--center section-head__rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="cycle-stage-wrap">
+          <div class="cycle-axis" aria-hidden="true"></div>
+          <ol class="cycle-list">
+            <li class="cycle-step reveal">
+              <div class="cycle-step__glyph">
+                <svg class="cycle-step__rings" viewBox="0 0 140 140" aria-hidden="true">
+                  <circle cx="70" cy="70" r="34" stroke-width="1" stroke-opacity="0.56" data-circle-ring="1" data-ring-kind="node"></circle>
+                </svg>
+                <span class="cycle-step__num" aria-hidden="true">01</span>
+              </div>
+              <div class="cycle-step__body">
+                <h3 class="cycle-step__title">Selected</h3>
+                <p class="cycle-step__text">Independent trustees review every open application and choose one deserving teacher each year.</p>
+              </div>
+            </li>
+
+            <li class="cycle-step reveal">
+              <div class="cycle-step__glyph">
+                <svg class="cycle-step__rings" viewBox="0 0 140 140" aria-hidden="true">
+                  <circle cx="70" cy="70" r="33" stroke-width="1" stroke-opacity="0.56" data-circle-ring="1" data-ring-kind="node"></circle>
+                  <circle cx="70" cy="70" r="44" stroke-width="0.9" stroke-opacity="0.38" data-circle-ring="2" data-ring-kind="node"></circle>
+                </svg>
+                <span class="cycle-step__num" aria-hidden="true">02</span>
+              </div>
+              <div class="cycle-step__body">
+                <h3 class="cycle-step__title">Studies in the UK</h3>
+                <p class="cycle-step__text">The scholar travels to the United Kingdom on a full scholarship to earn a recognised qualification.</p>
+              </div>
+            </li>
+
+            <li class="cycle-step reveal">
+              <div class="cycle-step__glyph">
+                <svg class="cycle-step__rings" viewBox="0 0 140 140" aria-hidden="true">
+                  <circle cx="70" cy="70" r="32" stroke-width="1" stroke-opacity="0.56" data-circle-ring="1" data-ring-kind="node"></circle>
+                  <circle cx="70" cy="70" r="43" stroke-width="0.9" stroke-opacity="0.40" data-circle-ring="2" data-ring-kind="node"></circle>
+                  <circle cx="70" cy="70" r="54" stroke-width="0.8" stroke-opacity="0.28" data-circle-ring="3" data-ring-kind="node"></circle>
+                </svg>
+                <span class="cycle-step__num" aria-hidden="true">03</span>
+              </div>
+              <div class="cycle-step__body">
+                <h3 class="cycle-step__title">Returns home</h3>
+                <p class="cycle-step__text">With new training in hand, the scholar returns home ready to guide colleagues and classrooms.</p>
+              </div>
+            </li>
+
+            <li class="cycle-step reveal">
+              <div class="cycle-step__glyph">
+                <svg class="cycle-step__rings" viewBox="0 0 140 140" aria-hidden="true">
+                  <circle cx="70" cy="70" r="31" stroke-width="1" stroke-opacity="0.58" data-circle-ring="1" data-ring-kind="node"></circle>
+                  <circle cx="70" cy="70" r="42" stroke-width="0.9" stroke-opacity="0.42" data-circle-ring="2" data-ring-kind="node"></circle>
+                  <circle cx="70" cy="70" r="53" stroke-width="0.8" stroke-opacity="0.30" data-circle-ring="3" data-ring-kind="node"></circle>
+                  <circle cx="70" cy="70" r="63" stroke-width="0.75" stroke-opacity="0.20" data-circle-ring="4" data-ring-kind="node"></circle>
+                </svg>
+                <span class="cycle-step__num" aria-hidden="true">04</span>
+              </div>
+              <div class="cycle-step__body">
+                <h3 class="cycle-step__title">Teaches others</h3>
+                <p class="cycle-step__text">The scholar helps other teachers to teach, and the circle grows wider.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <p class="cycle-note reveal">
+          Each teacher scholarship is designed to cover the course and qualification, travel, visa and a place to stay in the United Kingdom.
+        </p>
+      </div>
+    </section>
+
+    <div class="section-seam section-seam--dark" aria-hidden="true"></div>
+
+    <!-- 9. SAMPLE CERTIFICATE -->
+    <section class="section bg-green" id="certificate" aria-labelledby="certificate-section-heading">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
+          <p class="label">Sample Award</p>
           <h2 id="certificate-section-heading">What a scholarship could look like</h2>
           <div class="gold-rule gold-rule--center section-head__rule" aria-hidden="true"></div>
         </div>
 
-        <div class="cert-switch" role="group" aria-label="Choose a scholarship certificate">
-          <button
-            type="button"
-            class="cert-switch__btn"
-            id="btn-hassan"
-            data-award="hassan"
-            aria-pressed="true"
-          >
-            Hassan Abd El Latif Scholarship
-          </button>
+        <div class="cert-switch reveal" role="group" aria-label="Choose a scholarship certificate">
           <button
             type="button"
             class="cert-switch__btn"
             id="btn-maha"
             data-award="maha"
-            aria-pressed="false"
+            aria-pressed="true"
           >
             Maha Hassan Abd El Latif Scholarship
           </button>
+          <button
+            type="button"
+            class="cert-switch__btn"
+            id="btn-hassan"
+            data-award="hassan"
+            aria-pressed="false"
+          >
+            Dr Hassan Abd El Latif Scholarship
+          </button>
         </div>
 
-        <div class="cert-stage" id="cert-stage">
+        <div class="cert-stage reveal" id="cert-stage">
           <article class="cert-outer" id="cert-card" aria-labelledby="cert-award-title">
             <div class="cert-paper" id="cert-paper">
               <div class="cert-frame-mid">
@@ -1428,10 +2325,12 @@
                       <img
                         id="cert-seal"
                         class="cert-seal"
-                        src="logo/mark2_cotton.svg"
-                        alt="Hassan Abd El Latif Scholarship green star cotton seal"
+                        src="logo/mark2_book.svg"
+                        alt="Maha Hassan Abd El Latif Scholarship green star book seal"
                         width="400"
                         height="400"
+                        loading="lazy"
+                        decoding="async"
                       >
                     </div>
                   </div>
@@ -1447,9 +2346,9 @@
                   </div>
 
                   <div class="cert-dynamic" id="cert-dynamic" aria-live="polite">
-                    <p class="cert-scholarship" id="cert-name">Hassan Abd El Latif Scholarship</p>
-                    <p class="cert-field" id="cert-field">Cotton Science Research</p>
-                    <p class="ar cert-ar" id="cert-ar" lang="ar" dir="rtl">منحة حسن عبد اللطيف لأبحاث علوم القطن</p>
+                    <p class="cert-scholarship" id="cert-name">Maha Hassan Abd El Latif Scholarship</p>
+                    <p class="cert-field" id="cert-field">For Teachers</p>
+                    <p class="ar cert-ar" id="cert-ar" lang="ar" dir="rtl">منحة مها حسن عبد اللطيف للمعلمين</p>
                   </div>
 
                   <div class="cert-signature">
@@ -1464,132 +2363,26 @@
       </div>
     </section>
 
-    <div class="gold-band gold-band--green-beige" aria-hidden="true">
-      <div class="gold-band__top"></div>
-      <div class="gold-band__core"></div>
-      <div class="gold-band__bottom"></div>
-    </div>
+    <div class="section-seam section-seam--deep" aria-hidden="true"></div>
 
-    <!-- 5. HOW IT WILL WORK -->
-    <section class="process" aria-labelledby="process-heading">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="process-heading">How it will work</h2>
-          <div class="gold-rule gold-rule--center section-head__rule" aria-hidden="true"></div>
-        </div>
-
-        <div class="steps-wrap">
-          <div class="steps-track" aria-hidden="true"></div>
-          <ol class="steps">
-            <li class="step">
-              <span class="step__num" aria-hidden="true">1</span>
-              <div class="step__body">
-                <h3 class="step__title">Apply</h3>
-                <p class="step__text">An open call for teachers and researchers who could not reach this on their own.</p>
-              </div>
-            </li>
-            <li class="step">
-              <span class="step__num" aria-hidden="true">2</span>
-              <div class="step__body">
-                <h3 class="step__title">Review</h3>
-                <p class="step__text">Independent trustees read every application and select the scholars.</p>
-              </div>
-            </li>
-            <li class="step">
-              <span class="step__num" aria-hidden="true">3</span>
-              <div class="step__body">
-                <h3 class="step__title">Study</h3>
-                <p class="step__text">The selected teacher comes to the UK to study and gain the qualification.</p>
-              </div>
-            </li>
-            <li class="step">
-              <span class="step__num" aria-hidden="true">4</span>
-              <div class="step__body">
-                <h3 class="step__title">Give back</h3>
-                <p class="step__text">They go home and help the rest of their community to teach.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <div class="gold-band gold-band--beige-green" aria-hidden="true">
-      <div class="gold-band__top"></div>
-      <div class="gold-band__core"></div>
-      <div class="gold-band__bottom"></div>
-    </div>
-
-    <!-- 6. WHAT SUPPORT COULD FUND -->
-    <section class="bg-green support" aria-labelledby="support-heading">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="support-heading">What support could fund</h2>
-          <div class="gold-rule gold-rule--center section-head__rule" aria-hidden="true"></div>
-        </div>
-
-        <ul class="support-list">
-          <li class="support-item">
-            <img
-              class="support-item__seal"
-              src="logo/mark2_book_white.svg"
-              alt="Book scholarship seal in cream and gold"
-              width="400"
-              height="400"
-            >
-            <p class="support-item__text">The course and qualification</p>
-          </li>
-          <li class="support-item">
-            <img
-              class="support-item__seal"
-              src="logo/mark2_book_white.svg"
-              alt="Book scholarship seal in cream and gold"
-              width="400"
-              height="400"
-            >
-            <p class="support-item__text">Travel, visa and a place to stay in the UK</p>
-          </li>
-          <li class="support-item">
-            <img
-              class="support-item__seal"
-              src="logo/mark2_cotton_white.svg"
-              alt="Cotton scholarship seal in cream and gold"
-              width="400"
-              height="400"
-            >
-            <p class="support-item__text">A cotton research award</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="gold-band gold-band--green-deep" aria-hidden="true">
-      <div class="gold-band__top"></div>
-      <div class="gold-band__core"></div>
-      <div class="gold-band__bottom"></div>
-    </div>
-
-    <!-- 7. HELP US BEGIN -->
-    <section class="begin" aria-labelledby="begin-heading">
-      <div class="wrap-narrow">
+    <!-- 10. HELP US BEGIN -->
+    <section class="section bg-beige-deep" id="begin" aria-labelledby="begin-heading">
+      <div class="wrap-narrow reveal">
         <div class="begin__box">
-          <h2 id="begin-heading" class="begin__heading">Help us begin</h2>
+          <p class="label">Founding Stage</p>
+          <h2 id="begin-heading">Help us begin</h2>
           <div class="gold-rule gold-rule--center begin__rule" aria-hidden="true"></div>
           <p class="begin__text">
-            We are bringing together trustees, partner institutions and founding supporters. Donations and applications are not open yet. They will open once the foundation is registered.
+            We, Maha’s son and daughter, are bringing together trustees, partner institutions and founding supporters in England. Donations and scholarship applications are not open yet. They will open once the foundation is registered.
           </p>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="gold-band gold-band--deep-dark" aria-hidden="true">
-    <div class="gold-band__top"></div>
-    <div class="gold-band__core"></div>
-    <div class="gold-band__bottom"></div>
-  </div>
+  <div class="section-seam section-seam--dark" aria-hidden="true"></div>
 
-  <!-- 8. FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="wrap-narrow site-footer__inner">
       <img
@@ -1598,32 +2391,248 @@
         alt="Abd El Latif Foundation cream and gold star seal"
         width="400"
         height="400"
+        loading="lazy"
+        decoding="async"
       >
       <p class="site-footer__name">Abd El Latif Foundation</p>
       <p class="ar site-footer__ar" lang="ar" dir="rtl">مؤسسة عبد اللطيف</p>
       <div class="site-footer__rule" aria-hidden="true"></div>
-      <p class="site-footer__note">
-        Abd El Latif Foundation is in formation and is not yet a registered charity.
-      </p>
+      <p class="site-footer__by">Founded by the son and daughter of Maha Hassan Abd El Latif, to continue her legacy and that of her father.</p>
+      <p class="site-footer__status">In formation. Not yet a registered charity.</p>
     </div>
   </footer>
 
   <script>
     (function () {
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      /* 1. Slim header scroll state + accessible phone menu */
+      var header = document.getElementById("site-header");
+      var menuBtn = document.getElementById("menu-toggle");
+      var menuLabel = document.getElementById("menu-toggle-label");
+      var mobileNav = document.getElementById("mobile-nav");
+      var mobileLinks = mobileNav ? mobileNav.querySelectorAll("a") : [];
+
+      function setMenuOpen(open) {
+        if (!menuBtn || !mobileNav || !header) {
+          return;
+        }
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (menuLabel) {
+          menuLabel.textContent = open ? "Close" : "Menu";
+        }
+        mobileNav.classList.toggle("is-open", open);
+        header.classList.toggle("is-menu-open", open);
+      }
+
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener("click", function () {
+          var isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+          setMenuOpen(!isOpen);
+        });
+
+        mobileLinks.forEach(function (link) {
+          link.addEventListener("click", function () {
+            setMenuOpen(false);
+          });
+        });
+
+        document.addEventListener("click", function (event) {
+          if (!mobileNav.classList.contains("is-open")) {
+            return;
+          }
+          var target = event.target;
+          if (!mobileNav.contains(target) && !menuBtn.contains(target)) {
+            setMenuOpen(false);
+          }
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && mobileNav.classList.contains("is-open")) {
+            setMenuOpen(false);
+            menuBtn.focus();
+          }
+        });
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth >= 1180 && mobileNav.classList.contains("is-open")) {
+            setMenuOpen(false);
+          }
+        });
+      }
+
+      /* 2. Reveal once with IntersectionObserver */
+      var reveals = document.querySelectorAll(".reveal");
+      function showAllReveals() {
+        reveals.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+
+      if ("IntersectionObserver" in window && !reducedMotion.matches) {
+        var revealObserver = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -28px 0px" }
+        );
+        reveals.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        showAllReveals();
+      }
+
+      /* 3. Scroll-driven header, active nav link, growing circles (3 places only), and timeline line */
+      var circleSections = document.querySelectorAll("[data-circles]");
+      var timelineWrap = document.getElementById("timeline-wrap");
+      var timelineItems = timelineWrap ? timelineWrap.querySelectorAll(".timeline__item") : [];
+      var navLinks = document.querySelectorAll(".site-nav__link");
+      var navTargets = [];
+      navLinks.forEach(function (link) {
+        var id = link.getAttribute("href");
+        if (id && id.charAt(0) === "#") {
+          var target = document.getElementById(id.slice(1));
+          if (target) {
+            navTargets.push({ link: link, section: target });
+          }
+        }
+      });
+
+      var ticking = false;
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function resetMotionStyles() {
+        circleSections.forEach(function (section) {
+          section.querySelectorAll("[data-circle-ring]").forEach(function (ring) {
+            ring.style.transform = "";
+          });
+        });
+        if (timelineWrap) {
+          timelineWrap.style.removeProperty("--timeline-p");
+        }
+        timelineItems.forEach(function (item) {
+          item.classList.add("is-active");
+        });
+      }
+
+      function updateOnScroll() {
+        ticking = false;
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+        var vh = window.innerHeight || 800;
+
+        if (header) {
+          header.classList.toggle("is-scrolled", scrollY > 48);
+        }
+
+        /* Subtle current-section indicator in desktop nav */
+        var currentLink = null;
+        var checkLine = vh * 0.36;
+        navTargets.forEach(function (entry) {
+          var rect = entry.section.getBoundingClientRect();
+          if (rect.top <= checkLine && rect.bottom > 96) {
+            currentLink = entry.link;
+          }
+        });
+        navTargets.forEach(function (entry) {
+          if (entry.link === currentLink) {
+            entry.link.setAttribute("aria-current", "location");
+          } else {
+            entry.link.removeAttribute("aria-current");
+          }
+        });
+
+        if (reducedMotion.matches) {
+          resetMotionStyles();
+          return;
+        }
+
+        circleSections.forEach(function (section) {
+          var rect = section.getBoundingClientRect();
+          var kind = section.getAttribute("data-circles");
+          var progress = 0;
+
+          if (kind === "hero") {
+            progress = clamp(-rect.top / Math.max(rect.height * 0.85, 1), 0, 1);
+          } else {
+            progress = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
+          }
+
+          var rings = section.querySelectorAll("[data-circle-ring]");
+          rings.forEach(function (ring) {
+            var idx = parseInt(ring.getAttribute("data-circle-ring"), 10) || 1;
+            var ringKind = ring.getAttribute("data-ring-kind") || "";
+            var scale = 1;
+
+            if (kind === "hero") {
+              scale = 1 + progress * (0.09 + idx * 0.055);
+            } else if (ringKind === "node") {
+              scale = 0.94 + progress * (0.08 + idx * 0.014);
+            } else {
+              scale = 0.91 + progress * (0.14 + idx * 0.045);
+            }
+
+            ring.style.transform = "scale(" + scale.toFixed(4) + ")";
+          });
+        });
+
+        if (timelineWrap) {
+          var tRect = timelineWrap.getBoundingClientRect();
+          var anchorY = vh * 0.68;
+          var tProgress = clamp((anchorY - tRect.top) / Math.max(tRect.height, 1), 0, 1);
+          timelineWrap.style.setProperty("--timeline-p", tProgress.toFixed(4));
+
+          timelineItems.forEach(function (item) {
+            var iRect = item.getBoundingClientRect();
+            item.classList.toggle("is-active", iRect.top <= anchorY + 12);
+          });
+        }
+      }
+
+      function requestScrollUpdate() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateOnScroll);
+        }
+      }
+
+      window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+      window.addEventListener("resize", requestScrollUpdate, { passive: true });
+      if (typeof reducedMotion.addEventListener === "function") {
+        reducedMotion.addEventListener("change", function () {
+          if (reducedMotion.matches) {
+            showAllReveals();
+            resetMotionStyles();
+          } else {
+            updateOnScroll();
+          }
+        });
+      }
+      updateOnScroll();
+
+      /* 4. Certificate switch */
       var awards = {
-        hassan: {
-          name: "Hassan Abd El Latif Scholarship",
-          field: "Cotton Science Research",
-          ar: "منحة حسن عبد اللطيف لأبحاث علوم القطن",
-          seal: "logo/mark2_cotton.svg",
-          alt: "Hassan Abd El Latif Scholarship green star cotton seal"
-        },
         maha: {
           name: "Maha Hassan Abd El Latif Scholarship",
           field: "For Teachers",
           ar: "منحة مها حسن عبد اللطيف للمعلمين",
           seal: "logo/mark2_book.svg",
           alt: "Maha Hassan Abd El Latif Scholarship green star book seal"
+        },
+        hassan: {
+          name: "Dr Hassan Abd El Latif Scholarship",
+          field: "Cotton Science Research",
+          ar: "منحة الدكتور حسن عبد اللطيف لأبحاث علوم القطن",
+          seal: "logo/mark2_cotton.svg",
+          alt: "Dr Hassan Abd El Latif Scholarship green star cotton seal"
         }
       };
 
@@ -1633,12 +2642,11 @@
       var fieldEl = document.getElementById("cert-field");
       var arEl = document.getElementById("cert-ar");
       var dynamicEl = document.getElementById("cert-dynamic");
-      var currentKey = "hassan";
+      var currentKey = "maha";
       var fadeTimer = null;
-      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
       function applyAward(key) {
-        if (!awards[key] || key === currentKey) {
+        if (!awards[key] || key === currentKey || !sealEl || !nameEl || !fieldEl || !arEl || !dynamicEl) {
           return;
         }
         currentKey = key;
@@ -1682,6 +2690,7 @@
         });
       });
 
+      /* Gentle glare on fine pointer */
       var stage = document.getElementById("cert-stage");
       var card = document.getElementById("cert-card");
       var paper = document.getElementById("cert-paper");
@@ -1698,8 +2707,8 @@
           }
           var px = (event.clientX - rect.left) / rect.width;
           var py = (event.clientY - rect.top) / rect.height;
-          var rotateY = (px - 0.5) * 5.2;
-          var rotateX = (0.5 - py) * 3.8;
+          var rotateY = (px - 0.5) * 2.0;
+          var rotateX = (0.5 - py) * 1.4;
 
           card.style.transform =
             "rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
