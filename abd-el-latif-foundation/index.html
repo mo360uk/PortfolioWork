@@ -1871,19 +1871,23 @@
     .hassan__portrait { padding: 1px; max-width: 29rem; }
     .hassan__portrait .portrait-frame__cap { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.0625rem; letter-spacing: 0; text-transform: none; line-height: 1.45; color: var(--gold-light); }
     /* Dr Hassan: full width portrait, equal in honour to Maha's banner */
-    .hassan-hero { position: relative; background: #080B0A; color: #FBF7EE; overflow: hidden; }
-    .hassan-hero h2 { color: #FFFFFF; font-size: clamp(2.1rem, 4.4vw, 3.7rem); }
+    .hassan-hero { position: relative; color: #FBF7EE; overflow: hidden; background: radial-gradient(ellipse 130% 46% at 10% 78%, #0D332D 0%, #091A17 55%, #080B0A 100%); }
+    .hassan-hero::before, .hassan-hero::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--gold-h); z-index: 3; }
+    .hassan-hero::before { top: 0; } .hassan-hero::after { bottom: 0; }
+    .hassan-hero h2 { font-size: clamp(2.1rem, 4.4vw, 3.7rem); color: #F0D795; }
+    @supports (-webkit-background-clip: text) { .hassan-hero h2 { background: linear-gradient(100deg, #DDB765 0%, #FBEFC4 45%, #D3A954 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; } }
     .hassan-hero .label { color: var(--gold-light); margin-bottom: 0.65rem; }
     .hassan-hero__seal { width: 4.25rem; height: 4.25rem; margin-bottom: 1.4rem; }
     .hassan-hero__rule { margin: 1.35rem 0 1.5rem; }
     .hassan-hero .hassan__ar { text-align: left; }
-    .hassan-hero .hassan__body { margin: 0; max-width: 40ch; text-wrap: pretty; }
+    .hassan-hero .hassan__body { color: #EDE8DC; margin: 0; max-width: 40ch; text-wrap: pretty; }
     .hassan-hero__img { width: 100%; height: auto; }
     .hassan-hero__media { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 78%, transparent 100%); }
     .hassan-hero__copy { padding: 0.5rem 0 4.25rem; }
+    @media (max-width: 599px) { .hassan-hero__media { padding-top: 1rem; } .hassan-hero__copy { padding-inline: .5rem; } }
     @media (min-width: 600px) and (max-width: 899px) { .hassan-hero__media { max-width: 40rem; margin-inline: auto; -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 40%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 62% 70% at 50% 40%, #000 62%, transparent 100%); } }
     @media (min-width: 900px) {
-      .hassan-hero { display: flex; align-items: center; min-height: clamp(620px, 58vw, 860px); }
+      .hassan-hero { background: radial-gradient(ellipse 50% 105% at 8% 50%, #0D3A33 0%, #0A211D 48%, #080B0A 92%); display: flex; align-items: center; min-height: clamp(620px, 58vw, 860px); }
       .hassan-hero__media { position: absolute; top: 0; bottom: 0; right: max(0px, calc(50vw - 48rem)); width: min(56vw, 52rem); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%, #000 84%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 26%, #000 84%, transparent 100%); }
       .hassan-hero__img { height: 100%; object-fit: cover; object-position: 50% 12%; }
       .hassan-hero__copy { width: min(46%, 31rem); padding: 5rem 0; position: relative; z-index: 2; }
@@ -2116,9 +2120,9 @@
       <div class="hassan-hero__media">
         <img
           class="hassan-hero__img"
-          src="hassan_banner.jpg"
-          width="1380"
-          height="1560"
+          src="hassan_black.jpg"
+          width="1840"
+          height="2080"
           loading="lazy"
           decoding="async"
           alt="Black and white portrait of Dr Hassan Abd El Latif wearing glasses, a striped tie and an academic gown"
