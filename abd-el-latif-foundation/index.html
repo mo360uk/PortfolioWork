@@ -1859,6 +1859,35 @@
     [class*="brand"],[class*="brand"] *:not(.ar),.site-footer__name{font-family:var(--font-legacy)!important;letter-spacing:.03em}
     .site-footer__by{font-family:var(--font-serif);font-style:italic;font-size:1.2rem;line-height:1.5;color:#F8F3E8;max-width:30rem;margin:0 auto 1.4rem;text-align:center}
     .site-footer__web{margin:0 auto 1.4rem;text-align:center}.site-footer__web{font-family:var(--font-serif);font-size:1.15rem;color:#F8F3E8}.site-footer__web span{white-space:nowrap;font-variant-ligatures:none;letter-spacing:.02em;font-family:var(--font-serif);font-size:1.25rem;color:#F6E3A6;text-decoration:none;}
+    /* Dr Hassan: framed portrait beside his words */
+    .hassan__grid { display: grid; grid-template-columns: 1fr; gap: clamp(2.25rem, 5vw, 4rem); align-items: center; }
+    .hassan__portrait { max-width: 27rem; box-shadow: 0 20px 44px rgba(4, 22, 20, 0.4); }
+    @media (min-width: 900px) {
+      .hassan__grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); }
+      .hassan__portrait { order: 2; }
+    }
+    /* slim gallery frame for Dr Hassan */
+    .hassan__portrait .portrait-frame__mat { background: var(--green-dark); padding: 10px; border: 0; }
+    .hassan__portrait { padding: 1px; max-width: 29rem; }
+    .hassan__portrait .portrait-frame__cap { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.0625rem; letter-spacing: 0; text-transform: none; line-height: 1.45; color: var(--gold-light); }
+    /* Dr Hassan: full width portrait, equal in honour to Maha's banner */
+    .hassan-hero { position: relative; background: #080B0A; color: #FBF7EE; overflow: hidden; }
+    .hassan-hero h2 { color: #FFFFFF; font-size: clamp(2.1rem, 4.4vw, 3.7rem); }
+    .hassan-hero .label { color: var(--gold-light); margin-bottom: 0.65rem; }
+    .hassan-hero__seal { width: 4.25rem; height: 4.25rem; margin-bottom: 1.4rem; }
+    .hassan-hero__rule { margin: 1.35rem 0 1.5rem; }
+    .hassan-hero .hassan__ar { text-align: left; }
+    .hassan-hero .hassan__body { margin: 0; max-width: 40ch; text-wrap: pretty; }
+    .hassan-hero__img { width: 100%; height: auto; }
+    .hassan-hero__media { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 78%, transparent 100%); }
+    .hassan-hero__copy { padding: 0.5rem 0 4.25rem; }
+    @media (min-width: 600px) and (max-width: 899px) { .hassan-hero__media { max-width: 40rem; margin-inline: auto; -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 40%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 62% 70% at 50% 40%, #000 62%, transparent 100%); } }
+    @media (min-width: 900px) {
+      .hassan-hero { display: flex; align-items: center; min-height: clamp(620px, 58vw, 860px); }
+      .hassan-hero__media { position: absolute; top: 0; bottom: 0; right: max(0px, calc(50vw - 48rem)); width: min(56vw, 52rem); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%, #000 84%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 26%, #000 84%, transparent 100%); }
+      .hassan-hero__img { height: 100%; object-fit: cover; object-position: 50% 12%; }
+      .hassan-hero__copy { width: min(46%, 31rem); padding: 5rem 0; position: relative; z-index: 2; }
+    }
   </style>
 </head>
 <body>
@@ -2083,27 +2112,33 @@
     <div class="section-seam section-seam--dark" aria-hidden="true"></div>
 
     <!-- 6. HASSAN -->
-    <section class="section bg-green" id="hassan" aria-labelledby="hassan-section-heading">
-      <div class="wrap">
-        <div class="hassan__card reveal">
-          <div class="hassan__seal-ring">
-            <div class="hassan__seal-inner">
-              <img
-                class="hassan__seal"
-                src="logo/mark2_cotton_white.svg"
-                alt="Hassan Abd El Latif cotton star seal"
-                width="400"
-                height="400"
-                loading="lazy"
-                decoding="async"
-              >
-            </div>
-          </div>
-
+    <section class="hassan-hero" id="hassan" aria-labelledby="hassan-section-heading">
+      <div class="hassan-hero__media">
+        <img
+          class="hassan-hero__img"
+          src="hassan_banner.jpg"
+          width="1380"
+          height="1560"
+          loading="lazy"
+          decoding="async"
+          alt="Black and white portrait of Dr Hassan Abd El Latif wearing glasses, a striped tie and an academic gown"
+        >
+      </div>
+      <div class="wrap hassan-hero__wrap">
+        <div class="hassan-hero__copy reveal">
+          <img
+            class="hassan-hero__seal"
+            src="logo/mark2_cotton_white.svg"
+            alt="Hassan Abd El Latif cotton star seal"
+            width="400"
+            height="400"
+            loading="lazy"
+            decoding="async"
+          >
           <p class="label">Cotton Science</p>
-          <h2 id="hassan-section-heading">Dr Hassan Abd El Latif</h2>
+          <h2 id="hassan-section-heading">Dr Hassan<br>Abd El Latif</h2>
           <p class="ar hassan__ar" lang="ar" dir="rtl">الدكتور حسن عبد اللطيف</p>
-          <div class="gold-rule gold-rule--center hassan__rule" aria-hidden="true"></div>
+          <div class="gold-rule hassan-hero__rule" aria-hidden="true"></div>
           <p class="hassan__body">Dr Hassan Abd El Latif, Maha’s father, held a doctorate and was a scientist in Egyptian cotton research. As head of the Egyptian cotton research centre in Cairo, he devoted his work to the crop for which his country is known across the world. In his name, the foundation will support outstanding cotton science research in the United Kingdom.</p>
         </div>
       </div>
